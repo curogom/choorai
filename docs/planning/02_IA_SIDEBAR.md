@@ -14,11 +14,12 @@
   - 산출물(DoD) 예시
   - 스택 선택(초기는 FastAPI+React, 추후 Go 추가)
   - 비용 0원 원칙
-- **Cycle 0: AI Tools**
-  - Antigravity(무료 시작)
+- **Cycle 0: Tools**
+  - VS Code(기본)
+  - Antigravity(선택, 무료 플랜 한도 확인)
   - Codex(고도화)
   - Claude Code(고도화)
-  - Cursor(고도화)
+  - Cursor(선택, Hobby 한도 확인)
   - 공통 프롬프트 템플릿 v1
 - **Cycle 1: DNS**
   - Common

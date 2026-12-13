@@ -31,6 +31,7 @@ import PageNavigation from '../../../../components/PageNavigation.astro';
         Package a FastAPI app into a Docker container and deploy it to Google Cloud Run.
       </p>
     </header>
+    <p class="mb-6">Cloud Run is optional and requires a billing-enabled project. Usage above free limits, builds, image storage and traffic can incur charges. <a class="underline" href="/en/deploy/cloud-run/">Check costs and public access</a></p>
 
     <section class="mb-10">
       <Callout client:load locale="en" variant="tip" title="What you'll learn in this Cycle">
@@ -170,7 +171,7 @@ import PageNavigation from '../../../../components/PageNavigation.astro';
         <CodeBlock locale="en"
           client:load
           code={`# Use Python image
-FROM python:3.11-slim
+FROM python:3.12-slim
 
 # Set working directory
 WORKDIR /app
@@ -213,13 +214,13 @@ docker run -p 8080:8080 my-api
         <CodeBlock locale="en"
           client:load
           code={`# Build stage
-FROM python:3.11-slim as builder
+FROM python:3.12-slim as builder
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --user --no-cache-dir -r requirements.txt
 
 # Runtime stage
-FROM python:3.11-slim
+FROM python:3.12-slim
 WORKDIR /app
 COPY --from=builder /root/.local /root/.local
 COPY . .

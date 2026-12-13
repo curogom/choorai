@@ -151,8 +151,9 @@
 
 ### 🔐 인증
 - [인증 개요](/cycle/auth)
-- [Clerk](/cycle/auth/clerk) - 가장 쉬운 인증
-- [NextAuth](/cycle/auth/nextauth) - Next.js 인증
+- [Clerk](/map/auth/clerk) - 관리형 인증 입문
+- [Better Auth](/map/auth/better-auth) - 새 TypeScript 서버에서 직접 관리
+- [NextAuth](/map/auth/nextauth) - 기존 프로젝트와 이전 참고
 - ...
 
 ### 🛠️ 운영 & 트러블슈팅
@@ -211,7 +212,8 @@
 🔐 인증                        [▼]
 ├── 개요
 ├── Clerk                     [추천]
-├── NextAuth
+├── Better Auth               [선택]
+├── NextAuth                  [기존 프로젝트]
 └── ...
 
 ⚙️ 운영

@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { createRequire } from 'node:module';
 import ts from 'typescript';
@@ -40,13 +40,18 @@ function createHooks() {
 }
 const reactMock = { useState: (...args) => activeHooks.useState(...args), useRef: (...args) => activeHooks.useRef(...args), useEffect: (...args) => activeHooks.useEffect(...args) };
 const jsxRuntime = { jsx: (type, props, key) => ({ type, props: { ...props, ...(key === undefined ? {} : { key }) } }), jsxs: (type, props, key) => ({ type, props: { ...props, ...(key === undefined ? {} : { key }) } }), Fragment: Symbol('Fragment') };
+function resolveLocal(file, id) {
+  const path = resolve(dirname(file), id);
+  if (/\.(json|tsx?|jsx?)$/.test(id)) return path;
+  return existsSync(path + '.ts') ? path + '.ts' : path + '.tsx';
+}
 function load(file) {
   file = resolve(file);
   if (file.endsWith('.json')) return JSON.parse(readFileSync(file, 'utf8'));
   if (cache.has(file)) return cache.get(file).exports;
   const mod = { exports: {} }; cache.set(file, mod);
   const output = ts.transpileModule(readFileSync(file, 'utf8'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true, resolveJsonModule: true } }).outputText;
-  new Function('require', 'module', 'exports', output)((id) => id === 'react' ? reactMock : id === 'react/jsx-runtime' ? jsxRuntime : id.startsWith('.') ? load(resolve(dirname(file), id.endsWith('.json') || /\.(tsx?|jsx?)$/.test(id) ? id : `${id}.ts`)) : nativeRequire(id), mod, mod.exports);
+  new Function('require', 'module', 'exports', output)((id) => id === 'react' ? reactMock : id === 'react/jsx-runtime' ? jsxRuntime : id.startsWith('.') ? load(resolveLocal(file, id)) : nativeRequire(id), mod, mod.exports);
   return mod.exports;
 }
 const Studio = load('src/components/ProjectStudio.tsx').default;
@@ -422,3 +427,33 @@ test('remote visits keep invalidated memo checks incomplete in the UI and after 
   tree = click(tree, '기능 검사 실행');
   assert.equal(progressValue(tree), 100);
 });
+
+
+for (const locale of ['ko', 'en']) {
+  test(locale + ' reviews a fixed proposal without modifying the memo workspace', () => {
+    const Review = load('src/components/MemoReview.tsx').default;
+    const rerender = () => {
+      activeHooks.begin();
+      return Review({ locale });
+    };
+    const advance = (tree, label) => {
+      buttonContaining(tree, label).props.onClick();
+      return rerender();
+    };
+    const en = locale === 'en';
+    const testLabel = en ? 'Test empty' : '빈 입력·저장';
+    let tree = advance(rerender(), en ? 'Open sample' : '예제 변경 열기');
+    assert.match(text(tree), /if note is not empty/);
+    tree = advance(tree, testLabel);
+    assert.equal(text(tree).split(en ? 'Fail' : '실패').length - 1, 2);
+    tree = advance(tree, en ? 'Revert only' : '조건 변경만');
+    assert.doesNotMatch(text(tree), /if note is not empty/);
+    assert.match(text(tree), /show remaining characters/);
+    assert.equal(nodes(tree, n => n.type === 'a').length, 0);
+    tree = advance(tree, testLabel);
+    assert.match(text(tree), en ? /All checks passed/ : /모두 통과/);
+    assert.equal(nodes(tree, n => n.type === 'a')[0].props.href,
+      (en ? '/en' : '') + '/path/mission/#mission-frontend-action');
+    assert.equal(writeCount + removeCount + downloads.length, 0);
+  });
+}

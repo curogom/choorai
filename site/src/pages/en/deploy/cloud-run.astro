@@ -35,6 +35,12 @@ import PageNavigation from '../../../components/PageNavigation.astro';
         Deploy your FastAPI or Hono backend to Google Cloud Run and create a globally accessible API.
       </p>
     </header>
+    <aside class="mb-8 rounded-xl border border-border p-4">
+      <p>This optional FastAPI extension requires a Google Cloud project with billing enabled. Request-based monthly free usage at us-central1 rates includes 2 million requests, 180,000 vCPU-seconds and 360,000 GiB-seconds across the billing account. Region and billing mode matter. Cloud Build, Artifact Registry image storage and network transfer can cost extra. Check the budget first and clean up only the new test service and its unused test images afterwards.</p>
+      <a class="underline" href="https://docs.cloud.google.com/run/docs/quickstarts/build-and-deploy/deploy-python-fastapi-service">FastAPI · Cloud Run</a> ·
+      <a class="underline" href="https://cloud.google.com/run/pricing">Pricing</a> ·
+      <a class="underline" href="/en/deploy/workers">Local Workers lab</a>
+    </aside>
 
     <section class="mb-10">
       <Callout client:load locale="en" variant="tip" title="TL;DR">

@@ -6,7 +6,7 @@ interface Props { locale: 'ko' | 'en'; server: 'fastapi' | 'hono' }
 const { locale, server } = Astro.props;
 const en = locale === 'en';
 const py = server === 'fastapi';
-const setup = py ? "python3 -m venv .venv\nprintf '%s\\n' fastapi 'pydantic>=2' uvicorn > requirements.txt\n.venv/bin/python -m pip install -r requirements.txt" : 'npm init -y\nnpm install hono@4 @hono/node-server';
+const setup = py ? "python3.12 -m venv .venv\nprintf '%s\\n' fastapi 'pydantic>=2' uvicorn > requirements.txt\n.venv/bin/python -m pip install -r requirements.txt" : 'npm init -y\nnpm install hono@4 @hono/node-server';
 const start = py ? '.venv/bin/python -m uvicorn main:app --port 8000' : 'node index.mjs';
 ---
 <section class="mb-10">

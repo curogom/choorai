@@ -34,6 +34,12 @@ import PageNavigation from '../../components/PageNavigation.astro';
         FastAPI 또는 Hono 백엔드를 Google Cloud Run에 배포하여 전 세계에서 접근 가능한 API를 만들어봅시다.
       </p>
     </header>
+    <aside class="mb-8 rounded-xl border border-border p-4">
+      <p>FastAPI 확장 과정에는 결제가 활성화된 Google Cloud 프로젝트가 필요합니다. 요청 기반 과금의 월 무료 한도는 미국 중부 기준으로 요청 200만 건, CPU 18만 vCPU초, 메모리 36만 GiB초입니다. 결제 계정 전체에서 공유하며 리전·과금 방식에 따라 달라집니다. Cloud Build, Artifact Registry 이미지 저장, 네트워크 전송은 별도 비용이 들 수 있습니다. 실습 전 예산을 확인하고 끝나면 새로 만든 테스트 서비스와 불필요한 테스트 이미지만 정리하세요.</p>
+      <a class="underline" href="https://docs.cloud.google.com/run/docs/quickstarts/build-and-deploy/deploy-python-fastapi-service">FastAPI · Cloud Run</a> ·
+      <a class="underline" href="https://cloud.google.com/run/pricing">공식 요금표</a> ·
+      <a class="underline" href="/deploy/workers">로컬 Workers 실습</a>
+    </aside>
 
     <section class="mb-10">
       <Callout client:load variant="tip" title="TL;DR">

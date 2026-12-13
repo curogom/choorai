@@ -151,7 +151,7 @@ import PageNavigation from '../../../components/PageNavigation.astro';
               <tr class="border-b border-border/50">
                 <td class="py-3 px-3 text-primary font-mono">FROM</td>
                 <td class="py-3 px-3 text-text-secondary">Specify base image</td>
-                <td class="py-3 px-3 text-text-secondary font-mono text-xs">FROM python:3.11-slim</td>
+                <td class="py-3 px-3 text-text-secondary font-mono text-xs">FROM python:3.12-slim</td>
               </tr>
               <tr class="border-b border-border/50">
                 <td class="py-3 px-3 text-primary font-mono">WORKDIR</td>
@@ -186,8 +186,8 @@ import PageNavigation from '../../../components/PageNavigation.astro';
 
         <CodeBlock locale="en"
           client:load
-          code={`# Use Python 3.11 slim image (minimize size)
-FROM python:3.11-slim
+          code={`# Use Python 3.12 slim image (minimize size)
+FROM python:3.12-slim
 
 # Set working directory
 WORKDIR /app
@@ -213,8 +213,8 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]`}
 
         <CodeBlock locale="en"
           client:load
-          code={`# Node.js 20 LTS Alpine image (lightweight)
-FROM node:20-alpine
+          code={`# Node.js 24 LTS Alpine image (lightweight)
+FROM node:24-alpine
 
 # Set working directory
 WORKDIR /app
@@ -223,7 +223,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install dependencies (production only)
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 
 # Copy source code
 COPY . .
@@ -245,7 +245,7 @@ CMD ["node", "src/index.js"]`}
         <CodeBlock locale="en"
           client:load
           code={`# Stage 1: Build
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -253,7 +253,7 @@ COPY . .
 RUN npm run build
 
 # Stage 2: Production
-FROM node:20-alpine
+FROM node:24-alpine
 WORKDIR /app
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/node_modules ./node_modules

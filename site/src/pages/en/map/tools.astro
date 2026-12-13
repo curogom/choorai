@@ -3,14 +3,14 @@ import DocsLayout from '../../../layouts/DocsLayout.astro';
 import Callout from '../../../components/Callout';
 import CodeBlock from '../../../components/CodeBlock';
 import Checklist from '../../../components/Checklist';
-import EditorCard from '../../../components/EditorCard';
+import EditorSetup from '../../../components/EditorSetup.astro';
 import SectionHeader from '../../../components/SectionHeader';
 import MetaBadge from '../../../components/MetaBadge';
 import PageNavigation from '../../../components/PageNavigation.astro';
 
 const toolsChecklist = [
-  { id: 'editor', label: 'Install a code editor', description: 'Antigravity, VS Code, or Cursor' },
-  { id: 'nodejs', label: 'Install Node.js', description: 'LTS version (v20+)' },
+  { id: 'editor', label: 'Install a code editor', description: 'VS Code' },
+  { id: 'nodejs', label: 'Install Node.js', description: '24 LTS' },
   { id: 'git', label: 'Install Git', description: 'Version control tool' },
   { id: 'terminal', label: 'Learn terminal basics', description: 'Running basic commands' },
   { id: 'github', label: 'Create a GitHub account', description: 'Code repository' },
@@ -39,7 +39,7 @@ const toolsChecklist = [
       </h1>
       <p class="text-text-secondary text-lg leading-relaxed">
         Install the tools you need to write and run code.
-        They are all free and ready to use right after installation.
+        Start with the free tools.
       </p>
     </header>
 
@@ -48,42 +48,8 @@ const toolsChecklist = [
       <section class="mb-10">
         <SectionHeader number={1} title="Install a Code Editor" />
 
-        <p class="text-text-secondary mb-4">
-          A code editor is a program for writing code. While you could use Notepad,
-          a dedicated editor makes things much more convenient.
-        </p>
+        <EditorSetup locale="en" />
 
-        <div class="grid md:grid-cols-3 gap-4 mb-6 mt-4">
-          <EditorCard locale="en"
-            title="Antigravity"
-            description="Google's free AI editor"
-            href="https://antigravity.google"
-            linkText="antigravity.google →"
-            isRecommended={true}
-          />
-          <EditorCard locale="en"
-            title="VS Code"
-            description="The most widely used free editor"
-            href="https://code.visualstudio.com"
-            linkText="code.visualstudio.com →"
-          />
-          <EditorCard locale="en"
-            title="Cursor"
-            description="AI-powered editor (paid)"
-            href="https://cursor.sh"
-            linkText="cursor.sh →"
-          />
-        </div>
-
-        <Callout client:load locale="en" variant="tip" title="Why we recommend Antigravity">
-          <p class="mt-2">
-            Antigravity is a VS Code-based editor made by Google with Gemini AI built in.
-            It is free for individual users and the AI features are excellent.
-          </p>
-          <p class="mt-2 text-sm">
-            <strong>Key shortcuts:</strong> <code>Cmd+L</code> Agent panel, <code>Cmd+I</code> Inline AI
-          </p>
-        </Callout>
       </section>
 
       <!-- 2. Node.js -->
@@ -104,11 +70,11 @@ const toolsChecklist = [
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
             <path d="M11.998 24c-.321 0-.641-.084-.922-.247L8.14 22.016c-.438-.245-.224-.332-.08-.383.657-.229.79-.281 1.49-.681.074-.041.17-.025.245.019l2.255 1.339c.082.045.198.045.275 0l8.795-5.076c.082-.047.134-.141.134-.238V6.921c0-.099-.053-.19-.137-.242l-8.791-5.072c-.081-.047-.189-.047-.271 0L3.264 6.68c-.087.051-.139.146-.139.243v10.074c0 .095.052.19.134.236l2.409 1.392c1.307.653 2.108-.116 2.108-.89V7.787c0-.142.114-.253.256-.253h1.115c.139 0 .255.111.255.253v9.948c0 1.744-.95 2.745-2.604 2.745-.509 0-.909 0-2.026-.551l-2.306-1.327C1.571 18.027 1 17.13 1 16.163V6.089c0-.966.571-1.864 1.461-2.341l8.795-5.082c.868-.493 2.021-.493 2.886 0l8.795 5.082c.891.477 1.462 1.375 1.462 2.341v10.074c0 .966-.571 1.864-1.462 2.341l-8.795 5.082c-.281.163-.601.247-.922.247h-.002z"/>
           </svg>
-          Download Node.js (LTS)
+          Download Node.js (24 LTS)
         </a>
 
         <p class="text-text-secondary text-sm mb-4">
-          Download the <strong class="text-white">LTS version</strong>. The Current version may be unstable.
+          Download the <strong class="text-white">24 LTS version</strong>. The Current version may be unstable.
         </p>
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Verify Installation</h3>
@@ -162,15 +128,15 @@ npm --version`}
         />
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Initial Setup</h3>
+        <p class="text-text-secondary text-sm mt-2">
+          Run only inside your cloned repository. Commit names and emails can become public. Use a public display name and replace the placeholder with your own noreply address from GitHub Settings → Emails.
+        </p>
         <CodeBlock locale="en"
           client:load
-          code={`git config --global user.name "Your Name"
-git config --global user.email "my@email.com"`}
+          code={`git config --local user.name "Your Name"
+git config --local user.email "YOUR_GITHUB_NOREPLY_ADDRESS"`}
           filename="Terminal"
         />
-        <p class="text-text-secondary text-sm mt-2">
-          Use the same email address you will use to sign up for GitHub.
-        </p>
       </section>
 
       <!-- 4. Terminal -->
@@ -186,7 +152,7 @@ git config --global user.email "my@email.com"`}
         <ul class="list-disc list-inside text-text-secondary space-y-2 mb-4">
           <li><strong class="text-white">macOS:</strong> Spotlight (⌘+Space) → Search "Terminal"</li>
           <li><strong class="text-white">Windows:</strong> Start menu → Search "PowerShell"</li>
-          <li><strong class="text-white">Antigravity/VS Code:</strong> Menu → Terminal → New Terminal (or Ctrl+`)</li>
+          <li><strong class="text-white">VS Code:</strong> Menu → Terminal → New Terminal (or Ctrl+`)</li>
         </ul>
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Common Commands</h3>

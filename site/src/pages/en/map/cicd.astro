@@ -175,7 +175,7 @@ jobs:  # Jobs to run
 
     steps:  # Steps to execute sequentially
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Print Hello World
         run: echo "Hello, GitHub Actions!"`}
@@ -222,15 +222,15 @@ jobs:  # Jobs to run
 
         <div class="grid md:grid-cols-2 gap-4 mb-6">
           <div class="p-3 bg-surface border border-border rounded-lg">
-            <h4 class="text-white font-bold text-sm mb-1">actions/checkout@v4</h4>
+            <h4 class="text-white font-bold text-sm mb-1">actions/checkout@v6</h4>
             <p class="text-text-secondary text-xs">Checkout repository code</p>
           </div>
           <div class="p-3 bg-surface border border-border rounded-lg">
-            <h4 class="text-white font-bold text-sm mb-1">actions/setup-node@v4</h4>
+            <h4 class="text-white font-bold text-sm mb-1">actions/setup-node@v6</h4>
             <p class="text-text-secondary text-xs">Set up Node.js environment</p>
           </div>
           <div class="p-3 bg-surface border border-border rounded-lg">
-            <h4 class="text-white font-bold text-sm mb-1">actions/setup-python@v5</h4>
+            <h4 class="text-white font-bold text-sm mb-1">actions/setup-python@v6</h4>
             <p class="text-text-secondary text-xs">Set up Python environment</p>
           </div>
           <div class="p-3 bg-surface border border-border rounded-lg">
@@ -266,12 +266,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
           cache-dependency-path: frontend/package-lock.json
 
@@ -347,7 +347,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Google Auth
         uses: google-github-actions/auth@v2
@@ -400,7 +400,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Google Auth
         uses: google-github-actions/auth@v2
@@ -511,12 +511,12 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [18, 20, 22]
+        node-version: [24, 26]
         os: [ubuntu-latest, macos-latest]
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: \${{ matrix.node-version }}
       - run: npm ci
@@ -529,15 +529,15 @@ jobs:
         <CodeBlock locale="en"
           client:load
           code={`# Node.js dependency caching
-- uses: actions/setup-node@v4
+- uses: actions/setup-node@v6
   with:
-    node-version: '20'
+    node-version: '24'
     cache: 'npm'  # Automatic caching!
 
 # Python dependency caching
-- uses: actions/setup-python@v5
+- uses: actions/setup-python@v6
   with:
-    python-version: '3.11'
+    python-version: '3.12'
     cache: 'pip'  # Automatic caching!
 
 # Docker layer caching

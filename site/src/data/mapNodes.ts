@@ -464,7 +464,8 @@ export const EXTRA_NODES: MapNode[] = [
     group: 'dev',
     subNodes: [
       { id: 'clerk', label: 'Clerk', href: '/map/auth/clerk' },
-      { id: 'nextauth', label: 'NextAuth', href: '/map/auth/nextauth' },
+      { id: 'better-auth', label: 'Better Auth', href: '/map/auth/better-auth' },
+      { id: 'nextauth', label: 'NextAuth v4', href: '/map/auth/nextauth' },
       { id: 'auth0', label: 'Auth0', href: '/map/auth/auth0' },
       { id: 'firebase', label: 'Firebase', href: '/map/auth/firebase' },
     ],

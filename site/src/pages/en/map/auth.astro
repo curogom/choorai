@@ -106,15 +106,20 @@ import PageNavigation from '../../../components/PageNavigation.astro';
             </p>
             <span class="text-primary text-xs">View Guide →</span>
           </a>
+          <a href="/en/map/auth/better-auth" class="p-4 bg-surface border border-border rounded-xl hover:border-primary/50 transition-colors no-underline">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-400 text-xs font-bold">Lv.3</span>
+              <h3 class="text-white font-bold">Better Auth</h3>
+            </div>
+            <p class="text-text-secondary text-sm mb-2">Optional self-managed auth for new TypeScript servers after your first deployment.</p>
+            <span class="text-primary text-xs">View Guide →</span>
+          </a>
           <a href="/en/map/auth/nextauth" class="p-4 bg-surface border border-border rounded-xl hover:border-primary/50 transition-colors no-underline">
             <div class="flex items-center gap-2 mb-2">
               <span class="px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-400 text-xs font-bold">Lv.3</span>
-              <h3 class="text-white font-bold">NextAuth.js</h3>
+              <h3 class="text-white font-bold">NextAuth / Auth.js</h3>
             </div>
-            <p class="text-text-secondary text-sm mb-2">
-              Full-stack auth solution for Next.js.
-              Supports 50+ OAuth providers.
-            </p>
+            <p class="text-text-secondary text-sm mb-2">Maintenance and migration reference for existing Next.js projects.</p>
             <span class="text-primary text-xs">View Guide →</span>
           </a>
           <a href="/en/map/auth/auth0" class="p-4 bg-surface border border-border rounded-xl hover:border-primary/50 transition-colors no-underline">
@@ -213,7 +218,8 @@ async def get_current_user(token: str = Depends(oauth2_scheme)):
         <Callout client:load variant="info" title="Which service should you choose?" locale="en">
           <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
             <li><strong class="text-white">React SPA</strong> → <a href="/en/map/auth/clerk" class="text-primary hover:underline">Clerk</a> (quick start)</li>
-            <li><strong class="text-white">Next.js</strong> → <a href="/en/map/auth/nextauth" class="text-primary hover:underline">NextAuth</a> (full-stack)</li>
+            <li>New TypeScript server · self-managed → <a href="/en/map/auth/better-auth">Better Auth</a></li>
+            <li>Existing projects → <a href="/en/map/auth/nextauth">NextAuth / Auth.js</a></li>
             <li><strong class="text-white">Enterprise/RBAC</strong> → <a href="/en/map/auth/auth0" class="text-primary hover:underline">Auth0</a></li>
             <li><strong class="text-white">Mobile + Web</strong> → <a href="/en/map/auth/firebase" class="text-primary hover:underline">Firebase Auth</a></li>
             <li><strong class="text-white">Using Supabase</strong> → <a href="/en/baas/supabase" class="text-primary hover:underline">Supabase Auth</a></li>

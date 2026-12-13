@@ -74,13 +74,17 @@ choorai/
 
 ## 시작하기
 
+Node.js 24 LTS와 npm으로 사이트와 React·Vue·Hono·NestJS 예제를 검증합니다. FastAPI 예제는 Python 3.12를 사용합니다. Node 26도 LTS이며 이 저장소에서는 재현성을 위해 24로 맞춥니다. 브라우저 실습에는 설치가 필요 없습니다.
+
+선택 실습은 [React + Hono Workers](examples/workers-health/)에서 따로 실행하세요. 기존 Pages 배포에는 필요하지 않습니다.
+
 ```bash
 # 저장소 클론
-git clone https://github.com/your-org/choorai.git
+git clone https://github.com/curogom/choorai.git
 cd choorai
 
 # 문서 사이트
-cd site && npm install && npm run dev
+cd site && npm ci && npm run dev
 
 # 예시 프로젝트는 각 디렉토리 README 참고
 # examples/README.md

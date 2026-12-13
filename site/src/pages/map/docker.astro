@@ -150,7 +150,7 @@ import PageNavigation from '../../components/PageNavigation.astro';
               <tr class="border-b border-border/50">
                 <td class="py-3 px-3 text-primary font-mono">FROM</td>
                 <td class="py-3 px-3 text-text-secondary">베이스 이미지 지정</td>
-                <td class="py-3 px-3 text-text-secondary font-mono text-xs">FROM python:3.11-slim</td>
+                <td class="py-3 px-3 text-text-secondary font-mono text-xs">FROM python:3.12-slim</td>
               </tr>
               <tr class="border-b border-border/50">
                 <td class="py-3 px-3 text-primary font-mono">WORKDIR</td>
@@ -185,8 +185,8 @@ import PageNavigation from '../../components/PageNavigation.astro';
 
         <CodeBlock
           client:load
-          code={`# Python 3.11 슬림 이미지 사용 (크기 최소화)
-FROM python:3.11-slim
+          code={`# Python 3.12 슬림 이미지 사용 (크기 최소화)
+FROM python:3.12-slim
 
 # 작업 디렉토리 설정
 WORKDIR /app
@@ -212,8 +212,8 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]`}
 
         <CodeBlock
           client:load
-          code={`# Node.js 20 LTS 알파인 이미지 (경량)
-FROM node:20-alpine
+          code={`# Node.js 24 LTS 알파인 이미지 (경량)
+FROM node:24-alpine
 
 # 작업 디렉토리 설정
 WORKDIR /app
@@ -222,7 +222,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # 의존성 설치 (프로덕션 전용)
-RUN npm ci --only=production
+RUN npm ci --omit=dev
 
 # 소스 코드 복사
 COPY . .
@@ -244,7 +244,7 @@ CMD ["node", "src/index.js"]`}
         <CodeBlock
           client:load
           code={`# Stage 1: 빌드
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -252,7 +252,7 @@ COPY . .
 RUN npm run build
 
 # Stage 2: 프로덕션
-FROM node:20-alpine
+FROM node:24-alpine
 WORKDIR /app
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/node_modules ./node_modules

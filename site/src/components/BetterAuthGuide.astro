@@ -1,0 +1,36 @@
+---
+import CodeBlock from './CodeBlock';
+import example from '../data/practice/check.mts.txt?raw';
+interface Props { locale: 'ko' | 'en' }
+const { locale } = Astro.props;
+const en = locale === 'en';
+const prefix = en ? '/en' : '';
+---
+<article class="prose prose-invert max-w-4xl mx-auto px-6 py-8">
+  <h1>{en ? 'Better Auth for a new TypeScript server' : '새 TypeScript 서버에서 Better Auth 살펴보기'}</h1>
+  <p>{en
+    ? 'Optional after your first deployment. Start with Clerk for managed sign-in. Choose this route if you can manage the database, secrets, sessions and updates on your own server.'
+    : '첫 배포 후 선택하는 과정입니다. 관리형 로그인 입문은 Clerk로 시작하세요. 데이터베이스, 비밀키, 세션과 업데이트를 직접 관리할 수 있다면 이 경로를 살펴보세요.'}</p>
+  <h2>{en ? 'Check a local handler' : '로컬에서 인증 핸들러 확인하기'}</h2>
+  <p>{en
+    ? 'Use Node 24 LTS and a new practice folder. Save the second block as check.mts. The test uses a fresh in-memory SQLite database and a temporary random secret.'
+    : 'Node 24 LTS에서 새 실습 폴더를 만드세요. 두 번째 블록을 check.mts로 저장하세요. 매번 빈 메모리 SQLite와 임시 무작위 키를 사용합니다.'}</p>
+  <CodeBlock locale={locale} client:load filename="Terminal" code={'mkdir auth-lab\ncd auth-lab\nnpm init -y\nnpm install --save-exact better-auth@1.7.30'} />
+  <CodeBlock locale={locale} client:load filename="check.mts" code={example} />
+  <CodeBlock locale={locale} client:load filename="Terminal" code="node check.mts" />
+  <p>{en
+    ? 'Auth handler OK confirms the local /api/auth/ok response. No port is opened and no account is created. If tables are missing, check that runMigrations finished before creating the handler. Exit and discard the practice folder to clean up.'
+    : 'Auth handler OK가 보이면 로컬 /api/auth/ok 응답 확인에 성공했습니다. 포트를 열거나 계정을 만들지 않습니다. 테이블이 없다면 핸들러 생성 전에 runMigrations 실행이 끝났는지 보세요. 실행을 마치고 연습 폴더를 정리하세요.'}</p>
+  <h2>{en ? 'Before real sign-in' : '실제 로그인을 붙이기 전'}</h2>
+  <p>{en
+    ? 'A real app needs a stable server-only secret, persistent storage, a mounted auth route, trusted origins and secure cookies. Test sign-in, sign-out and session expiry with synthetic data. Never run this demo against an existing database.'
+    : '실제 앱에는 서버에만 보관하는 고정 비밀키, 영구 저장소, 인증 라우트 연결, 신뢰할 출처와 안전한 쿠키가 필요합니다. 합성 데이터로 로그인·로그아웃·세션 만료를 확인하세요. 기존 DB에서 이 예제를 실행하지 마세요.'}</p>
+  <p>{en
+    ? 'Already using Auth.js? Check the provider IDs, schema and session strategy on an isolated copy. Plan backup, rollback and any required re-login before switching.'
+    : 'Auth.js를 쓰고 있다면 격리된 복제본에서 공급자 ID, 스키마, 세션 방식을 비교하세요. 전환 전에 백업·복구 방법과 재로그인 필요 여부를 확인하세요.'}</p>
+  <ul>
+    <li><a href="https://www.better-auth.com/docs/installation">{en ? 'Official installation guide' : '공식 설치 안내'}</a></li>
+    <li><a href="https://better-auth.com/docs/guides/next-auth-migration-guide">{en ? 'Migration from Auth.js' : 'Auth.js에서 이전하기'}</a></li>
+    <li><a href={prefix + '/map/auth/clerk/'}>Clerk</a> · <a href={prefix + '/map/auth/'}>{en ? 'Compare auth options' : '인증 방식 비교'}</a></li>
+  </ul>
+</article>
