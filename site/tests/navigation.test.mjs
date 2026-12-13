@@ -267,3 +267,30 @@ test('14-day summaries use the same ordered IDs and stay independent of the quic
   assert.throws(() => saveMissionChecks(en, new Map([[ids[1], false]])));
   assert.equal(store.get(MISSION_KEY), 'broken');
 });
+
+test('home resumes the first gap and follows completion, clear and storage errors', () => {
+  const home = load('src/components/MissionAction.tsx').default;
+  const { missions } = load('src/data/missions.en.ts');
+  const key = 'checklist-mission-2week-v2';
+  for (const locale of ['ko', 'en']) {
+    reset();
+    const path = (locale === 'ko' ? '' : '/en') + '/path/mission/';
+    const renderHome = () => { cursor = 0; return home({ locale, items: missions, compact: true }); };
+    assert.equal(renderHome().props.href, path);
+    effects[0]();
+    assert.equal(renderHome().props.href, path + '#mission-scope');
+    store.set(key, JSON.stringify(missions.filter((_, i) => i !== 1).map(item => item.id)));
+    window.dispatchEvent({ type: 'storage', key });
+    assert.equal(renderHome().props.href, path + '#mission-screen-plan');
+    store.set(key, JSON.stringify(missions.map(item => item.id)));
+    window.dispatchEvent({ type: 'pageshow' });
+    assert.equal(renderHome().props.href, path + 'complete/');
+    store.set(key, 'broken');
+    window.dispatchEvent({ type: 'storage', key });
+    assert.equal(renderHome().props.href, path);
+    store.clear();
+    window.dispatchEvent({ type: 'storage', key: null });
+    assert.equal(renderHome().props.href, path + '#mission-scope');
+    assert.equal(writes, 0);
+  }
+});
