@@ -173,8 +173,8 @@ test('ROUTE-404: the corrected beginner links have real KO/EN source routes', ()
   ['src/pages/en/map/tools.astro', '/en/map/', 'src/pages/en/map/index.astro'],
   ['src/pages/map/auth.astro', '/baas/supabase', 'src/pages/baas/supabase.astro'],
   ['src/pages/en/map/auth.astro', '/en/baas/supabase', 'src/pages/en/baas/supabase.astro'],
-  ['src/pages/path/mission.astro', '/path/60min', 'src/pages/path/60min.astro'],
-  ['src/pages/en/path/mission.astro', '/en/path/60min', 'src/pages/en/path/60min.astro'],
+  ['src/data/missions.ko.ts', '/path/60min', 'src/pages/path/60min.astro'],
+  ['src/data/missions.en.ts', '/en/path/60min', 'src/pages/en/path/60min.astro'],
   ['src/pages/en/map/env-basics.astro', '/en/fix/env', 'src/pages/en/fix/env.astro'],
  ];
  for (const [source, target, page] of links) {
@@ -213,4 +213,57 @@ test('A11Y-01: the reported copy, runtime, error, and warning text colors meet 4
  assert.ok(contrastRatio('#ffffff', '#15803d') >= 4.5);
  assert.ok(contrastRatio('#F85149', '#161B22') >= 4.5);
  assert.ok(contrastRatio('#E3B341', blend('#9E6A03', '#161B22', 0.2)) >= 4.5);
+});
+
+test('reflection opens editable, restores notes and protects competing edits', () => {
+  reset();
+  const notes = load('src/components/MissionNotes.tsx').default;
+  const key = 'choorai-mission-reflection-v1';
+  const view = () => { cursor = 0; effects = []; return notes({ en: true }); };
+  const field = () => nodes(view(), n => n.type === 'textarea')[0].props;
+  const button = name => nodes(view(), n => n.type === 'button' && contentText(n) === name)[0].props;
+  view();
+  effects[0]();
+  assert.equal(field().disabled, false);
+  assert.equal(button('Save reflection').disabled, true);
+  field().onChange({ target: { value: 'pending' } });
+  store.set(key, JSON.stringify({service: 'remote', api: 'saved'}));
+  button('Save reflection').onClick();
+  assert.equal(field().value, 'pending');
+  assert.equal(writes, 0);
+  button('Keep my edit').onClick();
+  button('Save reflection').onClick();
+  assert.deepEqual(JSON.parse(store.get(key)), { service: 'pending', api: 'saved' });
+  states = [];
+  view();
+  effects[0]();
+  assert.equal(field().value, 'pending');
+  assert.equal(button('Save reflection').disabled, true);
+});
+
+test('14-day summaries use the same ordered IDs and stay independent of the quick start', () => {
+  reset();
+  const { readMissions, MISSION_KEY, LEGACY_KEY, saveMissionChecks } = load('src/lib/learning/missionProgress.ts');
+  const ko = load('src/data/missions.ko.ts').missions;
+  const en = load('src/data/missions.en.ts').missions;
+  const ids = ko.map(item => item.id);
+  assert.equal(new Set(ids).size, 14);
+  assert.deepEqual(en.map(item => item.id), ids);
+  for (const [prefix, items] of [['', ko], ['/en', en]]) {
+    for (const item of items.slice(-2)) {
+      assert.ok(item.links.some(link => link.href === prefix + '/path/mission/complete/'));
+      assert.ok(item.links.every(link => !link.href.includes('60min/complete')));
+    }
+    assert.ok(existsSync('src/pages' + prefix + '/path/mission/complete/index.astro'));
+  }
+  store.set('checklist-60min-step1', JSON.stringify(ids));
+  assert.equal(readMissions(ko).size, 0);
+  store.set(LEGACY_KEY, JSON.stringify([...ids.slice(2), 'obsolete']));
+  store.set(MISSION_KEY, JSON.stringify([ids[1]]));
+  assert.equal(readMissions(en).size, 13);
+  assert.equal(saveMissionChecks(ko, new Map([[ids[0], true]])).size, 14);
+  assert.equal(readMissions(en).size, 14);
+  store.set(MISSION_KEY, 'broken');
+  assert.throws(() => saveMissionChecks(en, new Map([[ids[1], false]])));
+  assert.equal(store.get(MISSION_KEY), 'broken');
 });

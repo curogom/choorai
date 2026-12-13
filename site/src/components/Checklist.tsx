@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { notifyProgressChange } from '../lib/progressStore';
 
+import { readMissions, saveMissionChecks, withMissionLock, MISSION_KEY } from '../lib/learning/missionProgress';
+
 interface ChecklistItem {
   id: string;
   label: string;
@@ -44,17 +46,21 @@ export default function Checklist({
   const [showCelebration, setShowCelebration] = useState(false);
   const [storageMessage, setStorageMessage] = useState('');
 
+  const mission = storageKey === 'mission-2week-v2';
+  const [pending] = useState(new Map<string, boolean>());
+
   // localStorage에서 상태 로드
   useEffect(() => {
     const load = () => {
-      const keys = storageKey === 'mission-2week-v2'
-        ? [storageKey, 'mission-2week-v2-en'] : [storageKey];
-      const ids = new Set<string>();
       try {
-        for (const key of keys) {
-          const parsed = JSON.parse(localStorage.getItem(`checklist-${key}`) || '[]');
+        const ids = new Set<string>();
+        if (mission) {
+          for (const id of readMissions(items)) ids.add(id);
+          for (const [id, value] of pending) value ? ids.add(id) : ids.delete(id);
+        } else {
+          const parsed = JSON.parse(localStorage.getItem(`checklist-${storageKey}`) || '[]');
           if (Array.isArray(parsed)) parsed.forEach((id) => {
-            if (items.some((item) => item.id === id)) ids.add(id);
+            if (items.some(item => item.id === id)) ids.add(id);
           });
         }
         setChecked(ids);
@@ -91,9 +97,20 @@ export default function Checklist({
     if (next.has(id)) next.delete(id);
     else next.add(id);
     setChecked(next);
+    if (mission) {
+      pending.set(id, next.has(id));
+      setStorageMessage('');
+      withMissionLock(MISSION_KEY, () => {
+        if (!pending.size) return;
+        const saved = saveMissionChecks(items, pending);
+        pending.clear();
+        setChecked(saved);
+        setStorageMessage(l.saved);
+      }, () => setStorageMessage(l.saveFailed));
+      return;
+    }
     try {
       localStorage.setItem(`checklist-${storageKey}`, JSON.stringify([...next]));
-      if (storageKey === 'mission-2week-v2') localStorage.removeItem('checklist-mission-2week-v2-en');
       setStorageMessage(l.saved);
       if (storageKey.startsWith('60min')) notifyProgressChange();
     } catch {
@@ -152,7 +169,7 @@ export default function Checklist({
               {/* 체크 아이콘 */}
               <svg
                 className={`
-                  absolute left-1 top-1.5 w-4 h-4 text-background
+                  pointer-events-none absolute left-1 top-1.5 w-4 h-4 text-background
                   transition-opacity
                   ${checked.has(item.id) ? 'opacity-100' : 'opacity-0'}
                 `}
