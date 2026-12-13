@@ -735,6 +735,7 @@ export default function ButtonMessageLesson({ locale = 'ko' }: { locale?: Locale
     {stage >= 2 && <section className="rounded-2xl border border-border bg-surface p-4 sm:p-6" aria-labelledby="repair-title">
       <h2 id="repair-title" className="text-xl font-bold">{ui.repair}</h2>
       <p className="mt-2 text-sm text-text-secondary">{ui.repairBody}</p>
+      <p className="mt-2 text-sm text-primary">{locale === 'en' ? 'Confirm the repair, then change the message and run it again to reveal the next lesson.' : '수정을 확인한 뒤 문구를 바꾸고 다시 실행해 변형까지 확인하면 다음 수업이 열립니다.'}</p>
       <p className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-100" role="status">
         {!previewIsCurrent
           ? ui.previewRequired
@@ -766,6 +767,7 @@ export default function ButtonMessageLesson({ locale = 'ko' }: { locale?: Locale
       <p className="mt-3 text-sm text-primary" role="status">{ui.stage(stage)}</p>
       <div className="mt-5 border-t border-border pt-4" aria-labelledby="button-lesson-next-title">
         <h3 id="button-lesson-next-title" className="font-bold">{ui.nextTitle}</h3>
+        <p className="mt-2 text-sm">{locale === 'en' ? 'Without installing anything, try changing both the button color and message. Run and click again to check both.' : '설치 없이 더 해 보려면 버튼 색과 문구를 함께 바꾸고 다시 실행해 보세요. 새 색이 보이고 클릭하면 새 문구가 뜨는지 확인하세요.'}</p>
         <p className="mt-2 text-sm text-text-secondary">{ui.nextBody}</p>
         <a onClick={() => buttonAction('next', locale)} className="mt-3 inline-block font-semibold text-primary underline underline-offset-2" href={`${locale === 'en' ? '/en' : ''}/start/60min/frontend/react`}>{ui.nextLink}</a>
       </div>

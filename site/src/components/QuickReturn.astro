@@ -1,0 +1,33 @@
+---
+interface Props { lang: 'ko' | 'en' }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const prefix = en ? '/en' : '';
+---
+<a id="quick-connect" class="quick-return" href={prefix + '/start/60min/connect/#retry'}>
+  ← {en ? 'Retry the 60-minute connection' : '60분 연결 단계에서 다시 시도'}
+</a>
+<a id="quick-deploy" class="quick-return" href={prefix + '/start/60min/deploy/#verify-deploy'}>
+  ← {en ? 'Retry the 60-minute deployment checks' : '60분 배포 단계에서 다시 확인'}
+</a>
+<style>
+  .quick-return { display: none; scroll-margin-top: 6rem; }
+  .quick-return:target { @apply block mx-auto max-w-4xl p-6 font-bold text-primary; }
+  .quick-return:target ~ :global(div [data-mission-return]) { display: none; }
+</style>
+<script>
+  // Keep only known course fragments across language and troubleshooting links.
+  const updateReturn = () => {
+    if (!document.getElementById('quick-connect')) return;
+    const hash = ['#quick-connect', '#quick-deploy'].includes(location.hash) ? location.hash : '';
+    document.querySelectorAll<HTMLAnchorElement>('a[data-language], #docs-main a[href]').forEach(link => {
+      if (link.origin === location.origin && /^\/(en\/)?fix(\/|$)/.test(link.pathname)) {
+        if ((hash && !link.hash) || link.hash.startsWith('#quick-')) {
+          link.setAttribute('href', link.pathname + link.search + hash);
+        }
+      }
+    });
+  };
+  updateReturn();
+  window.addEventListener('hashchange', updateReturn);
+</script>

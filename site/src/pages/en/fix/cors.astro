@@ -60,7 +60,7 @@ const faqStructuredData = {
       </p>
     </header>
 
-    <a href="/en/path/mission/#mission-connect" class="mb-6 inline-block rounded-lg border border-primary/40 px-4 py-3 font-bold text-primary">
+    <a data-mission-return href="/en/path/mission/#mission-connect" class="mb-6 inline-block rounded-lg border border-primary/40 px-4 py-3 font-bold text-primary">
       ← Resume Day 6 checkpoints
     </a>
 
@@ -76,7 +76,7 @@ const faqStructuredData = {
 
     <!-- Error card -->
     <section class="mb-8 space-y-6">
-      <ErrorCard
+      <ErrorCard locale="en"
         client:load
         errorMessage="Access to XMLHttpRequest at 'http://api.example.com' from origin 'http://localhost:3000' has been blocked by CORS policy"
         errorCode="403"

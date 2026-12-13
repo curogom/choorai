@@ -33,15 +33,15 @@ const prerequisites = [
   },
   {
     id: 'editor',
-    label: 'Install a code editor',
-    description: 'Antigravity recommended, or VS Code',
+    label: 'Verify editor and tools',
+    description: 'Git, Node 22.12+, npm and Python 3.10+ for FastAPI',
   },
 ];
 ---
 
 <DocsLayout
-  title="60-Minute Challenge - Deploy Your First Web Service"
-  description="Deploy your own web service in 60 minutes with the help of AI"
+  title="60-Minute Challenge - Publish Your First Screen"
+  description="Build and connect a project list locally and publish the screen after setup"
   currentPath="/path/60min"
   lang="en"
 >
@@ -67,15 +67,13 @@ const prerequisites = [
 
     <!-- Page Title -->
     <header class="mb-8 pb-6 border-b border-border">
-      <MetaBadge icon="clock" text="Estimated time: 60 min" />
+      <MetaBadge icon="clock" text="10 min readiness check · allow extra time for installs" />
       <h1 class="text-3xl md:text-4xl font-black text-white mb-4">
         Step 1: Preparation
       </h1>
-      <p class="text-text-secondary text-lg leading-relaxed">
-        It's perfectly fine if you have zero coding experience. With the help of AI, let's deploy your first web service in 60 minutes.
-        In this step, we'll prepare the necessary accounts and tools.
-      </p>
+      <p class="text-text-secondary text-lg leading-relaxed">After setup, budget 10 minutes for checks, 15 for UI, 15 for server, 10 for connection and 10 to publish the screen. Hosting the API is a separate task. New here? Start with the <a href="/en/path/mission/">14-day mission</a>.</p>
     </header>
+    <p class="mb-6 text-text-secondary">Start with React and FastAPI or use the same example with another pairing. Install Git and open a fresh practice directory in macOS, Linux or WSL on Windows. AI is optional.</p>
 
     <!-- TL;DR -->
     <section class="mb-10">
@@ -85,7 +83,7 @@ const prerequisites = [
           <li>Install Antigravity or VS Code</li>
           <li>Install Node.js</li>
           <li>Learn basic terminal usage</li>
-          <li>Prepare an AI chat (ChatGPT, Claude, etc.)</li>
+          <li>Install Git. AI chat is optional.</li>
         </ul>
       </Callout>
     </section>
@@ -169,20 +167,20 @@ const prerequisites = [
         </p>
 
         <div class="grid md:grid-cols-3 gap-4 mb-6 mt-4">
-          <EditorCard
+          <EditorCard locale="en"
             title="Antigravity"
             description="Google's free AI editor"
             href="https://antigravity.google"
             linkText="antigravity.google →"
             isRecommended={true}
           />
-          <EditorCard
+          <EditorCard locale="en"
             title="VS Code"
             description="The most widely used free editor"
             href="https://code.visualstudio.com"
             linkText="code.visualstudio.com →"
           />
-          <EditorCard
+          <EditorCard locale="en"
             title="Cursor"
             description="AI-powered editor (paid)"
             href="https://cursor.sh"
@@ -192,7 +190,7 @@ const prerequisites = [
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Install Node.js</h3>
         <p class="text-text-secondary mb-4">
-          This is the JavaScript runtime environment. Install the LTS version.
+          This is the JavaScript runtime environment. Use Node 22.12 or a newer LTS version.
         </p>
 
         <div class="mb-4">
@@ -211,7 +209,7 @@ const prerequisites = [
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Install Python</h3>
         <p class="text-text-secondary mb-4">
-          Used for backend development. Install Python 3.10 or later.
+          Only required for FastAPI. Install Python 3.10 or later.
         </p>
 
         <div class="mb-4">
@@ -235,9 +233,11 @@ const prerequisites = [
         <div class="mt-4">
           <CodeBlock locale="en"
             client:load
-            code={`node --version
+            code={`pwd
+git --version
+node --version
 npm --version
-python3 --version`}
+python3 --version  # FastAPI`}
             filename="Terminal"
           />
         </div>
@@ -260,9 +260,9 @@ python3 --version`}
 
         <PromptBox locale="en"
           client:load
-          prompt="I have zero programming experience. I want to build a simple to-do list app with React and FastAPI and deploy it to Cloudflare. Please explain step by step in a very easy way."
+          prompt="Explain how my chosen UI (React or Vue) and server (FastAPI or Hono) display projects. GET /api/v1/projects returns items and total. Each row has id, name and description."
           title="Starter Prompt"
-          description="Copy and paste the prompt above to your AI. You'll get a friendly, detailed response."
+          description="Keep only the technologies you chose. Compare the answer with the working example."
         />
       </section>
 

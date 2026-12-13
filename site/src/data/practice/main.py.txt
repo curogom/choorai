@@ -1,0 +1,43 @@
+import os
+from itertools import count
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+
+app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[os.getenv("WEB_ORIGIN", "http://localhost:5173")],
+    allow_methods=["GET", "POST", "DELETE"],
+    allow_headers=["Content-Type"],
+)
+
+class Project(BaseModel):
+    name: str = Field(min_length=1, max_length=60, pattern=r"\S")
+    description: str = Field(max_length=200)
+
+projects = [{"id": 1, "name": "Demo", "description": "First project"}]
+ids = count(2)
+
+@app.get("/health")
+def health():
+    return {"ok": True}
+
+@app.get("/api/v1/projects")
+async def list_projects():
+    return {"items": projects, "total": len(projects)}
+
+if os.getenv("LOCAL_PRACTICE") == "1":
+    @app.post("/api/v1/projects", status_code=201)
+    async def create(project: Project):
+        item = {"id": next(ids), **project.model_dump()}
+        projects.append(item)
+        return item
+
+    @app.delete("/api/v1/projects/{project_id}")
+    async def remove(project_id: int):
+        for item in projects:
+            if item["id"] == project_id:
+                projects.remove(item)
+                return item
+        raise HTTPException(404, "Missing project")

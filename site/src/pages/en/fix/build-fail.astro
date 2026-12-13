@@ -58,7 +58,7 @@ const faqStructuredData = {
       </p>
     </header>
 
-    <a href="/en/path/mission/#mission-first-deploy" class="mb-6 inline-block rounded-lg border border-primary/40 px-4 py-3 font-bold text-primary">
+    <a data-mission-return href="/en/path/mission/#mission-first-deploy" class="mb-6 inline-block rounded-lg border border-primary/40 px-4 py-3 font-bold text-primary">
       ← Resume Day 7 checkpoints
     </a>
 
@@ -74,7 +74,7 @@ const faqStructuredData = {
     </section>
 
     <section class="mb-8 space-y-6">
-      <ErrorCard
+      <ErrorCard locale="en"
         client:load
         errorMessage='Error: Command "npm run build" exited with 1'
         errorCode="BUILD_FAIL"
@@ -89,7 +89,7 @@ const faqStructuredData = {
         aiPrompt="I ran npm run build and got an error. Error message: [paste error here]. How do I fix it?"
       />
 
-      <ErrorCard
+      <ErrorCard locale="en"
         client:load
         errorMessage="Module not found: Can't resolve 'package-name'"
         severity="warning"
@@ -98,7 +98,7 @@ const faqStructuredData = {
         aiPrompt="I'm getting Module not found: Can't resolve 'axios' error. How do I fix it?"
       />
 
-      <ErrorCard
+      <ErrorCard locale="en"
         client:load
         errorMessage="Type error: Property 'xxx' does not exist on type 'yyy'"
         severity="warning"

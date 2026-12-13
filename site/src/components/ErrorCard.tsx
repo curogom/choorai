@@ -3,6 +3,7 @@ import { useState } from 'react';
 type Severity = 'critical' | 'warning' | 'info';
 
 interface ErrorCardProps {
+  locale?: 'ko' | 'en';
   errorMessage: string;
   errorCode?: string;
   severity?: Severity;
@@ -31,6 +32,7 @@ const severityConfig: Record<Severity, { label: string; bgClass: string; textCla
 };
 
 export default function ErrorCard({
+  locale = 'ko',
   errorMessage,
   errorCode,
   severity = 'critical',
@@ -62,10 +64,10 @@ export default function ErrorCard({
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2 mb-1">
             <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${config.bgClass} ${config.textClass}`}>
-              {config.label}
+              {locale === 'en' ? { critical: 'Critical', warning: 'Warning', info: 'Info' }[severity] : config.label}
             </span>
             {errorCode && (
-              <span className="text-text-secondary text-xs font-mono">코드: {errorCode}</span>
+              <span className="text-text-secondary text-xs font-mono">{locale === 'en' ? 'Code' : '코드'}: {errorCode}</span>
             )}
           </div>
           <h3 className="text-error-light text-lg font-bold font-mono tracking-tight break-all">
@@ -81,7 +83,7 @@ export default function ErrorCard({
               <svg className="w-4 h-4 text-warning-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              원인
+              {locale === 'en' ? 'Cause' : '원인'}
             </span>
             <p className="text-text-secondary text-sm leading-relaxed">{cause}</p>
           </div>
@@ -92,7 +94,7 @@ export default function ErrorCard({
               <svg className="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              해결책
+              {locale === 'en' ? 'Solution' : '해결책'}
             </span>
 
             {solutionCode ? (
@@ -121,14 +123,14 @@ export default function ErrorCard({
               <svg className="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
-              복사됨!
+              {locale === 'en' ? 'Copied!' : '복사됨!'}
             </>
           ) : (
             <>
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
               </svg>
-              해결책 복사
+              {locale === 'en' ? 'Copy solution' : '해결책 복사'}
             </>
           )}
         </button>
@@ -149,14 +151,14 @@ export default function ErrorCard({
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
-                복사됨!
+                {locale === 'en' ? 'Copied!' : '복사됨!'}
               </>
             ) : (
               <>
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                 </svg>
-                AI에게 물어보기
+                {locale === 'en' ? 'Ask AI' : 'AI에게 물어보기'}
               </>
             )}
           </button>

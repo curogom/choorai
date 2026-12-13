@@ -1,10 +1,10 @@
 ---
+import ProjectForm from '../../../../components/ProjectForm.astro';
 import DocsLayout from '../../../../layouts/DocsLayout.astro';
 import Stepper from '../../../../components/Stepper';
 import ChallengeProgressBar from '../../../../components/ChallengeProgressBar';
 import Checklist from '../../../../components/Checklist';
 import CodeBlock from '../../../../components/CodeBlock';
-import PromptBox from '../../../../components/PromptBox';
 import Callout from '../../../../components/Callout';
 import SectionHeader from '../../../../components/SectionHeader';
 import MetaBadge from '../../../../components/MetaBadge';
@@ -23,7 +23,7 @@ const checklist = [
   { id: 'vite', label: 'Vite 프로젝트 생성', description: 'npm create vite' },
   { id: 'tailwind', label: 'Tailwind CSS 설치', description: '스타일링 프레임워크' },
   { id: 'dev', label: '개발 서버 실행', description: 'npm run dev로 확인' },
-  { id: 'component', label: '첫 컴포넌트 생성', description: 'AI로 UI 만들기' },
+  { id: 'component', label: '첫 컴포넌트 생성', description: '폼 입력과 삭제 확인' },
 ];
 ---
 
@@ -73,9 +73,9 @@ const checklist = [
     <section class="mb-10">
       <Callout client:load variant="tip" title="TL;DR (3줄 요약)">
         <ul class="list-disc list-inside space-y-1 mt-2">
-          <li><code>npm create vite@latest</code>로 Vue 프로젝트 생성</li>
+          <li><code>npm create vite@7.1.1</code>로 Vue 프로젝트 생성</li>
           <li>Tailwind CSS 설치로 스타일링 준비</li>
-          <li>AI에게 "할 일 목록 UI 만들어줘" 요청</li>
+          <li>프로젝트 입력과 목록 확인</li>
         </ul>
       </Callout>
     </section>
@@ -105,10 +105,10 @@ const checklist = [
         <CodeBlock
           client:load
           code={`# 프로젝트 생성
-npm create vite@latest my-todo -- --template vue-ts
+npm create vite@7.1.1 my-admin -- --template vue-ts
 
 # 폴더로 이동
-cd my-todo
+cd my-admin
 
 # 의존성 설치
 npm install`}
@@ -193,7 +193,7 @@ export default {
 
         <CodeBlock
           client:load
-          code={`npm run dev`}
+          code={`npm run dev -- --port 5173 --strictPort`}
           filename="터미널"
         />
 
@@ -214,94 +214,9 @@ export default {
         </div>
       </section>
 
-      <!-- 섹션 4: AI로 UI 만들기 -->
-      <section class="mb-10">
-        <SectionHeader number={4} title="AI로 UI 만들기" />
+      <!-- 섹션 4: 폼 입력과 삭제 확인 -->
+      <ProjectForm locale="ko" framework="vue" />
 
-        <p class="text-text-secondary mb-6">
-          이제 AI에게 할 일 관리 UI를 만들어달라고 요청합니다.
-          아래 프롬프트를 복사해서 Antigravity 또는 ChatGPT에 붙여넣으세요.
-        </p>
-
-        <PromptBox
-          client:load
-          prompt={`Vue 3 + TypeScript + Tailwind로 할 일 관리 앱을 만들어줘.
-
-요구사항:
-1. src/App.vue에 메인 레이아웃 (헤더 + 콘텐츠)
-2. 할 일 목록을 보여주는 리스트 UI
-3. 새 할 일 입력 폼
-4. 완료 체크박스 (토글)
-5. 할 일 삭제 버튼
-6. 지금은 ref()로 로컬 데이터 관리 (나중에 API 연결할 거야)
-
-스타일:
-- 다크 모드 배경 (bg-gray-900)
-- 카드는 bg-gray-800
-- 완료된 항목은 취소선
-
-파일 구조:
-- src/App.vue
-- src/components/TodoForm.vue
-- src/components/TodoItem.vue
-- src/types/index.ts`}
-          title="AI 프롬프트"
-          description="위 프롬프트를 AI에게 전달하세요. Antigravity를 사용한다면 Cmd+L로 에이전트 패널을 열 수 있습니다."
-        />
-
-        <Callout client:load variant="warning" title="Vue 3 Composition API">
-          <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
-            <li><code>&lt;script setup&gt;</code> 문법 사용 권장</li>
-            <li><code>ref()</code>로 반응형 상태 관리</li>
-            <li><code>v-model</code>로 입력 바인딩</li>
-          </ul>
-        </Callout>
-      </section>
-
-      <!-- 섹션 5: 예상 결과물 -->
-      <section class="mb-10">
-        <SectionHeader number={5} title="예상 결과물" />
-
-        <p class="text-text-secondary mb-4">
-          AI가 만들어준 코드를 적용하면 이런 화면이 나옵니다:
-        </p>
-
-        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
-          <div class="flex justify-between items-center mb-6">
-            <h3 class="text-xl font-bold text-white">할 일 목록</h3>
-            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
-          </div>
-
-          <!-- 입력 폼 미리보기 -->
-          <div class="flex gap-2 mb-6">
-            <div class="flex-1 bg-gray-900 rounded px-3 py-2 text-gray-500 text-sm">새 할 일을 입력하세요...</div>
-            <div class="bg-blue-600 text-white px-4 py-2 rounded text-sm font-medium">추가</div>
-          </div>
-
-          <!-- 리스트 미리보기 -->
-          <div class="space-y-2">
-            <div class="flex items-center gap-3 bg-gray-900 rounded-lg p-3">
-              <input type="checkbox" class="w-5 h-5 rounded" />
-              <span class="flex-1 text-white">Vue 3 배우기</span>
-              <button class="text-red-400 text-sm">삭제</button>
-            </div>
-            <div class="flex items-center gap-3 bg-gray-900 rounded-lg p-3">
-              <input type="checkbox" checked class="w-5 h-5 rounded" />
-              <span class="flex-1 text-gray-500 line-through">프로젝트 생성</span>
-              <button class="text-red-400 text-sm">삭제</button>
-            </div>
-          </div>
-        </div>
-
-        <p class="text-text-secondary mt-4 text-sm">
-          완성된 예제 코드는
-          <a href="https://github.com/curogom/choorai/tree/main/examples/b2c-todo/web-vue" class="text-primary hover:underline">
-            GitHub 저장소
-          </a>에서 확인할 수 있습니다.
-        </p>
-      </section>
-
-      <!-- 체크리스트 -->
       <section class="mb-10">
         <Checklist
           client:load

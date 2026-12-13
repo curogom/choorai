@@ -26,12 +26,12 @@ function buildStepsKo(frontend: FrontendChoice, backend: BackendChoice): PathSte
   const backendHref = backend === 'hono' ? '/start/60min/backend/hono' : '/start/60min/backend/fastapi';
 
   return [
-    { id: 'tools', step: 1, title: '도구 준비하기', description: 'VS Code, Git, Node.js 설치', estimatedTime: '10분', href: '/path/60min' },
+    { id: 'tools', step: 1, title: '도구 준비하기', description: '편집기, Git, Node와 선택한 서버 준비 확인', estimatedTime: '10분', href: '/path/60min' },
     { id: `frontend-${frontend}`, step: 2, title: frontendTitle, description: frontendDesc, estimatedTime: '15분', href: frontendHref },
-    { id: `backend-${backend}`, step: 3, title: backendTitle, description: backendDesc, estimatedTime: '20분', href: backendHref },
+    { id: `backend-${backend}`, step: 3, title: backendTitle, description: backendDesc, estimatedTime: '15분', href: backendHref },
     { id: 'connect', step: 4, title: '프론트-백엔드 연결', description: 'API 연동 및 CORS 설정', estimatedTime: '10분', href: '/start/60min/connect' },
-    { id: 'deploy', step: 5, title: '배포하기', description: 'Cloudflare Pages + Cloud Run 배포', estimatedTime: '15분', href: '/start/60min/deploy' },
-    { id: 'complete', step: 6, title: '완료!', description: '축하합니다! 첫 서비스를 배포했습니다', estimatedTime: '', href: '/start/60min/complete' },
+    { id: 'deploy', step: 5, title: '배포하기', description: 'Cloudflare Pages 화면 공개', estimatedTime: '10분', href: '/start/60min/deploy' },
+    { id: 'complete', step: 6, title: '완료!', description: '체크리스트와 실제 화면을 비교하세요', estimatedTime: '', href: '/start/60min/complete' },
   ];
 }
 
@@ -45,41 +45,41 @@ function buildStepsEn(frontend: FrontendChoice, backend: BackendChoice): PathSte
   const backendHref = backend === 'hono' ? '/en/start/60min/backend/hono' : '/en/start/60min/backend/fastapi';
 
   return [
-    { id: 'tools', step: 1, title: 'Set Up Tools', description: 'Install VS Code, Git, Node.js', estimatedTime: '10 min', href: '/en/path/60min' },
+    { id: 'tools', step: 1, title: 'Set Up Tools', description: 'Check tools and the selected runtime', estimatedTime: '10 min', href: '/en/path/60min' },
     { id: `frontend-${frontend}`, step: 2, title: frontendTitle, description: frontendDesc, estimatedTime: '15 min', href: frontendHref },
-    { id: `backend-${backend}`, step: 3, title: backendTitle, description: backendDesc, estimatedTime: '20 min', href: backendHref },
+    { id: `backend-${backend}`, step: 3, title: backendTitle, description: backendDesc, estimatedTime: '15 min', href: backendHref },
     { id: 'connect', step: 4, title: 'Connect Front & Back', description: 'API integration & CORS setup', estimatedTime: '10 min', href: '/en/start/60min/connect' },
-    { id: 'deploy', step: 5, title: 'Deploy', description: 'Deploy to Cloudflare Pages + Cloud Run', estimatedTime: '15 min', href: '/en/start/60min/deploy' },
-    { id: 'complete', step: 6, title: 'Done!', description: 'Congratulations! You deployed your first service', estimatedTime: '', href: '/en/start/60min/complete' },
+    { id: 'deploy', step: 5, title: 'Deploy', description: 'Publish the screen on Cloudflare Pages', estimatedTime: '10 min', href: '/en/start/60min/deploy' },
+    { id: 'complete', step: 6, title: 'Done!', description: 'Review your checklist and public screen', estimatedTime: '', href: '/en/start/60min/complete' },
   ];
 }
 
 const i18n = {
   ko: {
-    completeBadge: '60분 완주 완료!',
+    completeBadge: '60분 과정 체크리스트 완료',
     completeTitle: '축하합니다!',
-    completeDesc: '첫 서비스 배포를 성공적으로 마쳤습니다. 이제 더 많은 기능을 추가해보세요.',
+    completeDesc: '체크리스트에 모두 표시했습니다. 공개 화면과 API 응답은 각각 확인하세요.',
     browseMap: 'Map 둘러보기',
-    addAuth: '인증 추가하기',
+    reviewAction: '진도와 배포 확인',
     estimated: '예상',
     progressLabel: '60분 완주 진행률',
     start: '시작하기',
     continue: '계속하기',
     mapHref: '/map',
-    authHref: '/map/auth',
+    reviewHref: '/start/60min/complete/',
   },
   en: {
-    completeBadge: '60-Minute Challenge Complete!',
+    completeBadge: '60-minute checklist complete',
     completeTitle: 'Congratulations!',
-    completeDesc: 'You successfully deployed your first service. Now try adding more features.',
+    completeDesc: 'You marked every checklist item. Verify the public screen and API response separately.',
     browseMap: 'Browse Map',
-    addAuth: 'Add Auth',
+    reviewAction: 'Review deployment',
     estimated: 'Est.',
     progressLabel: '60-min challenge progress',
     start: 'Get Started',
     continue: 'Continue',
     mapHref: '/en/map',
-    authHref: '/en/map/auth',
+    reviewHref: '/en/start/60min/complete/',
   },
 };
 
@@ -150,8 +150,8 @@ export default function NextActionCard({ locale = 'ko', onStartClick }: NextActi
               <a href={t.mapHref} className="px-4 py-2 text-sm font-medium bg-surface hover:bg-surface-elevated border border-border rounded-lg transition-colors">
                 {t.browseMap}
               </a>
-              <a href={t.authHref} className="px-4 py-2 text-sm font-medium bg-primary/20 text-primary hover:bg-primary/30 border border-primary/30 rounded-lg transition-colors">
-                {t.addAuth}
+              <a href={t.reviewHref} className="px-4 py-2 text-sm font-medium bg-primary/20 text-primary hover:bg-primary/30 border border-primary/30 rounded-lg transition-colors">
+                {t.reviewAction}
               </a>
             </div>
           </div>

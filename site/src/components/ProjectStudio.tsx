@@ -392,7 +392,11 @@ export default function ProjectStudio({ locale = 'ko' }: { locale?: Locale }) {
         </section>
         <section className="min-w-0 space-y-3" aria-label={ui.preview}><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-bold text-white">{ui.preview}</h2><span className="text-xs text-text-secondary">{matchesSaved ? ui.savedLabel : ui.notSaved}</span></div><Preview key={previewResetKey} program={programDraft} notes={run?.workspace.notes || []} locale={locale} canAdd={canUsePreview} onAdd={addNoteFromPreview} onDelete={deleteNote}/>{!canUsePreview && <p className="text-xs text-text-secondary">{ui.requires}</p>}</section>
         <section className="flex flex-wrap gap-2 rounded-xl border border-border p-4"><button className={button} disabled={!loaded || Boolean(state?.blocked) || Boolean(outputReadError)} onClick={saveInBrowser}>{state?.blocked ? ui.saveUnavailable : ui.save}</button><button className={button} disabled={!loaded} onClick={exportProject}>{ui.export}</button><button className={button} disabled={!loaded} onClick={restore}>{ui.restore}</button><p className="basis-full text-xs text-text-secondary">{ui.exportHelp}</p></section>
-        {allVerified && <section role="status" className="rounded-xl border border-green-500/40 bg-green-500/10 p-4"><h2 className="font-bold text-green-200">{ui.done}</h2><p className="mt-2 text-sm text-text-secondary">{t(course.next, locale)}</p></section>}
+        {allVerified && <section role="status" className="rounded-xl border border-green-500/40 bg-green-500/10 p-4"><h2 className="font-bold text-green-200">{ui.done}</h2><p className="mt-2 text-sm text-text-secondary">{t(course.next, locale)}</p>
+          <a className="mt-3 inline-block text-primary" href={(locale === 'en' ? '/en' : '') + '/path/mission/#mission-frontend-action'}>
+            {locale === 'en' ? 'Apply input checks on Day 4' : '4일차에 입력 검증 적용하기'} →
+          </a>
+        </section>}
         <p className="text-xs text-text-secondary">{ui.noCode} {ui.selfCheck}</p>
         {!loaded && <p className="text-sm text-text-secondary" role="status">{ui.loading}</p>}
       </section>

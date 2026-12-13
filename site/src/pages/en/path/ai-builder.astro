@@ -3,7 +3,6 @@ import DocsLayout from '../../../layouts/DocsLayout.astro';
 import Callout from '../../../components/Callout';
 import PromptBox from '../../../components/PromptBox';
 import Checklist from '../../../components/Checklist';
-import PageNavigation from '../../../components/PageNavigation.astro';
 
 const stages = [
   {
@@ -24,7 +23,7 @@ const stages = [
     id: 'rag',
     day: 'Day 2',
     duration: '90-120 min',
-    title: '2. Mini RAG',
+    title: 'Optional · 2. Mini RAG',
     href: '/en/map/ai/rag-basics',
     recipeHref: '/en/recipes/add-mini-rag',
     badge: 'Knowledge link',
@@ -38,7 +37,7 @@ const stages = [
     id: 'skill',
     day: 'Day 3',
     duration: '60-90 min',
-    title: '3. Skill / Tool',
+    title: 'Optional · 3. Skill / Tool',
     href: '/en/map/ai/skills',
     recipeHref: '/en/recipes/write-project-skill',
     badge: 'Repeated work',
@@ -52,7 +51,7 @@ const stages = [
     id: 'local-llm',
     day: 'Day 4',
     duration: '60-120 min',
-    title: '4. Local LLM',
+    title: 'Optional · 4. Local LLM',
     href: '/en/map/ai/local-llm',
     recipeHref: '/en/recipes/run-local-llm',
     badge: 'Model optionality',
@@ -71,7 +70,7 @@ const checklistItems = stages.map((stage) => ({
 }));
 
 const builderPrompt = `You are a senior engineer helping ship AI product features.
-My goal is to complete a minimal AI feature in 4 days with an eval harness, mini RAG, project Skill, and Local LLM decision criteria.
+Set evaluation criteria first. Select only the optional stages needed for my use case.
 Reply only in this structure:
 1) Output to finish today
 2) 3-5 implementation steps
@@ -101,15 +100,16 @@ Reply only in this structure:
       </div>
       <h1 class="text-3xl md:text-4xl font-black text-white mb-4">AI Service Builder</h1>
       <p class="text-text-secondary text-lg leading-relaxed">
-        Once you have shipped a deploy URL, the next step is putting AI features inside the product.
+        Choose this path when a feature of your service needs AI.
         This course connects RAG, eval harnesses, skills, and local LLMs into one operable feature path.
       </p>
+      <p class="mt-3 text-primary">Bring a feature and questions to evaluate. Allow 4½–7 hours for all stages. Use retrieval when you have documents. Skills and local models are optional. Leave unused stages unchecked.</p>
     </header>
 
     <section class="mb-10">
       <Callout client:load locale="en" variant="tip" title="Done criteria">
         <p class="mt-2 text-sm">
-          You are done when you can explain input data, retrieval evidence, model response, eval result, and fallback path.
+          Explain the inputs, model response, evaluation result and fallback. Include evidence when using retrieval.
         </p>
       </Callout>
     </section>
@@ -210,6 +210,10 @@ Reply only in this structure:
       </Callout>
     </section>
 
-    <PageNavigation currentPath="/path/ai-builder" lang="en" />
+    <section class="border-t border-border pt-6">
+      <h2 class="font-bold">Repeat the evaluation</h2>
+      <p class="my-3">Repeat the 20 Day 1 questions. Compare failures before and after the change and check that the system abstains without evidence.</p>
+      <a class="text-primary" href="/en/recipes/make-eval-harness/">Open the evaluation recipe →</a>
+    </section>
   </div>
 </DocsLayout>

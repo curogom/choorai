@@ -5,7 +5,6 @@ import PromptBox from '../../../components/PromptBox';
 import MissionCheckpoints from '../../../components/MissionCheckpoints';
 import Checklist from '../../../components/Checklist';
 import MetaBadge from '../../../components/MetaBadge';
-import PageNavigation from '../../../components/PageNavigation.astro';
 
 import { missions } from '../../../data/missions.en';
 
@@ -41,6 +40,7 @@ const week2 = missions.filter((mission) => mission.week === 2);
         This beta track is designed so beginners move by "completable missions" instead of browsing topic lists.
         Single goal: ship one working service with a public deploy URL within 14 days.
       </p>
+      <p class="mt-3 text-sm text-text-secondary">Estimated 18 h 30 min · save your place during Days 6 and 7. <a class="text-primary" href="/en/privacy/">Browser storage and privacy</a></p>
     </header>
 
     <section class="mb-10">
@@ -196,29 +196,16 @@ Do not give abstract theory. Give only executable steps.`}
       <Callout locale="en" client:load variant="tip" title="How this differs from Map">
         <ul class="list-disc list-inside mt-2 text-sm space-y-1">
           <li>Order is fixed by deliverables, not by topic exploration.</li>
-          <li>Each step has explicit stop criteria, so momentum is retained.</li>
+          <li>Pause after checking each step against its completion criteria.</li>
           <li>Recovery links are embedded for fast unblock.</li>
         </ul>
       </Callout>
     </section>
 
-    <section class="mb-10">
-      <Callout client:load locale="en" variant="info" title="Next step after Day 14">
-        <p class="mt-2 text-sm">
-          Once you have a deploy URL and retrospective note, the next step is adding AI features to the service.
-          Start with a harness, add a small RAG feature and Skill, then compare Local LLM options last.
-        </p>
-        <div class="flex flex-wrap gap-2 mt-4">
-          <a href="/en/path/ai-builder" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-primary text-background hover:bg-primary-hover transition-colors">
-            Start AI Service Builder
-          </a>
-          <a href="/en/map/ai/harness" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-background border border-border text-text-secondary hover:text-white hover:border-primary/40 transition-colors">
-            View Harness First
-          </a>
-        </div>
-      </Callout>
+    <section class="mt-8 border-t border-border pt-6">
+      <h2 class="text-lg font-bold">Your next step</h2>
+      <p class="my-3">Resume the first unfinished mission or pick one improvement in your review after Day 14.</p>
+      <a class="text-primary" href="/en/path/mission/complete/">Open progress and review →</a>
     </section>
-
-    <PageNavigation currentPath="/path/mission" lang="en" />
   </div>
 </DocsLayout>

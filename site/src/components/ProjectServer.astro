@@ -1,0 +1,27 @@
+---
+import CodeBlock from './CodeBlock';
+import python from '../data/practice/main.py.txt?raw';
+import node from '../data/practice/index.mjs.txt?raw';
+interface Props { locale: 'ko' | 'en'; server: 'fastapi' | 'hono' }
+const { locale, server } = Astro.props;
+const en = locale === 'en';
+const py = server === 'fastapi';
+const setup = py ? "python3 -m venv .venv\n.venv/bin/python -m pip install fastapi 'pydantic>=2' uvicorn" : 'npm init -y\nnpm install hono@4 @hono/node-server';
+const start = py ? '.venv/bin/python -m uvicorn main:app --port 8000' : 'node index.mjs';
+---
+<section class="mb-10">
+  <h2>{en ? '1. Start a separate server' : '1. 별도 서버 준비'}</h2>
+  <p>{en ? 'Leave Vite running. In a new macOS or Linux terminal (Windows: WSL), open the parent of my-admin. Keep the server outside the web folder.' : 'Vite는 켜 둡니다. 새 macOS·Linux 터미널(Windows는 WSL)에서 my-admin의 상위 폴더를 여세요. 웹 폴더 밖에 서버를 만듭니다.'}</p>
+  <CodeBlock client:load locale={locale} filename="Terminal" code={'mkdir my-admin-api\ncd my-admin-api\n' + setup} />
+  <h2>{en ? '2. Save the server file inside my-admin-api' : '2. my-admin-api에 서버 파일 저장'}</h2>
+  <p>{en ? 'Both servers return items and total. Each project has id, name and description. Data resets on restart. Use sample values only.' : '두 서버 모두 items(목록)와 total(개수)을 반환합니다. 프로젝트 한 건은 id, name, description으로 구성됩니다. 재시작하면 초기화되니 연습용 값만 쓰세요.'}</p>
+  <CodeBlock client:load locale={locale} filename={py ? 'main.py' : 'index.mjs'} code={py ? python : node} />
+  <h2>{en ? '3. Run locally and verify' : '3. 로컬 실행과 검증'}</h2>
+  <p>{en ? 'Only use LOCAL_PRACTICE=1 on your own computer. This enables POST and DELETE without login. Never set it on a public server.' : 'LOCAL_PRACTICE=1은 내 컴퓨터에서만 사용하세요. 로그인 없이 생성·삭제가 가능해지므로 공개 서버에는 설정하지 마세요.'}</p>
+  <CodeBlock client:load locale={locale} filename="Terminal" code={'LOCAL_PRACTICE=1 ' + start} />
+  <p>{en ? 'In another terminal check health, create one record, then find it in the list. The first run returns total 2. Stop with Ctrl+C if you need to restart.' : '다른 터미널에서 상태를 확인하고 한 건을 만든 뒤 목록에 나타나는지 확인하세요. 최초 실행 결과는 total 2입니다. 재시작할 때는 Ctrl+C로 멈춥니다.'}</p>
+  <CodeBlock client:load locale={locale} filename="Terminal" code={`curl -f http://127.0.0.1:8000/health
+curl -f -H 'Content-Type: application/json' -d '{"name":"Test","description":"Practice"}' http://127.0.0.1:8000/api/v1/projects
+curl -f http://127.0.0.1:8000/api/v1/projects`} />
+  <p>{en ? 'Connection refused? Check the server terminal, file name and port 8000. A 405 on POST means you should check local practice mode.' : '연결이 거부되면 서버 터미널과 파일명, 8000 포트를 확인하세요. POST가 405이면 로컬 실행 명령의 연습 모드를 확인하세요.'}</p>
+</section>

@@ -1,10 +1,10 @@
 ---
+import ProjectForm from '../../../../../components/ProjectForm.astro';
 import DocsLayout from '../../../../../layouts/DocsLayout.astro';
 import Stepper from '../../../../../components/Stepper';
 import ChallengeProgressBar from '../../../../../components/ChallengeProgressBar';
 import Checklist from '../../../../../components/Checklist';
 import CodeBlock from '../../../../../components/CodeBlock';
-import PromptBox from '../../../../../components/PromptBox';
 import Callout from '../../../../../components/Callout';
 import SectionHeader from '../../../../../components/SectionHeader';
 import MetaBadge from '../../../../../components/MetaBadge';
@@ -23,7 +23,7 @@ const checklist = [
   { id: 'vite', label: 'Create Vite project', description: 'npm create vite' },
   { id: 'tailwind', label: 'Install Tailwind CSS', description: 'Styling framework' },
   { id: 'dev', label: 'Run dev server', description: 'Verify with npm run dev' },
-  { id: 'component', label: 'Create first component', description: 'Build UI with AI' },
+  { id: 'component', label: 'Create first component', description: 'Test the form and delete action' },
 ];
 ---
 
@@ -74,9 +74,9 @@ const checklist = [
     <section class="mb-10">
       <Callout client:load variant="tip" title="TL;DR (3-line summary)" locale="en">
         <ul class="list-disc list-inside space-y-1 mt-2">
-          <li>Create a project with <code>npm create vite@latest</code></li>
+          <li>Create a project with <code>npm create vite@7.1.1</code></li>
           <li>Install Tailwind CSS for styling</li>
-          <li>Ask AI to "create a project list UI"</li>
+          <li>Test the project form and list</li>
         </ul>
       </Callout>
     </section>
@@ -106,7 +106,7 @@ const checklist = [
         <CodeBlock locale="en"
           client:load
           code={`# Create project
-npm create vite@latest my-admin -- --template react-ts
+npm create vite@7.1.1 my-admin -- --template react-ts
 
 # Navigate to folder
 cd my-admin
@@ -190,7 +190,7 @@ export default {
 
         <CodeBlock locale="en"
           client:load
-          code={`npm run dev`}
+          code={`npm run dev -- --port 5173 --strictPort`}
           filename="Terminal"
         />
 
@@ -211,101 +211,9 @@ export default {
         </div>
       </section>
 
-      <!-- Section 4: Build UI with AI -->
-      <section class="mb-10">
-        <SectionHeader number={4} title="Build UI with AI" />
+      <!-- Section 4: Test the form and delete action -->
+      <ProjectForm locale="en" framework="react" />
 
-        <p class="text-text-secondary mb-6">
-          Now let's ask AI to create a project management UI.
-          Copy the prompt below and paste it into Antigravity or ChatGPT.
-        </p>
-
-        <PromptBox locale="en"
-          client:load
-          prompt={`Build a project management app with React + TypeScript + Tailwind.
-
-Requirements:
-1. Main layout in src/App.tsx (header + content)
-2. Card UI showing a list of projects
-3. New project creation form (name, description inputs)
-4. Project delete button
-5. Use local state for data management for now (we'll connect an API later)
-
-Styling:
-- Dark mode background (bg-gray-900)
-- Cards with bg-gray-800 and hover effects
-- Blue accent colors (blue-500)
-
-File structure:
-- src/App.tsx
-- src/components/ProjectCard.tsx
-- src/components/ProjectForm.tsx
-- src/types/index.ts`}
-          title="AI Prompt"
-          description="Send this prompt to your AI. If you're using Antigravity, press Cmd+L to open the agent panel."
-        />
-
-        <Callout client:load variant="warning" title="Tips for Using AI Responses" locale="en">
-          <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
-            <li>Paste the AI-generated code directly into your files</li>
-            <li>If you get an error, show the error message to the AI</li>
-            <li>Ask "How do I fix this error?"</li>
-          </ul>
-        </Callout>
-      </section>
-
-      <!-- Section 5: Expected Result -->
-      <section class="mb-10">
-        <SectionHeader number={5} title="Expected Result" />
-
-        <p class="text-text-secondary mb-4">
-          After applying the AI-generated code, you should see a screen like this:
-        </p>
-
-        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
-          <div class="flex justify-between items-center mb-6">
-            <h3 class="text-xl font-bold text-white">Project Management</h3>
-            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
-          </div>
-
-          <div class="grid md:grid-cols-2 gap-4">
-            <!-- Form Preview -->
-            <div class="bg-gray-900 rounded-lg p-4">
-              <h4 class="text-sm font-medium text-gray-400 mb-3">New Project</h4>
-              <div class="space-y-3">
-                <div class="bg-gray-800 rounded px-3 py-2 text-gray-500 text-sm">Project name</div>
-                <div class="bg-gray-800 rounded px-3 py-2 text-gray-500 text-sm h-16">Description</div>
-                <div class="bg-blue-600 text-white text-center py-2 rounded text-sm font-medium">Create</div>
-              </div>
-            </div>
-
-            <!-- Card Preview -->
-            <div class="space-y-3">
-              <div class="bg-gray-900 rounded-lg p-4 border-l-4 border-blue-500">
-                <div class="flex justify-between items-start">
-                  <div>
-                    <h4 class="font-medium text-white">My First Project</h4>
-                    <p class="text-sm text-gray-400 mt-1">Web service built with AI</p>
-                  </div>
-                  <button class="text-red-400 text-sm">Delete</button>
-                </div>
-              </div>
-              <div class="bg-gray-900 rounded-lg p-4 border-l-4 border-blue-500 opacity-50">
-                <h4 class="font-medium text-white">Second Project</h4>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <p class="text-text-secondary mt-4 text-sm">
-          The complete example code is available in the
-          <a href="https://github.com/curogom/choorai/tree/main/examples/b2b-admin/web" class="text-primary hover:underline">
-            GitHub repository
-          </a>.
-        </p>
-      </section>
-
-      <!-- Checklist -->
       <section class="mb-10">
         <Checklist locale="en"
           client:load
