@@ -1,0 +1,9 @@
+---
+import DocsLayout from '../../../../layouts/DocsLayout.astro';
+import MissionSummary from '../../../../components/MissionSummary';
+import { missions } from '../../../../data/missions.ko';
+const items = missions.map(({ id, day, title }) => ({ id, day, title }));
+---
+<DocsLayout title="14일 미션 진도와 회고" currentPath="/path/mission/complete" lang="ko">
+  <MissionSummary client:load locale="ko" items={items} />
+</DocsLayout>
