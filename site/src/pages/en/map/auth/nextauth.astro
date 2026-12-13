@@ -3,10 +3,9 @@ import DocsLayout from '../../../../layouts/DocsLayout.astro';
 import Callout from '../../../../components/Callout';
 import CodeBlock from '../../../../components/CodeBlock';
 import SectionHeader from '../../../../components/SectionHeader';
-import MetaBadge from '../../../../components/MetaBadge';
 import PageNavigation from '../../../../components/PageNavigation.astro';
 
-const installCode = `npm install next-auth`;
+const installCode = `npm install next-auth@4`;
 
 const envCode = `# .env.local
 NEXTAUTH_SECRET=your-secret-key-here
@@ -47,7 +46,7 @@ const handler = NextAuth({
         // Query DB and verify password here
         // In practice, use bcrypt for hash comparison
         const user = await findUserByEmail(credentials?.email);
-        if (user && verifyPassword(credentials?.password, user.password)) {
+        if (user && credentials?.password && await verifyPassword(credentials.password, user.password)) {
           return { id: user.id, email: user.email, name: user.name };
         }
         return null;
@@ -228,8 +227,8 @@ const handler = NextAuth({
 ---
 
 <DocsLayout
-  title="NextAuth.js Auth Guide (Lv.3)"
-  description="How to add authentication to a Next.js app with NextAuth.js"
+  title="NextAuth / Auth.js for existing projects (Lv.3)"
+  description="NextAuth / Auth.js for existing projects"
   currentPath="/map/auth/nextauth"
   lang="en"
 >
@@ -254,7 +253,7 @@ const handler = NextAuth({
         </span>
       </div>
       <h1 class="text-3xl md:text-4xl font-black text-white mb-4">
-        NextAuth.js Auth Guide
+        NextAuth / Auth.js for existing projects
       </h1>
       <p class="text-text-secondary text-lg leading-relaxed">
         NextAuth.js (Auth.js) is a <strong class="text-white">full-stack authentication solution</strong> for Next.js.
@@ -263,24 +262,9 @@ const handler = NextAuth({
     </header>
 
     <section class="mb-10">
-      <Callout client:load variant="warning" title="Next.js Only" locale="en">
-        <p class="text-sm">
-          NextAuth.js can only be used with Next.js.
-          For plain React apps, use <a href="/en/map/auth/clerk" class="text-primary hover:underline">Clerk</a>.
-        </p>
-      </Callout>
-    </section>
-
-    <section class="mb-10">
-      <Callout client:load variant="tip" title="Why NextAuth?" locale="en">
-        <ul class="list-disc list-inside space-y-1 mt-2">
-          <li>Full support for Next.js App Router</li>
-          <li>50+ OAuth provider support</li>
-          <li>Session access in Server Components</li>
-          <li>DB adapters for Prisma, Drizzle, etc.</li>
-          <li>Free & open-source</li>
-        </ul>
-      </Callout>
+      <p>These excerpts cover next-auth v4 in an existing Next.js app. Check installed versions and adapters first. The user lookup, password verifier and shared authOptions are app-specific and omitted. Authentication is optional for your first deployment.</p>
+      <p>Managed sign-in → <a class="underline" href="/en/map/auth/clerk">Clerk</a> ·
+        New TypeScript server or migration → <a class="underline" href="/en/map/auth/better-auth">Better Auth</a></p>
     </section>
 
     <article class="prose prose-invert max-w-none">
@@ -393,31 +377,6 @@ const handler = NextAuth({
           code={prismaAdapterCode}
           filename="Prisma Adapter Setup"
         />
-      </section>
-
-      <!-- When to Use -->
-      <section class="mb-10">
-        <h2 class="text-2xl font-bold text-white mb-4">When Should You Choose NextAuth?</h2>
-
-        <div class="grid md:grid-cols-2 gap-4">
-          <div class="p-4 bg-green-500/10 border border-green-500/30 rounded-xl">
-            <h3 class="text-white font-bold mb-2">NextAuth Recommended</h3>
-            <ul class="text-text-secondary text-sm space-y-1">
-              <li>Next.js full-stack projects</li>
-              <li>Need sessions in Server Components</li>
-              <li>Need to store user info in DB</li>
-              <li>Prefer a free solution</li>
-            </ul>
-          </div>
-          <div class="p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
-            <h3 class="text-white font-bold mb-2">Consider Alternatives</h3>
-            <ul class="text-text-secondary text-sm space-y-1">
-              <li>React SPA → <a href="/en/map/auth/clerk" class="text-primary hover:underline">Clerk</a></li>
-              <li>Need quick UI → <a href="/en/map/auth/clerk" class="text-primary hover:underline">Clerk</a></li>
-              <li>Enterprise → <a href="/en/map/auth/auth0" class="text-primary hover:underline">Auth0</a></li>
-            </ul>
-          </div>
-        </div>
       </section>
 
       <!-- Next Steps -->

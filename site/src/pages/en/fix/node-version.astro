@@ -79,7 +79,7 @@ const faqStructuredData = {
           "Pin same version in CI",
           "Remove node_modules and reinstall"
         ]}
-        aiPrompt="My project builds on Node 20 locally but fails on Node 18 in CI. Show me a safe migration and version pinning plan."
+        aiPrompt="My project builds on Node 24 locally but fails on Node 26 in CI. Show me a safe migration and version pinning plan."
       />
     </section>
 
@@ -87,13 +87,13 @@ const faqStructuredData = {
       <h2 class="text-2xl font-bold text-white mb-4">Version pinning</h2>
 
       <section class="mb-8">
-        <CodeBlock locale="en" client:load filename=".nvmrc" code={`20`} />
+        <CodeBlock locale="en" client:load filename=".nvmrc" code={`24`} />
         <CodeBlock locale="en"
           client:load
           filename="package.json"
           code={`{
   "engines": {
-    "node": ">=20 <21"
+    "node": ">=24 <25"
   }
 }`}
         />
@@ -103,9 +103,9 @@ const faqStructuredData = {
         <CodeBlock locale="en"
           client:load
           filename=".github/workflows/ci.yml"
-          code={`- uses: actions/setup-node@v4
+          code={`- uses: actions/setup-node@v6
   with:
-    node-version: '20'
+    node-version: '24'
     cache: 'npm'
 
 - run: npm ci
@@ -116,7 +116,7 @@ const faqStructuredData = {
       <section class="mb-8">
         <Callout client:load locale="en" variant="warning" title="Important">
           <p class="mt-2">
-            If lockfile was generated on a different Node major version, regenerate it after version alignment.
+            Use Node 24 and run npm ci with the existing package-lock.json first. Update the lockfile only for intentional dependency changes and review the diff.
           </p>
         </Callout>
       </section>

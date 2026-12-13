@@ -56,8 +56,8 @@ choorai/
 ```
 
 ### 1.2 개발 환경 설정
-- [ ] Node.js 20+ / pnpm 설치
-- [ ] Python 3.11+ 설치
+- [ ] Node.js 24 LTS / npm 설치
+- [ ] Python 3.12 설치
 - [ ] Docker / Docker Compose 설치
 - [ ] Cloudflare 계정 생성
 - [ ] GCP 계정 생성 (Cloud Run용)

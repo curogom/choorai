@@ -1,0 +1,35 @@
+---
+import CodeBlock from './CodeBlock';
+interface Props { locale: 'ko' | 'en' }
+const { locale } = Astro.props;
+const en = locale === 'en';
+const prefix = en ? '/en' : '';
+---
+<article class="prose prose-invert max-w-4xl mx-auto px-6 py-8">
+  <h1>React + Hono · Workers Static Assets</h1>
+  <p>{en
+    ? 'Optional local lab after the 60-minute course. Keep your Pages site as it is. Serve the React screen and a Hono API from one origin using Vite and the local Workers runtime.'
+    : '60분 과정 뒤에 선택하는 로컬 실습입니다. 기존 Pages 사이트는 그대로 두세요. Vite와 로컬 Workers 런타임으로 React 화면과 Hono API를 같은 출처에서 실행합니다.'}</p>
+  <h2>{en ? 'Run from the repository root' : '저장소 루트에서 실행하기'}</h2>
+  <p><a href="https://github.com/curogom/choorai">curogom/choorai</a> · {en
+    ? 'Use a fresh checkout containing examples/workers-health, Node 24 LTS, npm and system CA certificates. No cloud login is needed. The lockfile pins the Vite plugin to 1.x for wrangler.jsonc compatibility.'
+    : 'examples/workers-health가 들어 있는 새 체크아웃, Node 24 LTS, npm과 운영체제 CA 인증서가 필요합니다. 클라우드 로그인은 필요 없습니다. wrangler.jsonc와 호환되도록 잠금 파일에서 Vite 플러그인을 1.x로 고정했습니다.'}</p>
+  <CodeBlock client:load locale={locale} filename="Terminal" code={'cd examples/workers-health\nnpm ci\nnpm test\nnpm run build\nnpm run preview'} />
+  <ol>
+    <li>{en ? 'Open the printed Local address. The React heading and Check API button confirm the screen.' : '터미널에 표시된 Local 주소를 열어 React 제목과 Check API 버튼이 보이는지 확인하세요.'}</li>
+    <li>{en ? 'Click Check API. Look for API OK. Open /api/health on that same host and port to check for HTTP 200 and JSON.' : 'Check API를 눌러 API OK를 확인하세요. 같은 호스트와 포트에서 /api/health를 열어 HTTP 200과 JSON을 따로 확인하세요.'} <code>{'{"ok":true}'}</code></li>
+    <li>{en ? 'Try /api/missing for 404. If you get HTML, check run_worker_first in wrangler.jsonc. Rebuild and restart preview after edits.' : '/api/missing은 404여야 합니다. HTML이 보이면 wrangler.jsonc의 run_worker_first를 확인하세요. 수정 뒤 다시 빌드하고 미리보기를 재시작하세요.'}</li>
+  </ol>
+  <p>{en
+    ? 'Stop with Ctrl+C. Remove only the generated dist, .wrangler and node_modules folders in this lab if desired. Local success does not publish a public API.'
+    : 'Ctrl+C로 종료하세요. 필요하면 이 실습 안에 생성된 dist, .wrangler, node_modules 폴더만 정리하세요. 로컬 성공만으로 API가 공개되지는 않습니다.'}</p>
+  <h2>{en ? 'Before publishing' : '공개 전 비용 확인'}</h2>
+  <p>{en
+    ? 'Local work creates no cloud resources. Workers Free includes 100,000 dynamic requests a day and 10 ms of CPU time per invocation. Direct static asset requests are free. Paid plans and additional services can incur charges.'
+    : '로컬 실습은 클라우드 리소스를 만들지 않습니다. Workers Free는 동적 요청 하루 10만 건, 호출당 CPU 시간 10ms까지 허용합니다. 직접 제공되는 정적 파일 요청은 무료입니다. 유료 플랜과 추가 서비스는 비용이 발생할 수 있습니다.'}</p>
+  <ul>
+    <li><a href="https://developers.cloudflare.com/workers/vite-plugin/tutorial/">{en ? 'Cloudflare tutorial' : 'Cloudflare 실습 문서'}</a> · <a href="https://developers.cloudflare.com/workers/platform/pricing/">{en ? 'Pricing' : '요금표'}</a></li>
+    <li><a href={prefix + '/deploy/cloud-run/'}>{en ? 'Python extension with FastAPI and Cloud Run' : 'Python 확장 실습으로 FastAPI와 Cloud Run 살펴보기'}</a></li>
+    <li><a href={prefix + '/deploy/'}>{en ? 'All deployment guides' : '배포 가이드 목록'}</a></li>
+  </ul>
+</article>

@@ -105,15 +105,20 @@ import PageNavigation from '../../components/PageNavigation.astro';
             </p>
             <span class="text-primary text-xs">가이드 보기 →</span>
           </a>
+          <a href="/map/auth/better-auth" class="p-4 bg-surface border border-border rounded-xl hover:border-primary/50 transition-colors no-underline">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-400 text-xs font-bold">Lv.3</span>
+              <h3 class="text-white font-bold">Better Auth</h3>
+            </div>
+            <p class="text-text-secondary text-sm mb-2">새 TypeScript 서버에서 직접 관리하는 선택 과정입니다. 첫 배포에는 필요 없습니다.</p>
+            <span class="text-primary text-xs">가이드 보기 →</span>
+          </a>
           <a href="/map/auth/nextauth" class="p-4 bg-surface border border-border rounded-xl hover:border-primary/50 transition-colors no-underline">
             <div class="flex items-center gap-2 mb-2">
               <span class="px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-400 text-xs font-bold">Lv.3</span>
-              <h3 class="text-white font-bold">NextAuth.js</h3>
+              <h3 class="text-white font-bold">NextAuth / Auth.js</h3>
             </div>
-            <p class="text-text-secondary text-sm mb-2">
-              Next.js 전용 풀스택 인증 솔루션.
-              50+ OAuth 프로바이더 지원.
-            </p>
+            <p class="text-text-secondary text-sm mb-2">NextAuth v4를 사용 중인 Next.js 앱의 유지보수와 이전 참고용입니다.</p>
             <span class="text-primary text-xs">가이드 보기 →</span>
           </a>
           <a href="/map/auth/auth0" class="p-4 bg-surface border border-border rounded-xl hover:border-primary/50 transition-colors no-underline">
@@ -212,7 +217,8 @@ async def get_current_user(token: str = Depends(oauth2_scheme)):
         <Callout client:load variant="info" title="어떤 서비스를 선택할까요?">
           <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
             <li><strong class="text-white">React SPA</strong> → <a href="/map/auth/clerk" class="text-primary hover:underline">Clerk</a> (빠른 시작)</li>
-            <li><strong class="text-white">Next.js</strong> → <a href="/map/auth/nextauth" class="text-primary hover:underline">NextAuth</a> (풀스택)</li>
+            <li>새 TypeScript 서버 · 직접 관리 → <a href="/map/auth/better-auth">Better Auth</a></li>
+            <li>기존 NextAuth v4 프로젝트 → <a href="/map/auth/nextauth">NextAuth / Auth.js</a></li>
             <li><strong class="text-white">엔터프라이즈/RBAC</strong> → <a href="/map/auth/auth0" class="text-primary hover:underline">Auth0</a></li>
             <li><strong class="text-white">모바일 + 웹</strong> → <a href="/map/auth/firebase" class="text-primary hover:underline">Firebase Auth</a></li>
             <li><strong class="text-white">Supabase 사용 중</strong> → <a href="/baas/supabase" class="text-primary hover:underline">Supabase Auth</a></li>

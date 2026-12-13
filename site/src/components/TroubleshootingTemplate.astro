@@ -226,7 +226,7 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
       ],
       troubleshooting: [
         'CI 설정 파일에서 Node 버전이 고정(pin)되어 있는지 확인하세요.',
-        'package-lock.json을 현재 Node 버전에서 재생성할 필요가 있는지 점검하세요.',
+        '의존성을 바꾸기 전에 저장된 package-lock.json으로 npm ci를 실행하세요.',
         '네이티브 모듈 사용 시 아키텍처 및 Node ABI 호환성을 확인하세요.',
       ],
       references: [
@@ -558,7 +558,7 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
       ],
       troubleshooting: [
         'Pin Node version in CI configuration.',
-        'Regenerate lockfile if it was created with a different Node version.',
+        'Try npm ci with the committed lockfile before changing dependencies.',
         'Check native module ABI compatibility on target architecture.',
       ],
       references: [

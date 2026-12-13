@@ -3,10 +3,9 @@ import DocsLayout from '../../../layouts/DocsLayout.astro';
 import Callout from '../../../components/Callout';
 import CodeBlock from '../../../components/CodeBlock';
 import SectionHeader from '../../../components/SectionHeader';
-import MetaBadge from '../../../components/MetaBadge';
 import PageNavigation from '../../../components/PageNavigation.astro';
 
-const installCode = `npm install next-auth`;
+const installCode = `npm install next-auth@4`;
 
 const envCode = `# .env.local
 NEXTAUTH_SECRET=your-secret-key-here
@@ -47,7 +46,7 @@ const handler = NextAuth({
         // 여기서 DB 조회 및 비밀번호 검증
         // 실제로는 bcrypt 등으로 해시 비교 필요
         const user = await findUserByEmail(credentials?.email);
-        if (user && verifyPassword(credentials?.password, user.password)) {
+        if (user && credentials?.password && await verifyPassword(credentials.password, user.password)) {
           return { id: user.id, email: user.email, name: user.name };
         }
         return null;
@@ -228,8 +227,8 @@ const handler = NextAuth({
 ---
 
 <DocsLayout
-  title="NextAuth.js 인증 가이드 (Lv.3)"
-  description="Next.js 앱에 NextAuth.js로 인증 기능을 추가하는 방법"
+  title="NextAuth / Auth.js · 기존 프로젝트 참고 (Lv.3)"
+  description="NextAuth / Auth.js · 기존 프로젝트 참고"
   currentPath="/map/auth/nextauth"
 >
   <div class="max-w-4xl mx-auto px-6 py-8">
@@ -253,7 +252,7 @@ const handler = NextAuth({
         </span>
       </div>
       <h1 class="text-3xl md:text-4xl font-black text-white mb-4">
-        NextAuth.js 인증 가이드
+        NextAuth / Auth.js · 기존 프로젝트 참고
       </h1>
       <p class="text-text-secondary text-lg leading-relaxed">
         NextAuth.js(Auth.js)는 Next.js를 위한 <strong class="text-white">풀스택 인증 솔루션</strong>입니다.
@@ -262,24 +261,9 @@ const handler = NextAuth({
     </header>
 
     <section class="mb-10">
-      <Callout client:load variant="warning" title="Next.js 전용">
-        <p class="text-sm">
-          NextAuth.js는 Next.js에서만 사용할 수 있습니다.
-          일반 React 앱은 <a href="/map/auth/clerk" class="text-primary hover:underline">Clerk</a>을 사용하세요.
-        </p>
-      </Callout>
-    </section>
-
-    <section class="mb-10">
-      <Callout client:load variant="tip" title="왜 NextAuth인가요?">
-        <ul class="list-disc list-inside space-y-1 mt-2">
-          <li>Next.js App Router 완벽 지원</li>
-          <li>50+ OAuth 프로바이더 지원</li>
-          <li>서버 컴포넌트에서 세션 접근 가능</li>
-          <li>Prisma, Drizzle 등 DB 어댑터 제공</li>
-          <li>무료 & 오픈소스</li>
-        </ul>
-      </Callout>
+      <p>아래 코드는 기존 Next.js 앱의 next-auth v4 구성 일부입니다. 설치된 버전과 어댑터를 먼저 확인하세요. 사용자 조회, 비밀번호 검증, 공용 authOptions 구현은 앱마다 달라 생략했습니다. 첫 배포에 인증은 필요 없습니다.</p>
+      <p>관리형 입문 → <a class="underline" href="/map/auth/clerk">Clerk</a> ·
+        새 TypeScript 서버 또는 이전 검토 → <a class="underline" href="/map/auth/better-auth">Better Auth</a></p>
     </section>
 
     <article class="prose prose-invert max-w-none">
@@ -392,31 +376,6 @@ const handler = NextAuth({
           code={prismaAdapterCode}
           filename="Prisma 어댑터 설정"
         />
-      </section>
-
-      <!-- 언제 사용하면 좋은가 -->
-      <section class="mb-10">
-        <h2 class="text-2xl font-bold text-white mb-4">언제 NextAuth를 선택할까요?</h2>
-
-        <div class="grid md:grid-cols-2 gap-4">
-          <div class="p-4 bg-green-500/10 border border-green-500/30 rounded-xl">
-            <h3 class="text-white font-bold mb-2">NextAuth 추천</h3>
-            <ul class="text-text-secondary text-sm space-y-1">
-              <li>Next.js 풀스택 프로젝트</li>
-              <li>서버 컴포넌트에서 세션 필요</li>
-              <li>DB에 사용자 정보 저장 필요</li>
-              <li>무료 솔루션 선호</li>
-            </ul>
-          </div>
-          <div class="p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
-            <h3 class="text-white font-bold mb-2">다른 선택지 고려</h3>
-            <ul class="text-text-secondary text-sm space-y-1">
-              <li>React SPA → <a href="/map/auth/clerk" class="text-primary hover:underline">Clerk</a></li>
-              <li>빠른 UI 필요 → <a href="/map/auth/clerk" class="text-primary hover:underline">Clerk</a></li>
-              <li>엔터프라이즈 → <a href="/map/auth/auth0" class="text-primary hover:underline">Auth0</a></li>
-            </ul>
-          </div>
-        </div>
       </section>
 
       <!-- 다음 단계 -->

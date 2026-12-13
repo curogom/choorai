@@ -62,6 +62,7 @@ const checklist = [
         Publish the screen first. Check the list response when your public API is ready.
       </p>
     </header>
+    <p class="mb-6">Use the build variable <code>NODE_VERSION</code> set to <code>24</code> on the new practice site. Leave existing production settings unchanged. <a class="underline" href="https://developers.cloudflare.com/pages/configuration/build-image/">Pages build image</a></p>
 
     <!-- TL;DR -->
     <section class="mb-10">
@@ -126,6 +127,7 @@ git diff --cached --stat`}
           filename="Terminal"
         />
         <p>Stop and review the staged files. Exclude secrets, credentials and private files. Replace YOUR_USERNAME before proceeding.</p>
+        <p>Commits include your name and email. <a href="/en/map/tools" class="underline">Check your GitHub noreply address before publishing</a></p>
         <CodeBlock locale="en" client:load code={`git commit -m "Initial commit"
 
 # Connect to GitHub (replace YOUR_USERNAME with your account)

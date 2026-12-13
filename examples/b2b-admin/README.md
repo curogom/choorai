@@ -32,7 +32,7 @@ b2b-admin/
 cd api
 
 # 가상환경 설정
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 

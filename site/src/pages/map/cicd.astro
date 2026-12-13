@@ -174,7 +174,7 @@ jobs:  # 실행할 작업들
 
     steps:  # 순차 실행할 단계들
       - name: 코드 체크아웃
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Hello World 출력
         run: echo "Hello, GitHub Actions!"`}
@@ -221,15 +221,15 @@ jobs:  # 실행할 작업들
 
         <div class="grid md:grid-cols-2 gap-4 mb-6">
           <div class="p-3 bg-surface border border-border rounded-lg">
-            <h4 class="text-white font-bold text-sm mb-1">actions/checkout@v4</h4>
+            <h4 class="text-white font-bold text-sm mb-1">actions/checkout@v6</h4>
             <p class="text-text-secondary text-xs">저장소 코드를 체크아웃</p>
           </div>
           <div class="p-3 bg-surface border border-border rounded-lg">
-            <h4 class="text-white font-bold text-sm mb-1">actions/setup-node@v4</h4>
+            <h4 class="text-white font-bold text-sm mb-1">actions/setup-node@v6</h4>
             <p class="text-text-secondary text-xs">Node.js 환경 설정</p>
           </div>
           <div class="p-3 bg-surface border border-border rounded-lg">
-            <h4 class="text-white font-bold text-sm mb-1">actions/setup-python@v5</h4>
+            <h4 class="text-white font-bold text-sm mb-1">actions/setup-python@v6</h4>
             <p class="text-text-secondary text-xs">Python 환경 설정</p>
           </div>
           <div class="p-3 bg-surface border border-border rounded-lg">
@@ -265,12 +265,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
           cache-dependency-path: frontend/package-lock.json
 
@@ -346,7 +346,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Google Auth
         uses: google-github-actions/auth@v2
@@ -399,7 +399,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Google Auth
         uses: google-github-actions/auth@v2
@@ -510,12 +510,12 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [18, 20, 22]
+        node-version: [24, 26]
         os: [ubuntu-latest, macos-latest]
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: \${{ matrix.node-version }}
       - run: npm ci
@@ -528,15 +528,15 @@ jobs:
         <CodeBlock
           client:load
           code={`# Node.js 의존성 캐싱
-- uses: actions/setup-node@v4
+- uses: actions/setup-node@v6
   with:
-    node-version: '20'
+    node-version: '24'
     cache: 'npm'  # 자동 캐싱!
 
 # Python 의존성 캐싱
-- uses: actions/setup-python@v5
+- uses: actions/setup-python@v6
   with:
-    python-version: '3.11'
+    python-version: '3.12'
     cache: 'pip'  # 자동 캐싱!
 
 # Docker 레이어 캐싱

@@ -1,0 +1,30 @@
+---
+import EditorCard from './EditorCard';
+interface Props { locale: 'ko' | 'en' }
+const { locale } = Astro.props;
+const en = locale === 'en';
+---
+<p>{en
+  ? 'Start with VS Code. Follow the file names, run the commands and compare the output with the examples. No AI account or subscription is required.'
+  : 'VS Code에서 안내된 파일을 열고 명령을 실행해 예시 결과와 비교하세요. AI 가입이나 구독 없이 끝까지 진행할 수 있습니다.'}</p>
+<div class="grid md:grid-cols-3 gap-4 mb-6 mt-6">
+  <EditorCard locale={locale} title="VS Code" isRecommended
+    description={en ? 'Free editor used in this course' : '실습의 기본 무료 편집기'}
+    href="https://code.visualstudio.com/" linkText="VS Code →" />
+  <EditorCard locale={locale} title="Antigravity"
+    description={en ? 'Optional. Personal free tier with weekly usage limits. Capacity varies by task and plan.' : '선택 사항입니다. 개인 무료 플랜에는 주간 한도가 있으며 작업과 플랜에 따라 사용량이 달라집니다.'}
+    href="https://antigravity.google/docs/plans/" linkText={en ? 'Plans →' : '플랜 확인 →'} />
+  <EditorCard locale={locale} title="Cursor"
+    description={en ? 'Optional. Cursor links to Grok Build plans. Free limits Agent and Chat usage. Paid plans offer higher limits.' : '선택 사항입니다. Cursor가 연결하는 Grok Build 무료 플랜은 Agent와 Chat 사용량이 제한됩니다. 유료 플랜은 한도가 더 높습니다.'}
+    href="https://docs.grok.com/build/agents-window/models-and-pricing" linkText={en ? 'Grok Build plans →' : 'Grok Build 요금 안내 →'} />
+</div>
+<p class="text-sm">
+  {en ? 'Already on Hobby? Check the ' : '기존 Hobby를 쓰고 있다면 '}
+  <a class="underline" href="https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans">{en ? 'legacy limits for Agent, Chat and Tab' : 'Agent·Chat·Tab의 기존 사용 한도'}</a>{en ? '.' : '를 확인하세요.'}
+</p>
+<p>{en
+  ? 'Open Terminal on macOS or Linux. On Windows use WSL for the 60-minute shell commands, including tool installation inside WSL. PowerShell works for basic version checks on Windows itself. In VS Code use Terminal → New Terminal and check the active shell.'
+  : 'macOS와 Linux에서는 터미널을 여세요. Windows에서 60분 실습은 WSL 안에서 도구 설치부터 명령 실행까지 진행하세요. Windows 자체 버전 확인은 PowerShell로도 가능합니다. VS Code에서는 터미널 → 새 터미널을 열고 선택한 셸을 확인하세요.'}</p>
+<p>{en
+  ? 'Choose Node 24 LTS to match the tested examples and CI. Node 26 is also LTS. Only the FastAPI route needs Python 3.12. No runtime installation is needed for the browser memo project.'
+  : '예제와 CI에서 검증한 Node 24 LTS를 선택하세요. Node 26도 LTS입니다. Python 3.12는 FastAPI 경로에만 필요합니다. 브라우저 메모 과제는 런타임 설치 없이 진행할 수 있습니다.'}</p>

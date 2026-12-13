@@ -1,0 +1,19 @@
+import { betterAuth } from 'better-auth'
+import { getMigrations } from 'better-auth/db/migration'
+import { DatabaseSync } from 'node:sqlite'
+import { randomBytes } from 'node:crypto'
+
+const baseURL = 'http://localhost:3000'
+const options = {
+  baseURL,
+  secret: randomBytes(32).toString('hex'),
+  database: new DatabaseSync(':memory:'),
+  emailAndPassword: { enabled: true },
+}
+const schema = await getMigrations(options)
+await schema.runMigrations()
+const auth = betterAuth(options)
+
+const response = await auth.handler(new Request(baseURL + '/api/auth/ok'))
+if (!response.ok || !(await response.json()).ok) throw new Error('Check auth setup')
+console.log('Auth handler OK')

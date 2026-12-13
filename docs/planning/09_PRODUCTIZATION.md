@@ -10,7 +10,7 @@
 - [x] 배포 레퍼런스 (Cloudflare Pages, Cloud Run)
 - [x] 트러블슈팅 Top 5 (CORS, ENV, SPA 404, Build Fail, Auth/Cookie)
 - [x] 사이드바 구조 개선 (disabled 상태 표시)
-- [x] 에디터 추천 업데이트 (Antigravity 1순위)
+- [x] 에디터 추천 업데이트 (VS Code 기본, Antigravity·Cursor 선택)
 - [x] 홈페이지 QA (로그인→GitHub, 허수 제거, 약관/개인정보)
 
 ### PRD 기준 미완료 항목
