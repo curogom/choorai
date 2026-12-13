@@ -72,3 +72,17 @@ for (const [locale, prefix] of [['ko', ''], ['en', '/en']]) {
     assert.match(JSON.parse(read('data/projects/memoPath.json')).next[locale], /158/);
   });
 }
+
+test('server setup produces the files consumed by both Cloud Run recipes', () => {
+  const setup = read('components/ProjectServer.astro');
+  assert.match(setup, /> requirements[.]txt/);
+  assert.match(setup, /pip install -r requirements[.]txt/);
+  const py = example('fastapi.Dockerfile');
+  assert.match(py, /COPY requirements[.]txt/);
+  assert.match(py, /COPY main[.]py/);
+  assert.match(py, /uvicorn main:app/);
+  const hono = example('hono.Dockerfile');
+  assert.match(hono, /package-lock[.]json/);
+  assert.match(hono, /COPY index[.]mjs/);
+  for (const image of [py, hono]) assert.doesNotMatch(image, /LOCAL_PRACTICE|COPY [.] [.]$/m);
+});

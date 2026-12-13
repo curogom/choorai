@@ -1,4 +1,6 @@
 ---
+import fastapi from '../../../data/practice/fastapi.Dockerfile.txt?raw';
+import hono from '../../../data/practice/hono.Dockerfile.txt?raw';
 import DocsLayout from '../../../layouts/DocsLayout.astro';
 import Callout from '../../../components/Callout';
 import CodeBlock from '../../../components/CodeBlock';
@@ -10,7 +12,7 @@ import PageNavigation from '../../../components/PageNavigation.astro';
 <DocsLayout
   lang="en"
   title="Cloud Run Deployment Guide"
-  description="How to deploy a FastAPI backend to Google Cloud Run"
+  description="How to deploy a FastAPI or Hono backend to Google Cloud Run"
   currentPath="/deploy/cloud-run"
 >
   <div class="max-w-4xl mx-auto px-6 py-8">
@@ -30,7 +32,7 @@ import PageNavigation from '../../../components/PageNavigation.astro';
         Cloud Run Deployment Guide
       </h1>
       <p class="text-text-secondary text-lg leading-relaxed">
-        Deploy your FastAPI backend to Google Cloud Run and create a globally accessible API.
+        Deploy your FastAPI or Hono backend to Google Cloud Run and create a globally accessible API.
       </p>
     </header>
 
@@ -54,7 +56,7 @@ import PageNavigation from '../../../components/PageNavigation.astro';
         </p>
 
         <ul class="list-disc list-inside text-text-secondary space-y-2 mb-4">
-          <li><a href="https://console.cloud.google.com" class="text-primary hover:underline">Google Cloud account</a> ($300 free credits provided)</li>
+          <li><a href="https://console.cloud.google.com" class="text-primary hover:underline">Google Cloud account</a></li>
           <li><a href="https://cloud.google.com/sdk/docs/install" class="text-primary hover:underline">Google Cloud CLI (gcloud)</a> installed</li>
           <li>Docker (optional - for local testing)</li>
         </ul>
@@ -64,49 +66,26 @@ import PageNavigation from '../../../components/PageNavigation.astro';
       <section class="mb-10">
         <SectionHeader number={2} title="Write the Dockerfile" />
 
-        <p class="text-text-secondary mb-4">
-          Create a <code>Dockerfile</code> in your backend folder:
-        </p>
-
-        <CodeBlock locale="en"
-          client:load
-          code={`FROM python:3.11-slim
-
-WORKDIR /app
-
-# Install dependencies
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-# Copy application
-COPY . .
-
-# Cloud Run uses the PORT environment variable
-ENV PORT=8080
-EXPOSE 8080
-
-# Start server
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]`}
-          filename="Dockerfile"
-        />
+        <p>Choose one Dockerfile for your 60-minute server. Copy only that Dockerfile and the files listed for that server into a new empty deployment directory. Exclude .env, .venv and credentials.</p>
+        <h3>FastAPI · main.py + requirements.txt</h3>
+        <p>This sample uses main.py in the root. For an existing app/main.py layout, copy the app directory and use app.main:app.</p>
+        <CodeBlock locale="en" client:load code={fastapi} filename="Dockerfile" />
+        <h3>Hono · index.mjs + package.json + package-lock.json</h3>
+        <CodeBlock locale="en" client:load code={hono} filename="Dockerfile" />
       </section>
 
       <!-- Section 3: Deploy -->
       <section class="mb-10">
         <SectionHeader number={3} title="Deploy" />
 
-        <CodeBlock locale="en"
-          client:load
-          code={`# Log in to Google Cloud
-gcloud auth login
-
-# Set project (replace YOUR_PROJECT_ID with your project ID)
-gcloud config set project YOUR_PROJECT_ID
-
-# Deploy to Cloud Run
-gcloud run deploy my-admin-api \\
+        <p>Work from the deployment folder. Check billing first. Replace the new service name, project ID and Pages origin. This command allows public access and is only for the read-only demo with synthetic data. Do not target an existing service or set LOCAL_PRACTICE.</p>
+        <CodeBlock locale="en" client:load
+          code={`gcloud auth login
+gcloud run deploy YOUR_NEW_SERVICE_NAME \\
+  --project YOUR_PROJECT_ID \\
   --source . \\
   --region asia-northeast3 \\
+  --set-env-vars WEB_ORIGIN=https://YOUR_SITE.pages.dev \\
   --allow-unauthenticated`}
           filename="Terminal"
         />
@@ -136,14 +115,14 @@ gcloud run deploy my-admin-api \\
             </div>
           </div>
         </div>
+        <p>Rebuild Pages. Check GET /api/v1/projects returns 200 and Demo appears on another device. <a class="text-primary" href="/en/start/60min/deploy/#verify-deploy">Back to deployment checks</a></p>
       </section>
 
       <!-- Pricing info -->
       <section class="mb-10">
         <Callout client:load locale="en" variant="info" title="Pricing Info">
           <p class="text-sm">
-            Cloud Run costs nothing when there are no requests (scale to zero).
-            The free tier covers up to 2 million requests per month.
+            Check service usage and build image costs after practice.
             <a href="https://cloud.google.com/run/pricing" class="text-primary hover:underline ml-1">Detailed pricing policy →</a>
           </p>
         </Callout>
