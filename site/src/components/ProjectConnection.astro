@@ -1,0 +1,24 @@
+---
+import CodeBlock from './CodeBlock';
+import remote from '../data/practice/remote.ts.txt?raw';
+interface Props { locale: 'ko' | 'en' }
+const { locale } = Astro.props;
+const en = locale === 'en';
+const prefix = en ? '/en' : '';
+---
+<section class="mb-10">
+  <h2>{en ? '1. Check the two addresses' : '1. 두 주소 확인'}</h2>
+  <p>{en ? 'Keep your Step 3 server running at http://127.0.0.1:8000. Stop Vite with Ctrl+C and run these commands in my-admin. Use http://localhost:5173 exactly. The server only allows that web origin by default.' : '3단계에서 실행한 서버는 http://127.0.0.1:8000에 그대로 둡니다. Vite만 Ctrl+C로 멈추고 my-admin에서 아래 명령을 실행하세요. 브라우저는 http://localhost:5173으로 여세요. 기본 설정은 이 출처만 허용합니다.'}</p>
+  <CodeBlock client:load locale={locale} filename="Terminal" code={'npm install @tanstack/query-core@5\nnpm run dev -- --port 5173 --strictPort'} />
+  <h2>{en ? '2. Swap the temporary list for API calls' : '2. 임시 목록을 API 호출로 교체'}</h2>
+  <p>{en ? 'Keep App.tsx (React) or App.vue (Vue). Replace only src/projects.ts. Query Core fetches the list for both frameworks. Both servers expose /api/v1/projects with items and total. VITE_API_URL holds a public origin without a trailing slash. Never put a secret in VITE_ variables.' : 'React는 App.tsx, Vue는 App.vue를 유지하고 src/projects.ts만 교체하세요. 두 화면 모두 Query Core로 목록을 읽습니다. 두 서버의 /api/v1/projects는 items와 total을 줍니다. VITE_API_URL에는 마지막 슬래시 없이 공개 주소만 넣고 VITE_ 변수에 비밀 키를 넣지 마세요.'}</p>
+  <CodeBlock client:load locale={locale} filename="src/projects.ts" code={remote} />
+  <h2 id="retry" class="scroll-mt-24">{en ? '3. Test a change and a failure' : '3. 변경과 실패를 직접 확인'}</h2>
+  <ol>
+    <li>{en ? 'Add Test2, refresh the browser and find Test2. Delete it and reload. Confirm the list with GET in Network.' : 'Test2를 추가하고 브라우저를 새로고침해 Test2를 찾으세요. 삭제하고 다시 조회하세요. Network에서 GET 응답과 목록을 비교합니다.'}</li>
+    <li>{en ? 'Stop the API. Reload should show an error. Restart the server as in Step 3 and click Reload again. Demo should return.' : 'API를 끄고 Reload를 눌러 오류를 확인하세요. 3단계 명령으로 서버를 다시 켜고 Reload를 누르면 Demo가 보입니다.'}</li>
+  </ol>
+  <a href={prefix + '/fix/cors/#quick-connect'}>{en ? 'Fix CORS' : 'CORS 해결'}</a> ·
+  <a href={prefix + '/fix/failed-to-fetch/#quick-connect'}>Failed to fetch</a> ·
+  <a href={prefix + '/map/runtime/'}>{en ? 'Runtime settings' : '실행 환경'}</a>
+</section>

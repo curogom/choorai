@@ -1,4 +1,6 @@
 ---
+import fastapi from '../../data/practice/fastapi.Dockerfile.txt?raw';
+import hono from '../../data/practice/hono.Dockerfile.txt?raw';
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import Callout from '../../components/Callout';
 import CodeBlock from '../../components/CodeBlock';
@@ -9,7 +11,7 @@ import PageNavigation from '../../components/PageNavigation.astro';
 
 <DocsLayout
   title="Cloud Run 배포 가이드"
-  description="FastAPI 백엔드를 Google Cloud Run에 배포하는 방법"
+  description="FastAPI 또는 Hono 백엔드를 Google Cloud Run에 배포하는 방법"
   currentPath="/deploy/cloud-run"
 >
   <div class="max-w-4xl mx-auto px-6 py-8">
@@ -29,7 +31,7 @@ import PageNavigation from '../../components/PageNavigation.astro';
         Cloud Run 배포 가이드
       </h1>
       <p class="text-text-secondary text-lg leading-relaxed">
-        FastAPI 백엔드를 Google Cloud Run에 배포하여 전 세계에서 접근 가능한 API를 만들어봅시다.
+        FastAPI 또는 Hono 백엔드를 Google Cloud Run에 배포하여 전 세계에서 접근 가능한 API를 만들어봅시다.
       </p>
     </header>
 
@@ -53,7 +55,7 @@ import PageNavigation from '../../components/PageNavigation.astro';
         </p>
 
         <ul class="list-disc list-inside text-text-secondary space-y-2 mb-4">
-          <li><a href="https://console.cloud.google.com" class="text-primary hover:underline">Google Cloud 계정</a> (무료 크레딧 $300 제공)</li>
+          <li><a href="https://console.cloud.google.com" class="text-primary hover:underline">Google Cloud 계정</a></li>
           <li><a href="https://cloud.google.com/sdk/docs/install" class="text-primary hover:underline">Google Cloud CLI (gcloud)</a> 설치</li>
           <li>Docker (선택사항 - 로컬 테스트용)</li>
         </ul>
@@ -63,51 +65,28 @@ import PageNavigation from '../../components/PageNavigation.astro';
       <section class="mb-10">
         <SectionHeader number={2} title="Dockerfile 작성" />
 
-        <p class="text-text-secondary mb-4">
-          백엔드 폴더에 <code>Dockerfile</code>을 생성합니다:
-        </p>
-
-        <CodeBlock
-          client:load
-          code={`FROM python:3.11-slim
-
-WORKDIR /app
-
-# 의존성 설치
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-# 애플리케이션 복사
-COPY . .
-
-# Cloud Run은 PORT 환경변수를 사용
-ENV PORT=8080
-EXPOSE 8080
-
-# 서버 실행
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]`}
-          filename="Dockerfile"
-        />
+        <p>60분 예제의 서버에 맞는 Dockerfile 하나를 고르세요. 별도 빈 배포 폴더에 Dockerfile과 아래에 명시된 파일만 복사하세요. .env, .venv, 인증 자료는 넣지 마세요.</p>
+        <h3>FastAPI · main.py + requirements.txt</h3>
+        <p>예제의 main.py는 폴더 최상위에 있습니다. 기존 프로젝트가 app/main.py 구조라면 app 폴더를 복사하고 app.main:app으로 바꾸세요.</p>
+        <CodeBlock client:load code={fastapi} filename="Dockerfile" />
+        <h3>Hono · index.mjs + package.json + package-lock.json</h3>
+        <CodeBlock client:load code={hono} filename="Dockerfile" />
       </section>
 
       <!-- 섹션 3: 배포 -->
       <section class="mb-10">
         <SectionHeader number={3} title="배포하기" />
 
-        <CodeBlock
-          client:load
-          code={`# Google Cloud 로그인
-gcloud auth login
-
-# 프로젝트 설정 (YOUR_PROJECT_ID를 본인의 프로젝트 ID로 변경)
-gcloud config set project YOUR_PROJECT_ID
-
-# Cloud Run에 배포
-gcloud run deploy my-admin-api \\
+        <p>배포 폴더에서 진행하세요. 먼저 결제 설정과 비용을 확인하고 새 서비스 이름, 프로젝트 ID, 실제 Pages 출처로 바꾸세요. 다음 명령은 누구나 읽을 수 있는 합성 데이터 전용입니다. 기존 서비스에 적용하거나 LOCAL_PRACTICE를 설정하지 마세요.</p>
+        <CodeBlock client:load
+          code={`gcloud auth login
+gcloud run deploy YOUR_NEW_SERVICE_NAME \\
+  --project YOUR_PROJECT_ID \\
   --source . \\
   --region asia-northeast3 \\
+  --set-env-vars WEB_ORIGIN=https://YOUR_SITE.pages.dev \\
   --allow-unauthenticated`}
-          filename="터미널"
+          filename="Terminal"
         />
 
         <p class="text-text-secondary mt-4">
@@ -135,14 +114,14 @@ gcloud run deploy my-admin-api \\
             </div>
           </div>
         </div>
+        <p>Pages를 다시 빌드하세요. 다른 기기에서 GET /api/v1/projects가 200이고 목록에 Demo가 보이는지 확인하세요. <a class="text-primary" href="/start/60min/deploy/#verify-deploy">배포 확인으로 돌아가기</a></p>
       </section>
 
       <!-- 비용 안내 -->
       <section class="mb-10">
         <Callout client:load variant="info" title="비용 안내">
           <p class="text-sm">
-            Cloud Run은 요청이 없을 때는 비용이 발생하지 않습니다 (scale to zero).
-            무료 티어로 월 200만 건의 요청까지 무료입니다.
+            실습 뒤에는 생성한 서비스와 빌드 이미지의 사용량 및 비용을 확인하세요.
             <a href="https://cloud.google.com/run/pricing" class="text-primary hover:underline ml-1">자세한 가격 정책 →</a>
           </p>
         </Callout>

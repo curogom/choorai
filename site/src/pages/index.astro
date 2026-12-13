@@ -92,7 +92,7 @@ const currentYear = new Date().getFullYear();
               href="/project/memo/"
               class="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border border-border bg-surface px-5 py-3 text-sm font-bold text-white hover:border-primary/50 hover:bg-surface-elevated transition-colors"
             >
-              첫 프로젝트 만들어 보기
+              첫 프로젝트 · Choorai Steps로 메모 고치기
             </a>
           </div>
         </div>
@@ -102,7 +102,7 @@ const currentYear = new Date().getFullYear();
       <section class="py-8 sm:py-12">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid md:grid-cols-2 gap-6">
-            <MissionAction client:load locale="ko" items={items} />
+            <MissionAction client:load locale="ko" items={items} overview />
 
             <!-- 우측: 60분 빠른 시작 -->
             <div>
@@ -111,7 +111,7 @@ const currentYear = new Date().getFullYear();
                   <span class="text-xl">⚡</span> 60분 빠른 시작
                 </h2>
                 <p class="text-sm text-text-secondary mt-1">
-                  바로 배포 감각을 잡고 싶다면 이 경로로 시작하세요
+                  도구가 준비됐다면 프로젝트 화면을 공개하세요. 공개 API는 별도 과제입니다.
                 </p>
               </div>
               <NextActionCard client:load />
@@ -201,10 +201,10 @@ const currentYear = new Date().getFullYear();
               <span>The One Cycle Standard</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white mb-2">
-              왜 90%가 배포에서 멈출까?
+              내 컴퓨터에서 만든 화면을 어떻게 공개할까요?
             </h2>
             <p class="text-sm text-text-secondary max-w-xl mx-auto">
-              이 사이클을 한 번 완주하면, 두 번째부터는 30분이면 된다
+              화면을 공개한 뒤 다른 기기에서도 API가 응답하는지 확인하세요.
             </p>
           </div>
 
@@ -248,7 +248,7 @@ const currentYear = new Date().getFullYear();
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="text-center mb-8">
             <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white mb-2">실제로 만들어진 예제</h2>
-            <p class="text-sm text-text-secondary">60분 완주 튜토리얼을 따라하면 이런 프로젝트를 만들 수 있습니다</p>
+            <p class="text-sm text-text-secondary">60분 예제와 비교할 수 있는 확장 프로젝트입니다.</p>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
@@ -348,6 +348,7 @@ const currentYear = new Date().getFullYear();
             <a href="/path" class="text-text-secondary hover:text-white transition-colors">Path</a>
             <a href="/fix" class="text-text-secondary hover:text-white transition-colors">Fix</a>
             <a href="/recipes" class="text-text-secondary hover:text-white transition-colors">Recipes</a>
+            <a class="text-text-secondary hover:text-white" href="/privacy/">개인정보 처리방침</a>
             <a href="https://github.com/curogom/choorai" target="_blank" rel="noopener noreferrer" class="text-text-secondary hover:text-white transition-colors">GitHub</a>
           </div>
         </div>

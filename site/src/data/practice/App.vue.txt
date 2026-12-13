@@ -1,0 +1,42 @@
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import { load, add, remove, editable } from './projects'
+
+const items = ref<Awaited<ReturnType<typeof load>>>([])
+const name = ref('')
+const status = ref('Loading…')
+async function refresh(change?: () => Promise<void>) {
+  status.value = 'Loading…'
+  try {
+    await change?.()
+    items.value = await load()
+    if (change) name.value = ''
+    status.value = ''
+  } catch {
+    status.value = 'Check API URL and server. Retry.'
+  }
+}
+function submit() {
+  if (name.value.trim() && !status.value) void refresh(() => add(name.value.trim()))
+}
+onMounted(() => refresh())
+</script>
+
+<template>
+  <main>
+    <h1>Projects</h1>
+    <p role="status">{{ status }}</p>
+    <button :disabled="status === 'Loading…'" @click="refresh()">Reload</button>
+    <form v-if="editable" @submit.prevent="submit">
+      <input aria-label="Name" maxlength="60" v-model="name" />
+      <button :disabled="!name.trim() || !!status">Add</button>
+    </form>
+    <ul>
+      <li v-for="item in items" :key="item.id">
+        {{ item.name }} · {{ item.description }}
+        <button v-if="editable" :disabled="!!status"
+          @click="refresh(() => remove(item.id))">Delete</button>
+      </li>
+    </ul>
+  </main>
+</template>

@@ -1,0 +1,38 @@
+import { useEffect, useState } from 'react'
+import { load, add, remove, editable } from './projects'
+
+export default function App() {
+  const [items, setItems] = useState<Awaited<ReturnType<typeof load>>>([])
+  const [name, setName] = useState('')
+  const [status, setStatus] = useState('Loading…')
+  async function refresh(change?: () => Promise<void>) {
+    setStatus('Loading…')
+    try {
+      await change?.()
+      setItems(await load())
+      if (change) setName('')
+      setStatus('')
+    } catch {
+      setStatus('Check API URL and server. Retry.')
+    }
+  }
+  useEffect(() => { void refresh() }, [])
+  return <main>
+    <h1>Projects</h1>
+    <p role="status">{status}</p>
+    <button disabled={status === 'Loading…'} onClick={() => refresh()}>Reload</button>
+    {editable && <form onSubmit={e => {
+      e.preventDefault()
+      if (name.trim() && !status) void refresh(() => add(name.trim()))
+    }}>
+      <input aria-label="Name" maxLength={60} value={name}
+        onChange={e => setName(e.target.value)} />
+      <button disabled={!name.trim() || !!status}>Add</button>
+    </form>}
+    <ul>{items.map(item => <li key={item.id}>
+      {item.name} · {item.description}
+      {editable && <button disabled={!!status}
+        onClick={() => refresh(() => remove(item.id))}>Delete</button>}
+    </li>)}</ul>
+  </main>
+}

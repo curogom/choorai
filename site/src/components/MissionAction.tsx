@@ -5,9 +5,10 @@ interface Props {
   items: (Mission & { duration: string; goal: string })[];
   locale: 'ko' | 'en';
   compact?: boolean;
+  overview?: boolean;
 }
 
-export default function MissionAction({ items, locale, compact }: Props) {
+export default function MissionAction({ items, locale, compact, overview }: Props) {
   const en = locale === 'en';
   const { checked, next, percent } = useMissionProgress(items);
   const path = (en ? '/en' : '') + '/path/mission/';
@@ -39,7 +40,7 @@ export default function MissionAction({ items, locale, compact }: Props) {
         </> : checked && <h3 className="mb-5 text-lg font-bold text-white">
           {en ? 'All missions checked! What would you improve next?' : '모두 체크했어요! 다음엔 무엇을 개선할까요?'}
         </h3>}
-        {action}
+        {!overview && action}
       </div>
     </div>
   );

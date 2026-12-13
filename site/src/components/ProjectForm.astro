@@ -1,0 +1,21 @@
+---
+import CodeBlock from './CodeBlock';
+import PromptBox from './PromptBox';
+import react from '../data/practice/App.tsx.txt?raw';
+import vue from '../data/practice/App.vue.txt?raw';
+import local from '../data/practice/local.ts.txt?raw';
+
+interface Props { locale: 'ko' | 'en'; framework: 'react' | 'vue' }
+const { locale, framework } = Astro.props;
+const en = locale === 'en';
+const isVue = framework === 'vue';
+---
+<section id="project-form" class="mb-10 scroll-mt-24">
+  <h2>{en ? '4. Add one project' : '4. 프로젝트 하나 추가하기'}</h2>
+  <p>{en ? 'Inside my-admin, create src/projects.ts with one sample row. Replace the contents of the app file below. Keep the Vite entry file.' : 'my-admin 폴더에 예시 한 건을 담은 src/projects.ts를 만드세요. 아래 앱 파일의 내용을 교체하세요. Vite 시작 파일은 그대로 둡니다.'}</p>
+  <CodeBlock client:load locale={locale} filename="src/projects.ts" code={local} />
+  <CodeBlock client:load locale={locale} filename={isVue ? 'src/App.vue' : 'src/App.tsx'} code={isVue ? vue : react} />
+  <p>{en ? 'Check that Demo appears, spaces alone cannot be added, and Add inserts a second row. Delete it. Refreshing resets this temporary list. In Step 4 only projects.ts changes.' : 'Demo가 보이고 공백만 입력하면 추가할 수 없는지 보세요. Add로 한 건을 추가하고 Delete로 지워 보세요. 새로고침하면 임시 목록은 초기화됩니다. 4단계에서는 projects.ts만 교체합니다.'}</p>
+  <PromptBox client:load locale={locale} title={en ? 'Optional styling exercise' : '선택 과제 · 스타일 바꾸기'}
+    prompt={en ? 'Keep the projects.ts interface and form behavior. Show me how to style the Add button with Tailwind and explain the disabled state.' : 'projects.ts와 폼 동작은 유지하고 Tailwind로 Add 버튼을 꾸미는 방법과 비활성화 조건을 설명해 줘.'} />
+</section>

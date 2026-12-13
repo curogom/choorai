@@ -1,4 +1,5 @@
 ---
+import QuickReturn from '../components/QuickReturn.astro';
 import BaseLayout from './BaseLayout.astro';
 import NavGroup from '../components/NavGroup.tsx';
 import FeedbackBox from '../components/FeedbackBox';
@@ -229,6 +230,7 @@ const allStructuredData = [...docsStructuredData, ...pageStructuredData];
 
       <!-- 메인 콘텐츠 -->
       <main id="docs-main" class="flex-1 min-w-0" tabindex="-1">
+        {(currentPath === '/fix' || currentPath?.startsWith('/fix/')) && <QuickReturn lang={lang} />}
         <slot />
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="mt-10 mb-6 pt-6 border-t border-border/70">
@@ -254,6 +256,7 @@ const allStructuredData = [...docsStructuredData, ...pageStructuredData];
                   </svg>
                   GitHub
                 </a>
+                <a href={lp('/privacy')} class="text-text-secondary hover:text-white transition-colors">{lang === 'en' ? 'Privacy' : '개인정보 처리방침'}</a>
                 <a href={lp('/terms')} class="text-text-secondary hover:text-white transition-colors">{t('layout.terms')}</a>
               </div>
             </div>

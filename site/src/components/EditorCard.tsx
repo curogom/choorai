@@ -1,4 +1,5 @@
 interface EditorCardProps {
+  locale?: 'ko' | 'en';
   title: string;
   description: string;
   href: string;
@@ -7,6 +8,7 @@ interface EditorCardProps {
 }
 
 export default function EditorCard({
+  locale = 'ko',
   title,
   description,
   href,
@@ -26,7 +28,7 @@ export default function EditorCard({
     >
       {isRecommended && (
         <span className="absolute -top-3 left-3 px-2 py-0.5 rounded bg-primary text-white text-xs font-bold z-10">
-          추천
+          {locale === 'en' ? 'Recommended' : '추천'}
         </span>
       )}
       <h3 className={`text-white font-bold ${isRecommended ? 'mb-2' : 'mb-2'}`}>

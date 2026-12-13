@@ -57,6 +57,7 @@ const faqStructuredData = {
         This could be a cookie configuration or CORS-related issue.
       </p>
     </header>
+    <a data-mission-return class="text-primary" href="/en/path/mission/#mission-auth-flow">← Resume Day 9</a>
 
     <section class="mb-8">
       <Callout client:load locale="en" variant="tip" title="TL;DR">
@@ -69,7 +70,7 @@ const faqStructuredData = {
     </section>
 
     <section class="mb-8 space-y-6">
-      <ErrorCard
+      <ErrorCard locale="en"
         client:load
         errorMessage="Cookies not saving / Authentication not persisting"
         severity="warning"

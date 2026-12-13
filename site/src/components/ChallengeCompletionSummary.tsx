@@ -25,6 +25,7 @@ export default function ChallengeCompletionSummary({ locale = 'ko' }: { locale?:
   }, []);
   const stepLabels = labels[locale].map((label) => ({ label, status: 'upcoming' as const }));
   return <section aria-label={locale === 'ko' ? '실제 진도 상태' : 'Actual progress status'}>
+    {(!snapshot || snapshot.blocked) && <h1 className="mb-3 text-2xl font-bold">{locale === 'ko' ? '60분 과정 진도' : '60-minute progress'}</h1>}
     {snapshot && !snapshot.blocked && <div className="mb-5"><Stepper steps={stepLabels} currentStep={snapshot.currentStep} locale={locale} /></div>}
     {!snapshot && <p role="status" className="rounded-xl border border-border bg-surface p-4 text-sm text-text-secondary">{text.loading}</p>}
     {snapshot?.blocked && <p role="alert" className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm">{text.error}</p>}

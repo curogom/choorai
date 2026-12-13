@@ -47,5 +47,5 @@
     }
   ],
   "completion":{"required":["run-starter","fix-guard","add-counter"],"evidence":"the starter bug is observed, the condition tests pass, and the new input event produces the expected remaining-character output"},
-  "next":{"ko":"다음에는 목록에서 메모를 수정하거나 지우는 이벤트를 직접 추가해 봅니다. 이번 코드는 교육용 문법이며 JavaScript/HTML은 아닙니다.","en":"Next, add your own edit or delete event for notes. This project uses an educational language, not JavaScript or HTML."}
+  "next":{"ko":"두 글자 입력 시 158자가 남는지 확인하고, 모두 지운 뒤 빈 메모가 추가되지 않는지 확인해 보세요. 이번 코드는 교육용 문법이며 JavaScript/HTML은 아닙니다.","en":"Type two letters and check for 158 remaining. Clear the input and verify that a blank note cannot be added. This project uses an educational language, not JavaScript or HTML."}
 }

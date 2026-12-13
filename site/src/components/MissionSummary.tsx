@@ -33,14 +33,15 @@ export default function MissionSummary({ items, locale }: { items: Mission[]; lo
           </>}
       </section>
       <MissionNotes en={en} />
-      <section>
-        <h2 className="mb-3 text-xl font-bold text-white">{en ? 'What’s next?' : '다음으로 무엇을 할까요?'}</h2>
+      {checked && !next && <section>
+        <h2 className="mb-3 text-xl font-bold text-white">{en ? 'Pick one improvement to try' : '먼저 해 볼 개선 한 가지를 고르세요'}</h2>
+        <a className="text-primary" href={path + '#mission-retro'}>{en ? 'Review the Day 14 criteria' : '14일차 기준 확인'} →</a>
+        <p className="my-3">{en ? 'Have a deployed feature and questions to evaluate?' : '배포한 기능과 평가할 질문이 준비됐나요?'}</p>
         <div className="flex flex-wrap gap-4 text-primary">
-          <a href={prefix + '/path/ai-builder/'}>{en ? 'Build with AI' : 'AI 서비스 빌더'} →</a>
+          <a href={prefix + '/path/ai-builder/'}>{en ? 'Optional AI Builder' : '선택 과제 · AI 빌더'} →</a>
           <a href={prefix + '/map/'}>{en ? 'Explore the map' : '기술 지도 보기'} →</a>
-          <a href={path + '#mission-' + items[items.length - 1].id}>{en ? 'Improve the project' : '프로젝트 개선하기'} →</a>
         </div>
-      </section>
+      </section>}
     </div>
   );
 }

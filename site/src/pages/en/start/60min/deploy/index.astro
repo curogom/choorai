@@ -21,8 +21,8 @@ const steps = [
 const checklist = [
   { id: 'github', label: 'Create GitHub repository', description: 'Push code' },
   { id: 'cloudflare', label: 'Connect Cloudflare Pages', description: 'Deploy frontend' },
-  { id: 'env', label: 'Set environment variables', description: 'VITE_API_URL' },
-  { id: 'deploy', label: 'Verify deployment', description: 'Access live URL' },
+  { id: 'env', label: 'Review public configuration', description: 'Exclude secrets. Leave URL unset for screen only.' },
+  { id: 'deploy', label: 'Verify the public screen', description: 'Check the heading and refresh in a fresh browser' },
 ];
 ---
 
@@ -59,8 +59,7 @@ const checklist = [
         Deploy: Cloudflare Pages
       </h1>
       <p class="text-text-secondary text-lg leading-relaxed">
-        This is the final step! Let's publish your service to the internet
-        and get a URL to share with friends.
+        Publish the screen first. Check the list response when your public API is ready.
       </p>
     </header>
 
@@ -70,7 +69,7 @@ const checklist = [
         <ul class="list-disc list-inside space-y-1 mt-2">
           <li>Push code to GitHub</li>
           <li>Connect repository on Cloudflare Pages</li>
-          <li>Auto deploy complete! Share the URL</li>
+          <li>Check the public screen and API separately</li>
         </ul>
       </Callout>
     </section>
@@ -102,7 +101,7 @@ const checklist = [
         <ol class="list-decimal list-inside text-text-secondary space-y-2 mb-4">
           <li>Go to <a href="https://github.com/new" class="text-primary hover:underline">github.com/new</a></li>
           <li>Enter Repository name: <code>my-admin</code></li>
-          <li>Select Public (for free hosting)</li>
+          <li>Choose visibility after reviewing what you will publish</li>
           <li>Click "Create repository"</li>
         </ol>
 
@@ -115,16 +114,19 @@ const checklist = [
         <CodeBlock locale="en"
           client:load
           code={`# Initialize Git
+npm run build
 git init
 
 # Check .gitignore (node_modules should be excluded)
 cat .gitignore
 
-# Add all files
-git add .
-
-# First commit
-git commit -m "Initial commit"
+# Stage the example files
+git add src public index.html package.json package-lock.json tsconfig*.json vite.config.ts tailwind.config.js postcss.config.js .gitignore
+git diff --cached --stat`}
+          filename="Terminal"
+        />
+        <p>Stop and review the staged files. Exclude secrets, credentials and private files. Replace YOUR_USERNAME before proceeding.</p>
+        <CodeBlock locale="en" client:load code={`git commit -m "Initial commit"
 
 # Connect to GitHub (replace YOUR_USERNAME with your account)
 git remote add origin https://github.com/YOUR_USERNAME/my-admin.git
@@ -137,7 +139,7 @@ git push -u origin main`}
 
         <Callout client:load variant="info" title="New to Git?" locale="en">
           <p class="text-sm">
-            Just copy and paste the commands above.
+            Run one line at a time and review files before committing.
             Only replace <code>YOUR_USERNAME</code> with your GitHub username.
           </p>
         </Callout>
@@ -213,105 +215,19 @@ git push -u origin main`}
           </div>
         </div>
 
-        <h3 class="text-lg font-bold text-white mt-6 mb-3">2.4 Set Environment Variables</h3>
-
-        <p class="text-text-secondary mb-4">
-          Set the API URL in the "Environment variables" section.
-          For now, leave it empty since we're using the local backend.
-        </p>
-
-        <Callout client:load variant="info" title="After Backend Deployment" locale="en">
-          <p class="text-sm">
-            After deploying the backend to Cloud Run or similar, set the <code>VITE_API_URL</code> environment variable
-            to the backend URL.
-          </p>
-        </Callout>
-
-        <p class="text-text-secondary mt-4 mb-4">
-          Click the "Save and Deploy" button to start the build.
-        </p>
+        <h3>2.4 Build settings and visibility</h3>
+        <p>VITE_ values are public. Keep secrets and .env files out of Git. Without a hosted API, leave VITE_API_URL unset and select Save and Deploy.</p>
+      </section>
+      <section id="verify-deploy" class="scroll-mt-24">
+        <h2>3. Public screen · 60-minute goal</h2>
+        <p>Stop local servers. Open the assigned HTTPS URL in a fresh browser. Verify the Projects heading survives a refresh. Expect Check API URL without an API. Record the URL and “screen live · API pending” in README.</p>
+        <a href="/en/fix/build-fail/#quick-deploy">Build failed</a> · <a href="/en/fix/spa-404/#quick-deploy">404 on refresh</a>
+        <h2>4. Public API · separate exercise</h2>
+        <p>Review hosting costs and access first. Deploy only my-admin-api using the <a href="/en/deploy/cloud-run/">Cloud Run guide</a>. For FastAPI install fastapi, pydantic 2+ and uvicorn, then run <code>uvicorn main:app --host 0.0.0.0 --port $PORT</code>. For Hono run npm ci then <code>node index.mjs</code>. Leave LOCAL_PRACTICE unset so this public sample stays read-only.</p>
+        <p>Set WEB_ORIGIN on the server to the Pages HTTPS origin and VITE_API_URL on Pages to the API HTTPS origin, both without trailing slashes. Rebuild. On another device, press Reload and verify Demo and a successful GET (200) for the list. Only then record “public API verified” in README. If it fails, check both origins and try again.</p>
+        <a href="/en/fix/cors/#quick-deploy">CORS</a> · <a href="/en/fix/env/#quick-deploy">Environment</a> · <a href="/en/path/mission/#mission-first-deploy">Day 7 checks</a>
       </section>
 
-      <!-- Section 3: Verify Deployment -->
-      <section class="mb-10">
-        <SectionHeader number={3} title="Verify Deployment" />
-
-        <p class="text-text-secondary mb-4">
-          Once the build is complete, a URL will be generated:
-        </p>
-
-        <div class="bg-gray-800 rounded-lg p-6 border border-gray-700 text-center">
-          <p class="text-gray-400 text-sm mb-2">Your site is live at</p>
-          <div class="flex items-center justify-center gap-2">
-            <span class="text-2xl font-bold text-primary">https://my-admin.pages.dev</span>
-            <button class="p-2 hover:bg-gray-700 rounded transition-colors">
-              <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-            </button>
-          </div>
-          <p class="text-gray-500 text-xs mt-2">(Your actual URL may differ)</p>
-        </div>
-
-        <div class="mt-6 p-4 bg-green-500/10 border border-green-500/30 rounded-lg">
-          <div class="flex items-center gap-2 text-green-400 font-bold mb-2">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
-            </svg>
-            Deployment Successful!
-          </div>
-          <p class="text-green-300/80 text-sm">
-            You can now share this URL with your friends!
-          </p>
-        </div>
-      </section>
-
-      <!-- Section 4: Backend Deployment (Brief) -->
-      <section class="mb-10">
-        <SectionHeader number={4} title="Backend Deployment (Next Step)" />
-
-        <p class="text-text-secondary mb-4">
-          Currently only the frontend is deployed.
-          The backend still only runs locally (<code>localhost:8000</code>).
-        </p>
-
-        <Callout client:load variant="info" title="Backend Deployment Options" locale="en">
-          <p class="text-sm mb-2">To deploy the backend, choose one of the following:</p>
-          <ul class="list-disc list-inside space-y-1 text-sm">
-            <li><strong>Google Cloud Run</strong> - Free tier available, auto-scaling</li>
-            <li><strong>Railway</strong> - Easy deployment, starting at $5/month</li>
-            <li><strong>Render</strong> - Free tier available, slow cold starts</li>
-          </ul>
-          <p class="text-sm mt-2">
-            For a detailed guide, see the <a href="/en/deploy/cloud-run" class="text-primary hover:underline">Cloud Run Deployment Guide</a>.
-          </p>
-        </Callout>
-
-        <p class="text-text-secondary mt-4">
-          For now, test the frontend deployment while running the backend locally.
-          Backend deployment will be covered in the next learning cycle.
-        </p>
-      </section>
-
-      <!-- SPA 404 Resolution -->
-      <section class="mb-10">
-        <Callout client:load variant="warning" title="Getting 404 on Page Refresh?" locale="en">
-          <p class="text-sm mb-2">
-            If you use React Router, refreshing the page may result in a 404 error.
-          </p>
-          <p class="text-sm">
-            Create a <code>public/_redirects</code> file and add the following:
-          </p>
-          <div class="mt-2 bg-gray-900 rounded px-3 py-2 font-mono text-sm">
-            /* /index.html 200
-          </div>
-          <p class="text-sm mt-2">
-            For detailed solutions, see the <a href="/en/fix/spa-404" class="text-primary hover:underline">SPA 404 Troubleshooting</a> guide.
-          </p>
-        </Callout>
-      </section>
-
-      <!-- Checklist -->
       <section class="mb-10">
         <Checklist
           client:load
