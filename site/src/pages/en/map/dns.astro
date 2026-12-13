@@ -13,9 +13,9 @@ import PageNavigation from '../../../components/PageNavigation.astro';
 >
   <div class="max-w-4xl mx-auto px-6 py-8">
     <nav class="flex items-center gap-2 text-sm text-text-secondary mb-6" aria-label="Breadcrumb">
-      <a href="/" class="hover:text-white transition-colors">Home</a>
+      <a href="/en/" class="hover:text-white transition-colors">Home</a>
       <span>/</span>
-      <a href="/map" class="hover:text-white transition-colors">Learning Cycles</a>
+      <a href="/en/map" class="hover:text-white transition-colors">Learning Cycles</a>
       <span>/</span>
       <span class="text-primary font-medium">Cycle 1: DNS</span>
     </nav>
@@ -109,7 +109,7 @@ import PageNavigation from '../../../components/PageNavigation.astro';
               <h3 class="text-white font-bold">Address Record</h3>
             </div>
             <p class="text-text-secondary text-sm mb-2">Maps a domain to an IPv4 address.</p>
-            <CodeBlock
+            <CodeBlock locale="en"
               client:load
               code={`myapp.com → 192.168.1.1`}
               filename="Example"
@@ -122,7 +122,7 @@ import PageNavigation from '../../../components/PageNavigation.astro';
               <h3 class="text-white font-bold">Canonical Name</h3>
             </div>
             <p class="text-text-secondary text-sm mb-2">Maps a domain to another domain (alias).</p>
-            <CodeBlock
+            <CodeBlock locale="en"
               client:load
               code={`www.myapp.com → myapp.com
 api.myapp.com → myapp.pages.dev`}
@@ -136,7 +136,7 @@ api.myapp.com → myapp.pages.dev`}
               <h3 class="text-white font-bold">Text Record</h3>
             </div>
             <p class="text-text-secondary text-sm mb-2">Stores text information. Mainly used for domain ownership verification.</p>
-            <CodeBlock
+            <CodeBlock locale="en"
               client:load
               code={`_verification.myapp.com → "google-site-verification=abc123"`}
               filename="Example"
@@ -191,7 +191,7 @@ api.myapp.com → myapp.pages.dev`}
             <p class="text-text-secondary text-sm mb-3">
               Change the nameservers at your domain registrar to Cloudflare.
             </p>
-            <CodeBlock
+            <CodeBlock locale="en"
               client:load
               code={`# Cloudflare nameserver example
 ns1.cloudflare.com
@@ -245,7 +245,7 @@ ns2.cloudflare.com`}
         <Callout client:load locale="en" variant="info" title="Next Steps">
           <p class="text-sm">
             If your domain setup is complete, let's deploy a frontend app next.
-            In <a href="/map/frontend" class="text-primary hover:underline ml-1">Cycle 2: Frontend Deployment</a>,
+            In <a href="/en/map/frontend" class="text-primary hover:underline ml-1">Cycle 2: Frontend Deployment</a>,
             you will learn how to deploy a React app to Cloudflare Pages.
           </p>
         </Callout>

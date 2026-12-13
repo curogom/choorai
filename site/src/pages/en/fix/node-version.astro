@@ -87,8 +87,8 @@ const faqStructuredData = {
       <h2 class="text-2xl font-bold text-white mb-4">Version pinning</h2>
 
       <section class="mb-8">
-        <CodeBlock client:load filename=".nvmrc" code={`20`} />
-        <CodeBlock
+        <CodeBlock locale="en" client:load filename=".nvmrc" code={`20`} />
+        <CodeBlock locale="en"
           client:load
           filename="package.json"
           code={`{
@@ -100,7 +100,7 @@ const faqStructuredData = {
       </section>
 
       <section class="mb-8">
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           filename=".github/workflows/ci.yml"
           code={`- uses: actions/setup-node@v4

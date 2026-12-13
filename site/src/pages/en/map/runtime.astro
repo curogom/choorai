@@ -13,9 +13,9 @@ import PageNavigation from '../../../components/PageNavigation.astro';
 >
   <div class="max-w-4xl mx-auto px-6 py-8">
     <nav class="flex items-center gap-2 text-sm text-text-secondary mb-6" aria-label="Breadcrumb">
-      <a href="/" class="hover:text-white transition-colors">Home</a>
+      <a href="/en/" class="hover:text-white transition-colors">Home</a>
       <span>/</span>
-      <a href="/map" class="hover:text-white transition-colors">Learning Cycles</a>
+      <a href="/en/map" class="hover:text-white transition-colors">Learning Cycles</a>
       <span>/</span>
       <span class="text-primary font-medium">Cycle 5: Runtime</span>
     </nav>
@@ -85,7 +85,7 @@ import PageNavigation from '../../../components/PageNavigation.astro';
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Basic Setup</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`services:
   # Frontend (React)
@@ -130,7 +130,7 @@ volumes:
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Common Commands</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Start all services
 docker-compose up
@@ -158,7 +158,7 @@ docker-compose down -v`}
           Mount volumes so code changes are reflected immediately during development.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# FastAPI dev server (hot reload enabled)
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080", "--reload"]`}
@@ -172,7 +172,7 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080", "--reload"]`}
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">.env File Management</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# .env.development (local development)
 DATABASE_URL=postgresql://user:pass@localhost:5432/myapp_dev
@@ -200,7 +200,7 @@ API_URL=https://api.myapp.com`}
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">.env.example Example</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Database
 DATABASE_URL=postgresql://user:password@host:5432/dbname
@@ -282,7 +282,7 @@ JWT_SECRET=your-secret-key-here`}
         <Callout client:load locale="en" variant="info" title="Next Steps">
           <p class="text-sm">
             If your development environment setup is complete, let's learn about operations next.
-            In <a href="/map/ops" class="text-primary hover:underline ml-1">Cycle 6: Ops</a>,
+            In <a href="/en/map/ops" class="text-primary hover:underline ml-1">Cycle 6: Ops</a>,
             you will learn about deployment strategies, monitoring, and cost management.
           </p>
         </Callout>

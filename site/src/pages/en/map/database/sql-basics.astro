@@ -80,7 +80,7 @@ import PageNavigation from '../../../../components/PageNavigation.astro';
           Read them in order: create, read, update, delete.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           filename="sql"
           code={`-- C: Create
@@ -114,7 +114,7 @@ DELETE FROM projects WHERE id = 1;`}
           JOIN combines those tables so you can read them together.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           filename="sql"
           code={`SELECT p.name, u.email

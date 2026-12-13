@@ -3,6 +3,7 @@ import { useChallengeProgress } from '../hooks/useProgress';
 import { resetProgress } from '../lib/progressStore';
 
 interface ChallengeProgressBarProps {
+  locale?: 'ko' | 'en';
   label?: string;
   showPercentage?: boolean;
   size?: 'sm' | 'md' | 'lg';
@@ -11,7 +12,8 @@ interface ChallengeProgressBarProps {
 }
 
 export default function ChallengeProgressBar({
-  label = '60분 완주 챌린지',
+  locale = 'ko',
+  label = locale === 'en' ? '60-minute challenge' : '60분 완주 챌린지',
   showPercentage = true,
   size = 'md',
   glow = true,
@@ -20,7 +22,9 @@ export default function ChallengeProgressBar({
   const { progress, currentStep } = useChallengeProgress();
   const [showConfirm, setShowConfirm] = useState(false);
 
-  const sublabel = progress === 100 ? '완료!' : `Step ${currentStep}/6`;
+  const en = locale === 'en';
+  const resetLabel = en ? 'Reset progress' : '진행률 초기화';
+  const sublabel = progress === 100 ? (en ? 'Complete!' : '완료!') : `Step ${currentStep}/6`;
 
   const handleReset = () => {
     resetProgress();
@@ -78,8 +82,8 @@ export default function ChallengeProgressBar({
           <button
             onClick={() => setShowConfirm(true)}
             className="flex-shrink-0 p-1.5 text-text-secondary hover:text-white hover:bg-surface rounded-lg transition-colors"
-            title="진행률 초기화"
-            aria-label="진행률 초기화"
+            title={resetLabel}
+            aria-label={resetLabel}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
@@ -97,19 +101,19 @@ export default function ChallengeProgressBar({
       {showConfirm && (
         <div className="absolute inset-0 flex items-center justify-center bg-background/95 rounded-lg z-10">
           <div className="text-center p-4">
-            <p className="text-sm text-white mb-3">진행률을 초기화할까요?</p>
+            <p className="text-sm text-white mb-3">{en ? 'Reset your progress?' : '진행률을 초기화할까요?'}</p>
             <div className="flex gap-2 justify-center">
               <button
                 onClick={() => setShowConfirm(false)}
                 className="px-3 py-1.5 text-xs text-text-secondary hover:text-white transition-colors"
               >
-                취소
+                {en ? 'Cancel' : '취소'}
               </button>
               <button
                 onClick={handleReset}
                 className="px-3 py-1.5 text-xs bg-error/20 text-error hover:bg-error/30 rounded-lg transition-colors"
               >
-                초기화
+                {en ? 'Reset' : '초기화'}
               </button>
             </div>
           </div>

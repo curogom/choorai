@@ -167,7 +167,7 @@ import PageNavigation from '../../../../components/PageNavigation.astro';
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Writing a Dockerfile</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Use Python image
 FROM python:3.11-slim
@@ -192,7 +192,7 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]`}
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Test Locally</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Build image
 docker build -t my-api .
@@ -210,7 +210,7 @@ docker run -p 8080:8080 my-api
           Use multi-stage builds to reduce image size.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Build stage
 FROM python:3.11-slim as builder
@@ -240,7 +240,7 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]`}
               <span class="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-background text-sm font-bold">1</span>
               Install gcloud CLI
             </h3>
-            <CodeBlock
+            <CodeBlock locale="en"
               client:load
               code={`# macOS
 brew install google-cloud-sdk
@@ -259,7 +259,7 @@ gcloud config set project YOUR_PROJECT_ID`}
               <span class="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-background text-sm font-bold">2</span>
               Build and Push Image
             </h3>
-            <CodeBlock
+            <CodeBlock locale="en"
               client:load
               code={`# Build with Cloud Build + push to Artifact Registry
 gcloud builds submit --tag gcr.io/YOUR_PROJECT_ID/my-api`}
@@ -272,7 +272,7 @@ gcloud builds submit --tag gcr.io/YOUR_PROJECT_ID/my-api`}
               <span class="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-background text-sm font-bold">3</span>
               Deploy to Cloud Run
             </h3>
-            <CodeBlock
+            <CodeBlock locale="en"
               client:load
               code={`gcloud run deploy my-api \\
   --image gcr.io/YOUR_PROJECT_ID/my-api \\
@@ -291,7 +291,7 @@ gcloud builds submit --tag gcr.io/YOUR_PROJECT_ID/my-api`}
               <span class="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-background text-sm font-bold">4</span>
               Set Environment Variables
             </h3>
-            <CodeBlock
+            <CodeBlock locale="en"
               client:load
               code={`gcloud run deploy my-api \\
   --image gcr.io/YOUR_PROJECT_ID/my-api \\
@@ -318,7 +318,7 @@ gcloud builds submit --tag gcr.io/YOUR_PROJECT_ID/my-api`}
           It is best practice to create a dedicated health check endpoint.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`from fastapi import FastAPI
 
@@ -336,7 +336,7 @@ def root():
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Checking Logs</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# View Cloud Run logs
 gcloud run services logs read my-api --region asia-northeast3
@@ -352,7 +352,7 @@ gcloud run services logs tail my-api --region asia-northeast3`}
           If your frontend and backend are on different domains, you need to configure CORS.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware

@@ -84,7 +84,7 @@ import PageNavigation from '../../../components/PageNavigation.astro';
           Open the <strong class="text-white">SQL Editor</strong> in the dashboard and run the schema below.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`-- Create todos table
 create table todos (
@@ -134,7 +134,7 @@ create policy "Users can delete own todos"
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Install Dependencies</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`npm install @supabase/supabase-js @tanstack/react-query`}
           filename="Terminal"
@@ -142,7 +142,7 @@ create policy "Users can delete own todos"
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Environment Variables</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# .env.local
 VITE_SUPABASE_URL=https://your-project-id.supabase.co
@@ -156,7 +156,7 @@ VITE_SUPABASE_ANON_KEY=your-anon-key`}
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Supabase Client</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`// src/lib/supabase.ts
 import { createClient } from '@supabase/supabase-js';
@@ -175,7 +175,7 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey);`}
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Type Definitions</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`// src/types/todo.ts
 export interface Todo {
@@ -193,7 +193,7 @@ export type UpdateTodoInput = Partial<Pick<Todo, 'title' | 'completed'>>;`}
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Hooks (TanStack Query)</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`// src/hooks/useTodos.ts
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -292,7 +292,7 @@ export function useDeleteTodo() {
           With Supabase Auth, you can easily implement email/password login.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`// src/hooks/useAuth.ts
 import { useState, useEffect } from 'react';

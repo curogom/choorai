@@ -45,7 +45,7 @@ const checklist = [
 
     <!-- Progress -->
     <div class="mb-8 p-4 bg-surface rounded-xl border border-border">
-      <ChallengeProgressBar client:load />
+      <ChallengeProgressBar locale="en" client:load />
     </div>
 
     <!-- Step Indicator -->
@@ -109,7 +109,7 @@ const checklist = [
           Run this in the frontend folder (<code>my-admin</code>):
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Run in the my-admin folder
 npm install @tanstack/react-query`}
@@ -120,7 +120,7 @@ npm install @tanstack/react-query`}
           Add the QueryClientProvider to <code>src/main.tsx</code>:
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`import React from 'react'
 import ReactDOM from 'react-dom/client'
@@ -149,7 +149,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           Create the <code>src/api/client.ts</code> file:
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
@@ -212,7 +212,7 @@ export const apiClient = new ApiClient(API_URL);`}
           Create the <code>src/hooks/useProjects.ts</code> file:
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '../api/client';

@@ -88,7 +88,7 @@ const faqStructuredData = {
       <h2 class="text-2xl font-bold text-white mb-4">Diagnostic examples</h2>
 
       <section class="mb-8">
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           filename="terminal"
           code={`curl -w "status=%{http_code} total=%{time_total}\n" -o /dev/null -s https://api.example.com/reports
@@ -98,7 +98,7 @@ curl -i https://api.example.com/health`}
       </section>
 
       <section class="mb-8">
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           filename="nginx.conf"
           code={`location /api/ {

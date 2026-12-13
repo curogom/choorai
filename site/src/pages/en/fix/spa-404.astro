@@ -94,7 +94,7 @@ const faqStructuredData = {
         <p class="text-text-secondary mb-3">
           Create a <code class="bg-surface px-1 rounded">_redirects</code> file in the project root or <code class="bg-surface px-1 rounded">public</code> folder.
         </p>
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           filename="public/_redirects"
           code={`/* /index.html 200`}
@@ -105,7 +105,7 @@ const faqStructuredData = {
         <h3 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
           <span class="px-2 py-0.5 rounded bg-black text-white text-xs font-bold">Vercel</span>
         </h3>
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           filename="vercel.json"
           code={`{
@@ -120,7 +120,7 @@ const faqStructuredData = {
         <h3 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
           <span class="px-2 py-0.5 rounded bg-green-500/20 text-green-400 text-xs font-bold">Netlify</span>
         </h3>
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           filename="public/_redirects"
           code={`/*    /index.html   200`}
@@ -128,7 +128,7 @@ const faqStructuredData = {
         <p class="text-text-secondary text-sm mt-2">
           Or use a <code class="bg-surface px-1 rounded">netlify.toml</code> file:
         </p>
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           filename="netlify.toml"
           code={`[[redirects]]
@@ -142,7 +142,7 @@ const faqStructuredData = {
         <h3 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
           <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-xs font-bold">Nginx</span>
         </h3>
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           filename="nginx.conf"
           code={`server {
