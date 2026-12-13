@@ -80,101 +80,42 @@ const allStructuredData = [defaultStructuredData, ...userStructuredData];
     ))}
 
     <!-- Google Analytics 4 -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-YXS32NS94P"></script>
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      window.gtag = gtag;
+      (() => {
+        if (location.origin !== 'https://choorai.com' ||
+            navigator.doNotTrack === '1' || navigator.doNotTrack === 'yes' ||
+            window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
 
-      window.chooraiTrack = function(eventName, params = {}) {
-        try {
-          gtag('event', eventName, params);
-        } catch (err) {
-          console.warn('Analytics tracking failed', err);
-        }
-      };
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        window.gtag = gtag;
+        window.chooraiTrack = (name, params = {}) => gtag('event', name, params);
+        gtag('js', new Date());
+        gtag('config', 'G-YXS32NS94P', {
+          page_location: location.origin + location.pathname,
+          page_referrer: document.referrer.split(/[?#]/)[0],
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+        });
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-YXS32NS94P';
+        document.head.appendChild(tag);
 
-      function sanitizeToken(value, fallback = 'external') {
-        const sanitized = (value || '')
-          .toLowerCase()
-          .replace(/[^a-z0-9_]/g, '_')
-          .replace(/_+/g, '_')
-          .replace(/^_+|_+$/g, '')
-          .slice(0, 20);
-        return sanitized || fallback;
-      }
-
-      function getServiceName(url) {
-        const host = url.hostname.replace(/^www\./, '').toLowerCase();
-        const knownServices = [
-          { match: 'github.com', name: 'github' },
-          { match: 'cloudflare.com', name: 'cloudflare' },
-          { match: 'google.com', name: 'google' },
-          { match: 'run.app', name: 'google_cloud' },
-          { match: 'vercel.com', name: 'vercel' },
-          { match: 'supabase.com', name: 'supabase' },
-          { match: 'firebase.google.com', name: 'firebase' },
-          { match: 'openai.com', name: 'openai' },
-          { match: 'claude.ai', name: 'claude' },
-          { match: 'cursor.com', name: 'cursor' },
-          { match: 'cursor.sh', name: 'cursor' },
-          { match: 'python.org', name: 'python' },
-          { match: 'nodejs.org', name: 'nodejs' },
-          { match: 'x.com', name: 'x' },
-          { match: 'twitter.com', name: 'twitter' },
-        ];
-
-        for (const service of knownServices) {
-          if (host === service.match || host.endsWith(`.${service.match}`)) {
-            return service.name;
-          }
-        }
-
-        const firstLabel = host.split('.')[0] || 'external';
-        return sanitizeToken(firstLabel);
-      }
-
-      document.addEventListener('click', (event) => {
-        if (!(event.target instanceof Element)) return;
-        const anchor = event.target.closest('a[href]');
-        if (!anchor) return;
-
-        const rawHref = anchor.getAttribute('href');
-        if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) return;
-
-        let targetUrl;
-        try {
-          targetUrl = new URL(anchor.href, window.location.origin);
-        } catch {
-          return;
-        }
-
-        if (!/^https?:$/.test(targetUrl.protocol)) return;
-
-        const currentPath = window.location.pathname;
-        const normalizedTargetPath = targetUrl.pathname.replace(/\/+$/, '') || '/';
-        const sameOrigin = targetUrl.origin === window.location.origin;
-
-        if (sameOrigin) {
-          if (normalizedTargetPath === '/path/60min' || normalizedTargetPath === '/en/path/60min') {
-            window.chooraiTrack?.('start_60min', {
+        // GA4 enhanced measurement already records outbound clicks.
+        document.addEventListener('click', (event) => {
+          if (!(event.target instanceof Element)) return;
+          const anchor = event.target.closest('a[href]');
+          if (!anchor || anchor.origin !== location.origin) return;
+          if (/^\/(en\/)?path\/60min\/?$/.test(anchor.pathname)) {
+            window.chooraiTrack('start_60min', {
               source: 'internal_link',
-              from_path: currentPath,
-              target_path: targetUrl.pathname,
+              from_path: location.pathname,
+              target_path: anchor.pathname,
             });
           }
-          return;
-        }
-
-        const service = getServiceName(targetUrl);
-        window.chooraiTrack?.(`click_external_${service}`, {
-          href: `${targetUrl.origin}${targetUrl.pathname}`,
-          from_path: currentPath,
-        });
-      }, { capture: true });
-
-      gtag('js', new Date());
-      gtag('config', 'G-YXS32NS94P');
+        }, { capture: true });
+      })();
     </script>
 
     <title>{title} | Choorai</title>
