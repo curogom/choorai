@@ -15,7 +15,9 @@ function once(course: Course, action: string, step: number, locale: Locale) {
     } catch { /* Analytics must never interrupt saving or navigation. */ }
   };
   try {
-    if (window.navigator?.locks) void window.navigator.locks.request(key, send).catch(() => {});
+    // A pending lock request can be cancelled as soon as a link navigates.
+    if (course === 'web_button' && action === 'next') send();
+    else if (window.navigator?.locks) void window.navigator.locks.request(key, send).catch(() => {});
     else send();
   } catch { /* No storage access: skip the event. */ }
 }

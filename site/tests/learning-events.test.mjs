@@ -55,3 +55,10 @@ test('no tracker or blocked storage leaves lessons usable without counting', () 
   api.missionCheck(1, 'ko', true);
   assert.deepEqual(calls, []);
 });
+
+test('next lesson click queues before the browser can discard the current document', () => {
+  window.navigator = { locks: { request: () => new Promise(() => {}) } };
+  api.buttonAction('next', 'ko');
+  api.buttonAction('next', 'en');
+  assert.deepEqual(calls, [['web_button_next', { course: 'web_button', step: 5, locale: 'ko' }]]);
+});
