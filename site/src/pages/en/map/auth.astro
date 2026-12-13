@@ -119,7 +119,7 @@ import PageNavigation from '../../../components/PageNavigation.astro';
               <span class="px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-400 text-xs font-bold">Lv.3</span>
               <h3 class="text-white font-bold">NextAuth / Auth.js</h3>
             </div>
-            <p class="text-text-secondary text-sm mb-2">Maintenance and migration reference for existing Next.js projects.</p>
+            <p class="text-text-secondary text-sm mb-2">Maintenance and migration for Next.js apps already using NextAuth v4.</p>
             <span class="text-primary text-xs">View Guide →</span>
           </a>
           <a href="/en/map/auth/auth0" class="p-4 bg-surface border border-border rounded-xl hover:border-primary/50 transition-colors no-underline">
@@ -219,7 +219,7 @@ async def get_current_user(token: str = Depends(oauth2_scheme)):
           <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
             <li><strong class="text-white">React SPA</strong> → <a href="/en/map/auth/clerk" class="text-primary hover:underline">Clerk</a> (quick start)</li>
             <li>New TypeScript server · self-managed → <a href="/en/map/auth/better-auth">Better Auth</a></li>
-            <li>Existing projects → <a href="/en/map/auth/nextauth">NextAuth / Auth.js</a></li>
+            <li>Existing NextAuth v4 projects → <a href="/en/map/auth/nextauth">NextAuth / Auth.js</a></li>
             <li><strong class="text-white">Enterprise/RBAC</strong> → <a href="/en/map/auth/auth0" class="text-primary hover:underline">Auth0</a></li>
             <li><strong class="text-white">Mobile + Web</strong> → <a href="/en/map/auth/firebase" class="text-primary hover:underline">Firebase Auth</a></li>
             <li><strong class="text-white">Using Supabase</strong> → <a href="/en/baas/supabase" class="text-primary hover:underline">Supabase Auth</a></li>

@@ -15,9 +15,13 @@ const en = locale === 'en';
     description={en ? 'Optional. Personal free tier with weekly usage limits. Capacity varies by task and plan.' : '선택 사항입니다. 개인 무료 플랜에는 주간 한도가 있으며 작업과 플랜에 따라 사용량이 달라집니다.'}
     href="https://antigravity.google/docs/plans/" linkText={en ? 'Plans →' : '플랜 확인 →'} />
   <EditorCard locale={locale} title="Cursor"
-    description={en ? 'Optional. Free Hobby limits Agent requests and Tab completions. Higher usage may cost extra.' : '선택 사항입니다. 무료 Hobby는 Agent 요청과 Tab 자동 완성에 제한이 있습니다. 추가 사용에는 요금이 들 수 있습니다.'}
-    href="https://cursor.com/en-US/pricing/" linkText={en ? 'Pricing →' : '요금 확인 →'} />
+    description={en ? 'Optional. Cursor links to Grok Build plans. Free limits Agent and Chat usage. Paid plans offer higher limits.' : '선택 사항입니다. Cursor가 연결하는 Grok Build 무료 플랜은 Agent와 Chat 사용량이 제한됩니다. 유료 플랜은 한도가 더 높습니다.'}
+    href="https://docs.grok.com/build/agents-window/models-and-pricing" linkText={en ? 'Grok Build plans →' : 'Grok Build 요금 안내 →'} />
 </div>
+<p class="text-sm">
+  {en ? 'Already on Hobby? Check the ' : '기존 Hobby를 쓰고 있다면 '}
+  <a class="underline" href="https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans">{en ? 'legacy limits for Agent, Chat and Tab' : 'Agent·Chat·Tab의 기존 사용 한도'}</a>{en ? '.' : '를 확인하세요.'}
+</p>
 <p>{en
   ? 'Open Terminal on macOS or Linux. On Windows use WSL for the 60-minute shell commands, including tool installation inside WSL. PowerShell works for basic version checks on Windows itself. In VS Code use Terminal → New Terminal and check the active shell.'
   : 'macOS와 Linux에서는 터미널을 여세요. Windows에서 60분 실습은 WSL 안에서 도구 설치부터 명령 실행까지 진행하세요. Windows 자체 버전 확인은 PowerShell로도 가능합니다. VS Code에서는 터미널 → 새 터미널을 열고 선택한 셸을 확인하세요.'}</p>

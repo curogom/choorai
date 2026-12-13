@@ -93,8 +93,10 @@ app.get('/api/hello', (c) => {
 });
 
 // 서버 시작
-serve({ fetch: app.fetch, port: Number(process.env.PORT || 8000) });
-console.log('🚀 Server running on http://localhost:8000');`}
+const port = Number(process.env.PORT || 8000);
+serve({ fetch: app.fetch, port }, (info) => {
+  console.log('🚀 Server running on http://localhost:' + info.port);
+});`}
           filename="src/index.ts"
         />
 
@@ -172,8 +174,10 @@ app.delete('/api/v1/projects/:id', (c) => {
   return c.body(null, 204);
 });
 
-serve({ fetch: app.fetch, port: Number(process.env.PORT || 8000) });
-console.log('🚀 Server running on http://localhost:8000');`}
+const port = Number(process.env.PORT || 8000);
+serve({ fetch: app.fetch, port }, (info) => {
+  console.log('🚀 Server running on http://localhost:' + info.port);
+});`}
           filename="src/index.ts"
         />
       </section>

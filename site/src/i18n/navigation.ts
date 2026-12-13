@@ -119,7 +119,7 @@ export function getNavigation(lang: Lang): NavSection[] {
             { label: lang === 'en' ? 'Auth Overview' : '인증 개요', href: lp('/map/auth'), indent: 2 },
             { label: 'Clerk', href: lp('/map/auth/clerk'), badge: 'Lv.2', tags: ['👍'], indent: 2 },
             { label: 'Better Auth', href: lp('/map/auth/better-auth'), badge: 'Lv.3', indent: 2 },
-            { label: lang === 'en' ? 'NextAuth (existing)' : 'NextAuth (기존)', href: lp('/map/auth/nextauth'), badge: 'Lv.3', indent: 2 },
+            { label: lang === 'en' ? 'NextAuth v4 (existing)' : 'NextAuth v4 (기존)', href: lp('/map/auth/nextauth'), badge: 'Lv.3', indent: 2 },
             { label: 'Auth0', href: lp('/map/auth/auth0'), badge: 'Lv.3', indent: 2 },
             { label: 'Firebase Auth', href: lp('/map/auth/firebase'), badge: 'Lv.2', indent: 2 },
             { label: lang === 'en' ? 'Testing Basics' : '테스트 기초', href: lp('/map/testing-basics'), indent: 1 },
