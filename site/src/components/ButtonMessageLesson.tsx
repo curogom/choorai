@@ -1,3 +1,4 @@
+import { buttonAction } from '../lib/learning/milestones';
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import {
   BUTTON_LESSON_LAST_STAGE,
@@ -500,6 +501,7 @@ export default function ButtonMessageLesson({ locale = 'ko' }: { locale?: Locale
       setNotice('');
       return;
     }
+    buttonAction('run', locale);
     setPreviewDocument(result.document);
     setPreviewSignature(currentSignature);
     setPreviewMismatch(result.mismatch);
@@ -742,7 +744,7 @@ export default function ButtonMessageLesson({ locale = 'ko' }: { locale?: Locale
               : ui.missingMessage(previewMismatch.selector, previewMismatch.expected)
             : check === 'unchanged' ? ui.noMismatch : ui.selfReport}
       </p>
-      <button type="button" className={`${buttonClass} mt-4`} disabled={!canConfirmRepair} onClick={() => { setRepairRevision(revision); setStage((current) => Math.max(current, 3)); setWriteRequested(true); }}>{ui.repairConfirm}</button>
+      <button type="button" className={`${buttonClass} mt-4`} disabled={!canConfirmRepair} onClick={() => { buttonAction('repair_confirmed', locale); setRepairRevision(revision); setStage((current) => Math.max(current, 3)); setWriteRequested(true); }}>{ui.repairConfirm}</button>
       {!canConfirmRepair && <p className="mt-2 text-sm text-text-secondary">{!previewIsCurrent
         ? ui.repairNeedRun
         : unchangedRevision !== null && !freshAfterUnchanged
@@ -753,7 +755,7 @@ export default function ButtonMessageLesson({ locale = 'ko' }: { locale?: Locale
     {stage >= 3 && <section className="rounded-2xl border border-border bg-surface p-4 sm:p-6" aria-labelledby="variation-title">
       <h2 id="variation-title" className="text-xl font-bold">{ui.variation}</h2>
       <p className="mt-2 text-sm text-text-secondary">{ui.variationBody}</p>
-      <button type="button" className={`${buttonClass} mt-4`} disabled={!canConfirmVariation} onClick={() => { setStage(BUTTON_LESSON_LAST_STAGE); setWriteRequested(true); }}>{ui.variationConfirm}</button>
+      <button type="button" className={`${buttonClass} mt-4`} disabled={!canConfirmVariation} onClick={() => { buttonAction('variation_confirmed', locale); setStage(BUTTON_LESSON_LAST_STAGE); setWriteRequested(true); }}>{ui.variationConfirm}</button>
       {!canConfirmVariation && <p className="mt-2 text-sm text-text-secondary">{ui.variationNeedEditRun}</p>}
     </section>}
 
@@ -765,7 +767,7 @@ export default function ButtonMessageLesson({ locale = 'ko' }: { locale?: Locale
       <div className="mt-5 border-t border-border pt-4" aria-labelledby="button-lesson-next-title">
         <h3 id="button-lesson-next-title" className="font-bold">{ui.nextTitle}</h3>
         <p className="mt-2 text-sm text-text-secondary">{ui.nextBody}</p>
-        <a className="mt-3 inline-block font-semibold text-primary underline underline-offset-2" href={`${locale === 'en' ? '/en' : ''}/start/60min/frontend/react`}>{ui.nextLink}</a>
+        <a onClick={() => buttonAction('next', locale)} className="mt-3 inline-block font-semibold text-primary underline underline-offset-2" href={`${locale === 'en' ? '/en' : ''}/start/60min/frontend/react`}>{ui.nextLink}</a>
       </div>
     </section>}
 

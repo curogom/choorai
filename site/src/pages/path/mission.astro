@@ -2,6 +2,7 @@
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import Callout from '../../components/Callout';
 import PromptBox from '../../components/PromptBox';
+import MissionCheckpoints from '../../components/MissionCheckpoints';
 import Checklist from '../../components/Checklist';
 import MetaBadge from '../../components/MetaBadge';
 import PageNavigation from '../../components/PageNavigation.astro';
@@ -90,6 +91,10 @@ const week2 = missions.filter((mission) => mission.week === 2);
             </div>
 
             <p class="text-text-secondary text-sm mb-4"><strong class="text-white">목표:</strong> {mission.goal}</p>
+
+            {(mission.id === 'connect' || mission.id === 'first-deploy') && (
+              <MissionCheckpoints client:load mission={mission.id} locale="ko" />
+            )}
 
             <div class="grid md:grid-cols-2 gap-4 mb-4">
               <div>

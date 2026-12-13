@@ -1,3 +1,5 @@
+import { missionCheck, quickCheck } from '../lib/learning/milestones';
+import { readCompletionSnapshot } from '../lib/learning/challengeCompletion';
 import { useState, useEffect } from 'react';
 import { notifyProgressChange } from '../lib/progressStore';
 
@@ -103,16 +105,25 @@ export default function Checklist({
       withMissionLock(MISSION_KEY, () => {
         if (!pending.size) return;
         const saved = saveMissionChecks(items, pending);
+        const additions = [...pending].filter(([, value]) => value);
         pending.clear();
         setChecked(saved);
         setStorageMessage(l.saved);
+        for (const [added] of additions) {
+          missionCheck(items.findIndex(item => item.id === added) + 1, locale ?? 'ko', saved.size === items.length);
+        }
       }, () => setStorageMessage(l.saveFailed));
       return;
     }
     try {
       localStorage.setItem(`checklist-${storageKey}`, JSON.stringify([...next]));
       setStorageMessage(l.saved);
-      if (storageKey.startsWith('60min')) notifyProgressChange();
+      if (storageKey.startsWith('60min')) {
+        notifyProgressChange();
+        if (next.has(id)) {
+          quickCheck(storageKey, locale ?? 'ko', next.size === items.length, readCompletionSnapshot().isComplete);
+        }
+      }
     } catch {
       setStorageMessage(l.saveFailed);
     }
@@ -155,11 +166,12 @@ export default function Checklist({
           >
             <div className="relative flex items-center pt-0.5">
               <input
+                id={mission ? 'mission-check-' + item.id : undefined}
                 type="checkbox"
                 checked={checked.has(item.id)}
                 onChange={() => toggleItem(item.id)}
                 className="
-                  peer w-6 h-6 rounded border-2 border-text-secondary
+                  peer scroll-mt-28 w-6 h-6 rounded border-2 border-text-secondary
                   bg-transparent cursor-pointer appearance-none
                   checked:border-primary checked:bg-primary
                   focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background

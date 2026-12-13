@@ -35,23 +35,7 @@
 **설정 방법**: GitHub → Settings → Branches → Add rule
 
 #### 1.2 GA4 연동
-```yaml
-추적 이벤트:
-  페이지뷰:
-    - page_view (자동)
-
-  사용자 행동:
-    - start_60min: 60분 완주 시작
-    - complete_step_{1-6}: 각 단계 완료
-    - copy_prompt: 프롬프트 복사
-    - check_item: 체크리스트 항목 체크
-    - click_external_{service}: 외부 링크 클릭 (github, cloudflare, etc)
-
-  성과 지표:
-    - 완주율: complete_step_6 / start_60min
-    - 이탈 지점: step별 이탈률
-    - 트러블슈팅 활용도: 페이지뷰 + 체류시간
-```
+[운영 이벤트와 학습 전환 보고서 기준](19_LEARNING_EVENTS.md)을 참조한다. 기존 start_60min은 링크 클릭이며 과정 완주율의 분모로 쓰지 않는다. 외부 링크 클릭은 GA4 자동 click으로 확인한다. 레시피 복사에는 copy_prompt를 사용한다.
 
 **구현 위치**: `site/src/layouts/BaseLayout.astro`에 gtag 삽입
 

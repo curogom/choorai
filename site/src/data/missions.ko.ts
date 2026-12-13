@@ -161,6 +161,7 @@ export const missions: MissionItem[] = [
       { label: '배포 가이드', href: '/start/60min/deploy' },
       { label: 'Cloudflare Pages', href: '/deploy/cloudflare-pages' },
       { label: 'Vercel', href: '/deploy/vercel' },
+      { label: '빌드 오류 해결', href: '/fix/build-fail' },
     ],
   },
   {
