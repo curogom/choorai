@@ -54,6 +54,9 @@ const copy = {
     variationBody: 'Change the sentence assigned to message.textContent in JavaScript. Run the preview again and click the button to see your own sentence.',
     variationConfirm: 'I saw my new sentence in the preview',
     variationNeedEditRun: 'Change a code field and run the preview again after confirming the repair.',
+    nextTitle: 'Next web practice',
+    nextBody: 'Ready to build a larger interface? Continue with React + Vite and create your first component. This next lesson needs Node.js and a local development setup; it does not run in this preview.',
+    nextLink: 'Build a React frontend →',
     resume: '5. Revisit or resume',
     resumeBody: 'Your code and lesson progress are saved only in this browser. The saved step is a checkpoint, not a code score. Reopen this page to resume; run the preview again after you return.',
     stage: (stage: number) => `Lesson step saved: ${stage} of ${BUTTON_LESSON_LAST_STAGE}`,
@@ -148,6 +151,9 @@ const copy = {
     variationBody: 'JavaScript에서 message.textContent에 대입하는 문장을 바꿔 보세요. 미리보기를 다시 실행하고 버튼을 눌러 직접 쓴 문장을 확인하세요.',
     variationConfirm: '미리보기에서 새 문장을 확인했어요',
     variationNeedEditRun: '수정 확인 뒤 코드 파일을 바꾸고 미리보기를 다시 실행하세요.',
+    nextTitle: '다음 웹 실습',
+    nextBody: '더 큰 화면을 만들어 보고 싶다면 React + Vite로 첫 컴포넌트를 만들어 보세요. 다음 수업은 Node.js와 로컬 개발 환경 준비가 필요하며, 이 미리보기 안에서 실행하는 수업은 아닙니다.',
+    nextLink: 'React 프론트엔드 만들기 →',
     resume: '5. 다시 방문하거나 이어서 하기',
     resumeBody: '코드와 실습 진행 단계는 이 브라우저에만 저장됩니다. 저장된 단계는 학습 확인 기록이며 코드 점수가 아닙니다. 페이지를 다시 열면 이어서 할 수 있고, 미리보기는 돌아온 뒤 다시 실행해야 합니다.',
     stage: (stage: number) => `저장된 실습 단계: ${stage}/${BUTTON_LESSON_LAST_STAGE}`,
@@ -756,6 +762,11 @@ export default function ButtonMessageLesson({ locale = 'ko' }: { locale?: Locale
       <p className="mt-2 text-sm text-text-secondary">{ui.resumeBody}</p>
       <p className="mt-3 text-sm text-text-secondary">{ui.pastProgress(stage)}</p>
       <p className="mt-3 text-sm text-primary" role="status">{ui.stage(stage)}</p>
+      <div className="mt-5 border-t border-border pt-4" aria-labelledby="button-lesson-next-title">
+        <h3 id="button-lesson-next-title" className="font-bold">{ui.nextTitle}</h3>
+        <p className="mt-2 text-sm text-text-secondary">{ui.nextBody}</p>
+        <a className="mt-3 inline-block font-semibold text-primary underline underline-offset-2" href={`${locale === 'en' ? '/en' : ''}/start/60min/frontend/react`}>{ui.nextLink}</a>
+      </div>
     </section>}
 
     <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-sm text-text-secondary">
