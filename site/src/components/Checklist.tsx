@@ -166,11 +166,12 @@ export default function Checklist({
           >
             <div className="relative flex items-center pt-0.5">
               <input
+                id={mission ? 'mission-check-' + item.id : undefined}
                 type="checkbox"
                 checked={checked.has(item.id)}
                 onChange={() => toggleItem(item.id)}
                 className="
-                  peer w-6 h-6 rounded border-2 border-text-secondary
+                  peer scroll-mt-28 w-6 h-6 rounded border-2 border-text-secondary
                   bg-transparent cursor-pointer appearance-none
                   checked:border-primary checked:bg-primary
                   focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background
