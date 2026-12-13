@@ -274,21 +274,21 @@ function AdminPanel() {
       <section class="mb-10">
         <SectionHeader number={2} title="React App Integration" />
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={installCode}
           filename="Terminal"
         />
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Environment Variables</h3>
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={envCode}
           filename=".env.local"
         />
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Auth0Provider Setup</h3>
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={providerSetupCode}
           filename="main.tsx"
@@ -299,7 +299,7 @@ function AdminPanel() {
       <section class="mb-10">
         <SectionHeader number={3} title="Using the useAuth0 Hook" />
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={useAuth0Code}
           filename="components/AuthButtons.tsx"
@@ -322,7 +322,7 @@ function AdminPanel() {
       <section class="mb-10">
         <SectionHeader number={4} title="Protected Route Implementation" />
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={protectedRouteCode}
           filename="components/ProtectedRoute.tsx"
@@ -337,14 +337,14 @@ function AdminPanel() {
           You need to include the Access Token when making API calls.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={apiCallCode}
           filename="hooks/useApi.ts"
         />
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Token Verification on Backend</h3>
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={backendVerifyCode}
           filename="server.js"
@@ -359,7 +359,7 @@ function AdminPanel() {
           Auth0's RBAC feature lets you manage permissions per user.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={rbacCode}
           filename="RBAC Setup"

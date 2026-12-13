@@ -288,14 +288,14 @@ const handler = NextAuth({
       <section class="mb-10">
         <SectionHeader number={1} title="Installation & Environment Variables" />
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={installCode}
           filename="Terminal"
         />
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Environment Variables</h3>
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={envCode}
           filename=".env.local"
@@ -317,7 +317,7 @@ const handler = NextAuth({
           NextAuth uses the <code class="bg-surface px-1 rounded">/api/auth/*</code> route.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={routeHandlerCode}
           filename="app/api/auth/[...nextauth]/route.ts"
@@ -332,7 +332,7 @@ const handler = NextAuth({
           To use sessions in client components, <code class="bg-surface px-1 rounded">SessionProvider</code> is required.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={sessionProviderCode}
           filename="app/providers.tsx & app/layout.tsx"
@@ -343,7 +343,7 @@ const handler = NextAuth({
       <section class="mb-10">
         <SectionHeader number={4} title="Using Sessions on the Client" />
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={useSessionCode}
           filename="components/AuthStatus.tsx"
@@ -358,7 +358,7 @@ const handler = NextAuth({
           In Server Components, use <code class="bg-surface px-1 rounded">getServerSession</code>.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={serverSessionCode}
           filename="app/dashboard/page.tsx"
@@ -373,7 +373,7 @@ const handler = NextAuth({
           Use middleware to protect specific routes in bulk.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={middlewareCode}
           filename="middleware.ts"
@@ -388,7 +388,7 @@ const handler = NextAuth({
           To store user information in a database, use an adapter.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={prismaAdapterCode}
           filename="Prisma Adapter Setup"

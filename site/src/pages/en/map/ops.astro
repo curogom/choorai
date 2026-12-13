@@ -13,9 +13,9 @@ import PageNavigation from '../../../components/PageNavigation.astro';
 >
   <div class="max-w-4xl mx-auto px-6 py-8">
     <nav class="flex items-center gap-2 text-sm text-text-secondary mb-6" aria-label="Breadcrumb">
-      <a href="/" class="hover:text-white transition-colors">Home</a>
+      <a href="/en/" class="hover:text-white transition-colors">Home</a>
       <span>/</span>
-      <a href="/map" class="hover:text-white transition-colors">Learning Cycles</a>
+      <a href="/en/map" class="hover:text-white transition-colors">Learning Cycles</a>
       <span>/</span>
       <span class="text-primary font-medium">Cycle 6: Ops</span>
     </nav>
@@ -101,7 +101,7 @@ import PageNavigation from '../../../components/PageNavigation.astro';
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Rollback Method</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Rollback to a previous version on Cloud Run
 gcloud run services update-traffic my-api \\
@@ -124,7 +124,7 @@ gcloud run services update-traffic my-api \\
           Cloud Run automatically collects logs in <strong class="text-white">Cloud Logging</strong>.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Output structured logs in FastAPI
 import logging
@@ -170,7 +170,7 @@ def get_user(user_id: int):
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Alert Setup</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Create alert policy on GCP (CLI)
 gcloud alpha monitoring policies create \\
@@ -280,7 +280,7 @@ gcloud alpha monitoring policies create \\
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Budget Alert Setup</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# GCP budget alert setup (via console)
 # 1. Billing → Budgets & alerts → Create budget
@@ -319,7 +319,7 @@ gcloud alpha monitoring policies create \\
             You have completed all learning cycles! You now have the fundamentals to build,
             deploy, and operate a web service.
             Try starting a real project using
-            <a href="/recipes" class="text-primary hover:underline ml-1">Agent Recipes</a>.
+            <a href="/en/recipes" class="text-primary hover:underline ml-1">Agent Recipes</a>.
           </p>
         </Callout>
       </section>

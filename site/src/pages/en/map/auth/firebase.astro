@@ -353,21 +353,21 @@ export function UserProfile() {
       <section class="mb-10">
         <SectionHeader number={2} title="React App Integration" />
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={installCode}
           filename="Terminal"
         />
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Environment Variables</h3>
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={envCode}
           filename=".env.local"
         />
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Firebase Initialization</h3>
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={firebaseConfigCode}
           filename="lib/firebase.ts"
@@ -378,7 +378,7 @@ export function UserProfile() {
       <section class="mb-10">
         <SectionHeader number={3} title="Email/Password Authentication" />
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={emailAuthCode}
           filename="components/EmailAuth.tsx"
@@ -389,7 +389,7 @@ export function UserProfile() {
       <section class="mb-10">
         <SectionHeader number={4} title="Google Social Login" />
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={googleAuthCode}
           filename="components/GoogleLogin.tsx"
@@ -411,14 +411,14 @@ export function UserProfile() {
           Use <code class="bg-surface px-1 rounded">onAuthStateChanged</code> to detect changes in login state.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={useAuthHookCode}
           filename="hooks/useAuth.ts"
         />
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Global State with Context</h3>
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={authContextCode}
           filename="contexts/AuthContext.tsx"
@@ -429,14 +429,14 @@ export function UserProfile() {
       <section class="mb-10">
         <SectionHeader number={6} title="Protected Route Implementation" />
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={protectedRouteCode}
           filename="components/ProtectedRoute.tsx"
         />
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">User Profile Display</h3>
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={userProfileCode}
           filename="components/UserProfile.tsx"

@@ -47,7 +47,7 @@ const checklist = [
 
     <!-- Progress -->
     <div class="mb-8 p-4 bg-surface rounded-xl border border-border">
-      <ChallengeProgressBar client:load />
+      <ChallengeProgressBar locale="en" client:load />
     </div>
 
     <!-- Step Indicator -->
@@ -119,7 +119,7 @@ const checklist = [
           Create a backend folder next to the frontend folder (<code>my-todo</code>).
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Navigate to the parent folder (where my-todo is located)
 cd ..
@@ -157,7 +157,7 @@ npm install -D typescript @types/node tsx`}
           Create a <code>src/index.ts</code> file and enter the following code.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`import { Hono } from 'hono';
 import { serve } from '@hono/node-server';
@@ -190,7 +190,7 @@ console.log('🚀 Server running on http://localhost:8000');`}
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Run the Server</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Run the server
 npx tsx src/index.ts
@@ -254,7 +254,7 @@ Add to the existing code.`}
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Expected Result API</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Create a todo
 curl -X POST http://localhost:8000/api/v1/todos \\
@@ -279,7 +279,7 @@ curl -X DELETE http://localhost:8000/api/v1/todos/1`}
       <section class="mb-10">
         <SectionHeader number={4} title="Final Folder Structure" />
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`my-todo-api/
 ├── src/

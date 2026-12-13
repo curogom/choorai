@@ -47,7 +47,7 @@ const checklist = [
 
     <!-- Progress -->
     <div class="mb-8 p-4 bg-surface rounded-xl border border-border">
-      <ChallengeProgressBar client:load />
+      <ChallengeProgressBar locale="en" client:load />
     </div>
 
     <!-- Step Indicator -->
@@ -103,7 +103,7 @@ const checklist = [
           Open your terminal, navigate to the desired folder, and run the following commands.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Create project
 npm create vite@latest my-admin -- --template react-ts
@@ -141,7 +141,7 @@ npm install`}
           Installing Tailwind CSS lets you create beautiful UIs using just classes.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Install Tailwind
 npm install -D tailwindcss@3.4.19 postcss autoprefixer
@@ -155,7 +155,7 @@ npx tailwindcss init -p`}
           Open the <code>tailwind.config.js</code> file and modify it as follows:
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`/** @type {import('tailwindcss').Config} */
 export default {
@@ -175,7 +175,7 @@ export default {
           Open <code>src/index.css</code> and add the following at the top:
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`@tailwind base;
 @tailwind components;
@@ -188,7 +188,7 @@ export default {
       <section class="mb-10">
         <SectionHeader number={3} title="Run Dev Server" />
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`npm run dev`}
           filename="Terminal"
@@ -220,7 +220,7 @@ export default {
           Copy the prompt below and paste it into Antigravity or ChatGPT.
         </p>
 
-        <PromptBox
+        <PromptBox locale="en"
           client:load
           prompt={`Build a project management app with React + TypeScript + Tailwind.
 
@@ -307,7 +307,7 @@ File structure:
 
       <!-- Checklist -->
       <section class="mb-10">
-        <Checklist
+        <Checklist locale="en"
           client:load
           storageKey="60min-frontend-react"
           title="React Frontend Completion Checklist"

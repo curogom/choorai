@@ -51,7 +51,7 @@ import PageNavigation from '../../../../components/PageNavigation.astro';
       <section class="mb-10">
         <h2 class="text-2xl font-bold text-white mb-4">1. Create Project</h2>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`mkdir my-api && cd my-api
 npm init -y
@@ -69,7 +69,7 @@ npm install -D typescript @types/node tsx`}
       <section class="mb-10">
         <h2 class="text-2xl font-bold text-white mb-4">2. Write Your First API</h2>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`import { Hono } from 'hono';
 import { serve } from '@hono/node-server';
@@ -98,7 +98,7 @@ console.log('🚀 Server running on http://localhost:8000');`}
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Run</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`npx tsx src/index.ts
 
@@ -113,7 +113,7 @@ curl http://localhost:8000/api/hello?name=Choorai`}
       <section class="mb-10">
         <h2 class="text-2xl font-bold text-white mb-4">3. Add CRUD API</h2>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`import { Hono } from 'hono';
 import { serve } from '@hono/node-server';
@@ -180,7 +180,7 @@ console.log('🚀 Server running on http://localhost:8000');`}
       <section class="mb-10">
         <h2 class="text-2xl font-bold text-white mb-4">4. Deploy with Docker</h2>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`FROM node:20-slim
 WORKDIR /app
@@ -193,7 +193,7 @@ CMD ["node", "dist/index.js"]`}
           filename="Dockerfile"
         />
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Local test
 docker build -t my-hono-api .

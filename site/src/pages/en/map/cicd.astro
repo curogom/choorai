@@ -144,7 +144,7 @@ import PageNavigation from '../../../components/PageNavigation.astro';
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Workflow File Location</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`my-project/
 ├── .github/
@@ -159,7 +159,7 @@ import PageNavigation from '../../../components/PageNavigation.astro';
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">YAML Syntax Essentials</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`name: Hello World CI  # Workflow name
 
@@ -250,7 +250,7 @@ jobs:  # Jobs to run
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Cloudflare Pages Deployment Workflow</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`name: Deploy Frontend
 
@@ -326,7 +326,7 @@ jobs:
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">FastAPI → Cloud Run Deployment</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`name: Deploy Backend (FastAPI)
 
@@ -379,7 +379,7 @@ jobs:
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Node.js (Hono) → Cloud Run Deployment</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`name: Deploy Backend (Hono)
 
@@ -431,7 +431,7 @@ jobs:
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Creating GCP Service Account Key</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# 1. Create service account
 gcloud iam service-accounts create github-actions \\
@@ -460,7 +460,7 @@ gcloud iam service-accounts keys create key.json \\
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Environment-based Deployment (dev/staging/prod)</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`name: Deploy by Branch
 
@@ -504,7 +504,7 @@ jobs:
           Test across multiple versions/environments simultaneously.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`jobs:
   test:
@@ -526,7 +526,7 @@ jobs:
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Speed Up Builds with Caching</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Node.js dependency caching
 - uses: actions/setup-node@v4
@@ -550,7 +550,7 @@ jobs:
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Conditional Execution</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`jobs:
   build:

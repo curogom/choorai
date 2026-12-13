@@ -114,7 +114,7 @@ import PageNavigation from '../../../../components/PageNavigation.astro';
           The <strong class="text-white">build</strong> process transforms it into a format browsers can understand.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Build a React project
 npm run build
@@ -125,7 +125,7 @@ npm run build
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Build Output (dist/)</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`dist/
 ├── index.html          # Entry point HTML
@@ -198,7 +198,7 @@ npm run build
             <p class="text-text-secondary text-sm mb-3">
               Configure them in Settings → Environment variables.
             </p>
-            <CodeBlock
+            <CodeBlock locale="en"
               client:load
               code={`# Example environment variables
 VITE_API_URL=https://api.myapp.com
@@ -232,7 +232,7 @@ VITE_APP_NAME=MyApp`}
           and React Router handles the routing on the client side.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`/* /index.html 200`}
           filename="public/_redirects"

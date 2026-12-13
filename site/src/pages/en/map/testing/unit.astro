@@ -236,7 +236,7 @@ describe('useProjects', () => {
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Installation & Setup</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Install dependencies
 pip install pytest pytest-asyncio httpx
@@ -250,7 +250,7 @@ asyncio_mode = auto`}
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">API Test Example</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={pytestExample}
           filename="tests/test_projects.py"
@@ -258,7 +258,7 @@ asyncio_mode = auto`}
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Running Tests</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Run all tests
 pytest
@@ -293,7 +293,7 @@ pytest --cov=app --cov-report=html`}
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Installation & Setup</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Install dependencies
 npm install -D vitest
@@ -309,7 +309,7 @@ npm install -D vitest
           filename="Terminal"
         />
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`// vitest.config.ts
 import { defineConfig } from 'vitest/config';
@@ -325,7 +325,7 @@ export default defineConfig({
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Hono API Test Example</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={vitestExample}
           filename="src/index.test.ts"
@@ -345,7 +345,7 @@ export default defineConfig({
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Setup</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Install dependencies
 npm install -D vitest @vue/test-utils jsdom
@@ -366,7 +366,7 @@ export default defineConfig({
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Composable Test Example</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={vueTestExample}
           filename="src/__tests__/useTodos.test.ts"
@@ -386,7 +386,7 @@ export default defineConfig({
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Setup</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Install dependencies
 npm install -D vitest @testing-library/react @testing-library/jest-dom jsdom`}
@@ -395,7 +395,7 @@ npm install -D vitest @testing-library/react @testing-library/jest-dom jsdom`}
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Hook Test Example</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={reactTestExample}
           filename="src/__tests__/useProjects.test.ts"
@@ -412,7 +412,7 @@ npm install -D vitest @testing-library/react @testing-library/jest-dom jsdom`}
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Mocking fetch in Vitest</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 

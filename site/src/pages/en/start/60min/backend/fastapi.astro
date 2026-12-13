@@ -47,7 +47,7 @@ const checklist = [
 
     <!-- Progress -->
     <div class="mb-8 p-4 bg-surface rounded-xl border border-border">
-      <ChallengeProgressBar client:load />
+      <ChallengeProgressBar locale="en" client:load />
     </div>
 
     <!-- Step Indicator -->
@@ -103,7 +103,7 @@ const checklist = [
           Create a backend folder next to the frontend folder (<code>my-admin</code>).
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Navigate to the parent folder (where my-admin is located)
 cd ..
@@ -135,7 +135,7 @@ source venv/bin/activate
       <section class="mb-10">
         <SectionHeader number={2} title="Install FastAPI" />
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Install FastAPI and server
 pip install fastapi uvicorn
@@ -167,7 +167,7 @@ pip freeze > requirements.txt`}
           Create a <code>main.py</code> file and paste the following code:
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -197,7 +197,7 @@ def root():
           Let's run the server:
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`uvicorn main:app --reload --port 8000`}
           filename="Terminal"

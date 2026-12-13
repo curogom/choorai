@@ -57,7 +57,7 @@ const prerequisites = [
 
     <!-- Progress -->
     <div class="mb-8 p-4 bg-surface rounded-xl border border-border">
-      <ChallengeProgressBar client:load />
+      <ChallengeProgressBar locale="en" client:load />
     </div>
 
     <!-- Step Indicator -->
@@ -233,7 +233,7 @@ const prerequisites = [
         </Callout>
 
         <div class="mt-4">
-          <CodeBlock
+          <CodeBlock locale="en"
             client:load
             code={`node --version
 npm --version
@@ -258,7 +258,7 @@ python3 --version`}
           <li>Antigravity built-in AI (included with the editor, powered by Gemini)</li>
         </ul>
 
-        <PromptBox
+        <PromptBox locale="en"
           client:load
           prompt="I have zero programming experience. I want to build a simple to-do list app with React and FastAPI and deploy it to Cloudflare. Please explain step by step in a very easy way."
           title="Starter Prompt"
@@ -268,7 +268,7 @@ python3 --version`}
 
       <!-- Checklist -->
       <section class="mb-10">
-        <Checklist
+        <Checklist locale="en"
           client:load
           storageKey="60min-step1"
           title="Step 1 Completion Checklist"

@@ -192,7 +192,7 @@ const totalTests = testCountsData.total;
         <h2 class="text-2xl font-bold text-white mb-4">Running Tests</h2>
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Python (pytest)</h3>
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# B2B Admin API tests
 cd examples/b2b-admin/api
@@ -206,7 +206,7 @@ pytest -v`}
         />
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Node.js (Vitest)</h3>
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Hono API tests
 cd examples/b2b-admin/api-hono
@@ -221,7 +221,7 @@ npm run test:run`}
         />
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">NestJS (Jest)</h3>
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# NestJS E2E tests
 cd examples/b2b-admin/api-nest
@@ -239,7 +239,7 @@ npm run test:e2e`}
           Choorai uses GitHub Actions to automatically run tests on every PR.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# .github/workflows/ci.yml
 name: CI

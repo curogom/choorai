@@ -68,7 +68,7 @@ import PageNavigation from '../../../components/PageNavigation.astro';
           Create a <code>Dockerfile</code> in your backend folder:
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`FROM python:3.11-slim
 
@@ -95,7 +95,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]`}
       <section class="mb-10">
         <SectionHeader number={3} title="Deploy" />
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`# Log in to Google Cloud
 gcloud auth login

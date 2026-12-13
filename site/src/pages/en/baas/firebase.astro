@@ -261,7 +261,7 @@ export function useAuth() {
           Go to <strong class="text-white">Firestore</strong> → <strong class="text-white">Rules</strong> tab and apply the security rules below.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={firestoreRules}
           filename="Firestore Rules"
@@ -281,7 +281,7 @@ export function useAuth() {
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Install Dependencies</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`npm install firebase`}
           filename="Terminal"
@@ -289,7 +289,7 @@ export function useAuth() {
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Environment Variables</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={envVars}
           filename=".env.local"
@@ -301,7 +301,7 @@ export function useAuth() {
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">Firebase Client</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={firebaseConfig}
           filename="src/lib/firebase.ts"
@@ -316,7 +316,7 @@ export function useAuth() {
           A Todo app example using Firestore's realtime subscription (<code class="bg-surface px-1 rounded">onSnapshot</code>).
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={useTodosCode}
           filename="src/hooks/useTodos.ts"
@@ -331,7 +331,7 @@ export function useAuth() {
           With Firebase Auth, you can easily implement email/password login.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={useAuthCode}
           filename="src/hooks/useAuth.ts"

@@ -80,7 +80,7 @@ import PageNavigation from '../../../../components/PageNavigation.astro';
           Each feature is separated into modules, and modules consist of controllers and services.
         </p>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`src/
 ├── main.ts                    # Entry point
@@ -115,7 +115,7 @@ import PageNavigation from '../../../../components/PageNavigation.astro';
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">1. Main Entry Point</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
@@ -146,7 +146,7 @@ bootstrap();`}
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">2. Root Module</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`import { Module } from '@nestjs/common';
 import { HealthModule } from './health/health.module';
@@ -161,7 +161,7 @@ export class AppModule {}`}
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">3. DTO (Input Validation)</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`import { IsString, IsOptional, MinLength, MaxLength } from 'class-validator';
 
@@ -181,7 +181,7 @@ export class CreateProjectDto {
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">4. Controller</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`import { Controller, Get, Post, Body, Param, Delete, HttpCode } from '@nestjs/common';
 import { ProjectsService } from './projects.service';
@@ -219,7 +219,7 @@ export class ProjectsController {
 
         <h3 class="text-lg font-bold text-white mt-6 mb-3">5. Service</h3>
 
-        <CodeBlock
+        <CodeBlock locale="en"
           client:load
           code={`import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateProjectDto } from './dto/create-project.dto';
