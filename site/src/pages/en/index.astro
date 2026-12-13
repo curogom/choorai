@@ -1,9 +1,12 @@
 ---
+import MissionAction from '../../components/MissionAction';
+import { missions } from '../../data/missions.en';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NextActionCard from '../../components/NextActionCard';
 import LanguagePicker from '../../components/LanguagePicker.astro';
 import testCounts from '../../data/test-counts.json';
 
+const items = missions.map(({ id, day, title, duration, goal }) => ({ id, day, title, duration, goal }));
 const currentYear = new Date().getFullYear();
 ---
 
@@ -72,15 +75,7 @@ service URL in 14 days</span>
           </p>
 
           <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a
-              href="/en/path/mission"
-              class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-background hover:bg-primary-hover transition-colors"
-            >
-              Start Today's Mission
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-              </svg>
-            </a>
+            <MissionAction client:load locale="en" items={items} compact />
             <a
               href="/en/path/60min"
               class="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border border-border bg-surface px-5 py-3 text-sm font-bold text-white hover:border-primary/50 hover:bg-surface-elevated transition-colors"
@@ -108,55 +103,7 @@ service URL in 14 days</span>
       <section class="py-8 sm:py-12">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid md:grid-cols-2 gap-6">
-            <!-- Left: 2-week mission -->
-            <div>
-              <div class="mb-3">
-                <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                  <span class="text-xl">🎯</span> Today's Mission
-                </h2>
-                <p class="text-sm text-text-secondary mt-1">
-                  Start with the first concrete action in the 14-day path
-                </p>
-              </div>
-              <div class="p-6 bg-gradient-to-br from-primary/15 to-accent-purple/10 rounded-xl border border-primary/25">
-                <div class="flex items-start gap-4">
-                  <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary/20 text-primary">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
-                    </svg>
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <div class="mb-2 flex flex-wrap items-center gap-2">
-                      <span class="rounded bg-primary/20 px-2 py-0.5 text-xs font-bold text-primary">Day 1</span>
-                      <span class="text-xs text-text-secondary">Est. 30 min</span>
-                    </div>
-                    <h3 class="mb-2 text-lg font-bold text-white">Choose one idea and done criteria</h3>
-                    <p class="mb-4 text-sm leading-relaxed text-text-secondary">
-                      Narrow the service to one sentence and write five criteria that tell you today's work is done.
-                    </p>
-                    <div class="mb-4 grid gap-2 text-sm text-text-secondary">
-                      <div class="flex items-center gap-2">
-                        <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
-                        <span>Pick one target user and one core feature</span>
-                      </div>
-                      <div class="flex items-center gap-2">
-                        <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
-                        <span>Write done criteria and validation in README</span>
-                      </div>
-                    </div>
-                    <a
-                      href="/en/path/mission"
-                      class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-background hover:bg-primary-hover transition-colors"
-                    >
-                      Open Mission
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <MissionAction client:load locale="en" items={items} />
 
             <!-- Right: 60-min quick start -->
             <div>

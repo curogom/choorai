@@ -1,9 +1,12 @@
 ---
+import MissionAction from '../components/MissionAction';
+import { missions } from '../data/missions.ko';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NextActionCard from '../components/NextActionCard';
 import LanguagePicker from '../components/LanguagePicker.astro';
 import testCounts from '../data/test-counts.json';
 
+const items = missions.map(({ id, day, title, duration, goal }) => ({ id, day, title, duration, goal }));
 const currentYear = new Date().getFullYear();
 ---
 
@@ -71,15 +74,7 @@ const currentYear = new Date().getFullYear();
           </p>
 
           <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a
-              href="/path/mission"
-              class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-background hover:bg-primary-hover transition-colors"
-            >
-              오늘의 미션 시작
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-              </svg>
-            </a>
+            <MissionAction client:load locale="ko" items={items} compact />
             <a
               href="/path/60min"
               class="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border border-border bg-surface px-5 py-3 text-sm font-bold text-white hover:border-primary/50 hover:bg-surface-elevated transition-colors"
@@ -107,55 +102,7 @@ const currentYear = new Date().getFullYear();
       <section class="py-8 sm:py-12">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid md:grid-cols-2 gap-6">
-            <!-- 좌측: 2주 완주 미션 -->
-            <div>
-              <div class="mb-3">
-                <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                  <span class="text-xl">🎯</span> 오늘의 미션
-                </h2>
-                <p class="text-sm text-text-secondary mt-1">
-                  14일 완주 과정의 첫 행동부터 시작하세요
-                </p>
-              </div>
-              <div class="p-6 bg-gradient-to-br from-primary/15 to-accent-purple/10 rounded-xl border border-primary/25">
-                <div class="flex items-start gap-4">
-                  <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary/20 text-primary">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
-                    </svg>
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <div class="mb-2 flex flex-wrap items-center gap-2">
-                      <span class="rounded bg-primary/20 px-2 py-0.5 text-xs font-bold text-primary">1일차</span>
-                      <span class="text-xs text-text-secondary">예상 30분</span>
-                    </div>
-                    <h3 class="mb-2 text-lg font-bold text-white">아이디어 1개와 완료 기준 정하기</h3>
-                    <p class="mb-4 text-sm leading-relaxed text-text-secondary">
-                      만들 서비스를 한 문장으로 좁히고, 오늘 끝났는지 판단할 기준 5줄을 먼저 정합니다.
-                    </p>
-                    <div class="mb-4 grid gap-2 text-sm text-text-secondary">
-                      <div class="flex items-center gap-2">
-                        <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
-                        <span>핵심 사용자와 기능 1개 선택</span>
-                      </div>
-                      <div class="flex items-center gap-2">
-                        <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
-                        <span>README에 완료 기준과 확인 방법 작성</span>
-                      </div>
-                    </div>
-                    <a
-                      href="/path/mission"
-                      class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-background hover:bg-primary-hover transition-colors"
-                    >
-                      미션 열기
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <MissionAction client:load locale="ko" items={items} />
 
             <!-- 우측: 60분 빠른 시작 -->
             <div>
