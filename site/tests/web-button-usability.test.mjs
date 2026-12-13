@@ -472,3 +472,19 @@ test('a failed button save survives unrelated remote file edits and persists on 
  activeHooks = createHooks(); tree = render();
  assert.equal(editor(tree, 'javascript').props.value, localJavascript);
 });
+
+for (const lang of ['ko', 'en']) test(`${lang} next web practice appears after completion and keeps a restored draft intact`, () => {
+  locale = lang;
+  let tree = render();
+  const href = `${lang === 'en' ? '/en' : ''}/start/60min/frontend/react`;
+  assert.equal(nodes(tree, n => n.type === 'a' && n.props.href === href).length, 0);
+  const original = seed(4);
+  activeHooks = createHooks(); tree = render();
+  const links = nodes(tree, n => n.type === 'a' && n.props.href === href);
+  assert.equal(links.length, 1);
+  assert.match(text(links[0]), /React/);
+  assert.match(text(tree), /Node.js/);
+  assert.match(text(tree), lang === 'en' ? /local development setup/ : /로컬 개발 환경/);
+  assert.deepEqual(saved(), original, 'continuation does not rewrite saved code or checkpoints');
+  assert.equal(nodes(tree, n => n.type === 'iframe').length, 0, 'saved completion is not a fresh execution');
+});
