@@ -36,19 +36,19 @@ export default function CodeBlock({
   return (
     <div className="rounded-xl border border-border bg-background overflow-hidden shadow-xl">
       {/* 헤더 */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-surface">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between gap-2 px-4 py-1 border-b border-border bg-surface">
+        <div className="flex min-w-0 items-center gap-2">
           {/* 트래픽 라이트 */}
           <span className="w-3 h-3 rounded-full bg-red-500/80" />
           <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
           <span className="w-3 h-3 rounded-full bg-green-500/80" />
           {filename && (
-            <span className="ml-2 text-xs font-mono text-text-secondary">{filename}</span>
+            <span className="ml-2 [overflow-wrap:anywhere] text-xs font-mono text-text-secondary">{filename}</span>
           )}
         </div>
         <button
           onClick={handleCopy}
-          className="text-text-secondary hover:text-white transition-colors flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider"
+          className="text-text-secondary hover:text-white transition-colors flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 text-xs font-medium uppercase tracking-wider"
         >
           {copied ? (
             <>

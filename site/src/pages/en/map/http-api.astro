@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../../../layouts/DocsLayout.astro';
+import CodeBlock from '../../../components/CodeBlock';
 import Callout from '../../../components/Callout';
 import PageNavigation from '../../../components/PageNavigation.astro';
 ---
@@ -27,7 +28,7 @@ import PageNavigation from '../../../components/PageNavigation.astro';
     <article class="prose prose-invert max-w-none mt-8">
       <h2 class="text-2xl font-bold text-white mb-3">One request flow</h2>
       <ol class="list-decimal list-inside text-text-secondary space-y-1 mb-6">
-        <li>Browser calls <code>/api/v1/projects</code></li>
+        <li>Browser calls <code>/api/v1/todos</code></li>
         <li>Server handles the request</li>
         <li>Server returns JSON with status code</li>
         <li>Frontend renders the response</li>
@@ -41,6 +42,45 @@ import PageNavigation from '../../../components/PageNavigation.astro';
         <li><code>401/403</code>: Auth/permission issue</li>
         <li><code>500</code>: Server error</li>
       </ul>
+
+      <h2 class="text-2xl font-bold text-white mb-3">Create and read a practice item</h2>
+      <p>Use a disposable local API at port 8000 with POST and GET /api/v1/todos. These examples assume a created item with an id and title, and an array for the list.</p>
+      <CodeBlock
+        client:load
+        locale="en"
+        filename="Terminal · bash or zsh"
+        code={`curl -i http://localhost:8000/api/v1/todos \\
+  -H 'Content-Type: application/json' \\
+  -d '{"title":"Read a chapter"}'
+curl -i http://localhost:8000/api/v1/todos`}
+      />
+      <p>Look for 201 on creation and 200 on the list. The list should contain Read a chapter.</p>
+
+      <h2 class="text-2xl font-bold text-white mb-3">Make the same requests from the frontend</h2>
+      <p>Use these TypeScript helpers when the frontend and API share an origin or your dev server proxies /api to port 8000.</p>
+      <CodeBlock
+        client:load
+        locale="en"
+        filename="todos.ts"
+        code={`type Todo = { id: number; title: string };
+
+export async function fetchTodos(): Promise<Todo[]> {
+  const res = await fetch('/api/v1/todos');
+  if (!res.ok) throw new Error('Could not load todos');
+  return res.json();
+}
+
+export async function createTodo(title: string): Promise<Todo> {
+  const res = await fetch('/api/v1/todos', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ title }),
+  });
+  if (!res.ok) throw new Error('Could not create todo');
+  return res.json();
+}`}
+      />
+      <p>Call createTodo with a sample title, await it, then call fetchTodos. Check for the saved title in the returned array.</p>
 
       <Callout client:load locale="en" variant="info" title="Recommended next">
         <ul class="list-disc list-inside space-y-1 mt-2 text-sm">

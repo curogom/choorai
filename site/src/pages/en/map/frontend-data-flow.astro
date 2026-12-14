@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../../../layouts/DocsLayout.astro';
+import CodeBlock from '../../../components/CodeBlock';
 import Callout from '../../../components/Callout';
 import PageNavigation from '../../../components/PageNavigation.astro';
 ---
@@ -26,6 +27,40 @@ import PageNavigation from '../../../components/PageNavigation.astro';
         <li>Invalidate related query on success</li>
         <li>Re-fetch and render latest data</li>
       </ol>
+
+      <h2 class="text-2xl font-bold text-white mb-3">Refresh a list after creating an item</h2>
+      <p>Use React with TanStack Query v5 and a QueryClientProvider. Inside a Todos component, use the fetchTodos and createTodo helpers from HTTP API Basics. The list endpoint should return an array.</p>
+      <CodeBlock
+        client:load
+        locale="en"
+        filename="Todos.tsx · inside the component"
+        code={`const client = useQueryClient();
+const list = useQuery({ queryKey: ['todos'], queryFn: fetchTodos });
+const create = useMutation({
+  mutationFn: createTodo,
+  onSuccess: () => client.invalidateQueries({ queryKey: ['todos'] }),
+});`}
+      />
+      <p>Import useQueryClient, useQuery and useMutation from @tanstack/react-query. The same key ties the refresh to this list.</p>
+
+      <h2 class="text-2xl font-bold text-white mb-3">Show the result</h2>
+      <p>Continue inside the same component. Each item needs an id and a title.</p>
+      <CodeBlock
+        client:load
+        locale="en"
+        filename="Todos.tsx · render"
+        code={`if (list.isPending) return <p>Loading…</p>;
+if (list.isError) return <p>Could not load todos.</p>;
+return (
+  <>
+    <button disabled={create.isPending}
+      onClick={() => create.mutate('Read a chapter')}>Add</button>
+    {create.isError && <p>Could not save.</p>}
+    <ul>{list.data.map(todo => <li key={todo.id}>{todo.title}</li>)}</ul>
+  </>
+);`}
+      />
+      <p>Select Add once. Check for a POST followed by a GET and a new row. A failed POST should show a save error.</p>
 
       <Callout client:load locale="en" variant="info" title="See it in challenge">
         <a href="/en/start/60min/connect" class="text-primary hover:underline">60-min challenge connect step</a>

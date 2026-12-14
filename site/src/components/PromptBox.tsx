@@ -87,7 +87,7 @@ export default function PromptBox({
             className="
               flex items-center gap-2
               bg-purple-700 hover:bg-purple-800
-              text-white px-5 py-2.5 rounded-lg
+              min-h-11 text-white px-5 py-2.5 rounded-lg
               font-bold text-sm transition-all hover:scale-105
               shadow-lg shadow-accent-purple/20
             "

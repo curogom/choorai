@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../../../layouts/DocsLayout.astro';
+import CodeBlock from '../../../components/CodeBlock';
 import Callout from '../../../components/Callout';
 import PageNavigation from '../../../components/PageNavigation.astro';
 ---
@@ -26,6 +27,36 @@ import PageNavigation from '../../../components/PageNavigation.astro';
         <li>Fast start: managed auth like Clerk/Firebase Auth</li>
         <li>Custom build: requires solid session/JWT security design</li>
       </ul>
+
+      <h2 class="text-2xl font-bold text-white mb-3">Inspect a practice header</h2>
+      <p>Run this in a browser console with the sample value. It builds a request locally without sending it.</p>
+      <CodeBlock
+        client:load
+        locale="en"
+        filename="header.js"
+        code={`const token = 'demo-only';
+const request = new Request('https://example.test/api/v1/me', {
+  headers: { Authorization: 'Bearer ' + token },
+});
+console.log(request.headers.get('Authorization'));`}
+      />
+      <p>Expect Bearer demo-only. Never paste a real access token into a lesson or log it.</p>
+
+      <h2 class="text-2xl font-bold text-white mb-3">Check access on the server</h2>
+      <p>Try these three cases in the console. They model the decision a server makes after it verifies a session.</p>
+      <CodeBlock
+        client:load
+        locale="en"
+        filename="access.js"
+        code={`function adminStatus(user) {
+  if (!user) return 401;
+  if (user.role !== 'admin') return 403;
+  return 200;
+}
+console.log(adminStatus(null), adminStatus({ role: 'reader' }),
+  adminStatus({ role: 'admin' }));`}
+      />
+      <p>Expect 401, 403, then 200. On a real server, use the verified user. Never trust a role supplied by the browser.</p>
 
       <Callout client:load locale="en" variant="info" title="Detailed implementation guides">
         <a href="/en/map/auth" class="text-primary hover:underline">Open auth roadmap</a>

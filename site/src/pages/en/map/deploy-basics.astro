@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../../../layouts/DocsLayout.astro';
+import CodeBlock from '../../../components/CodeBlock';
 import Callout from '../../../components/Callout';
 import PageNavigation from '../../../components/PageNavigation.astro';
 ---
@@ -38,6 +39,31 @@ import PageNavigation from '../../../components/PageNavigation.astro';
         <li>Set runtime environment variables</li>
         <li>Start service and check health endpoint</li>
       </ol>
+
+      <h2 class="text-2xl font-bold text-white mb-3">Preview the frontend build</h2>
+      <p>Use a Vite project with a committed package-lock.json and a preview script. Run these commands from the frontend folder.</p>
+      <CodeBlock
+        client:load
+        locale="en"
+        filename="Terminal"
+        code={`npm ci
+npm run build
+npm run preview`}
+      />
+      <p>Open the local preview URL and check the screen. Stop the preview with Ctrl+C. Publishing the contents of dist is a separate step.</p>
+
+      <h2 class="text-2xl font-bold text-white mb-3">Check the API separately</h2>
+      <p>In a local practice project with a Dockerfile, an API listening on 0.0.0.0:8000 and a GET /health route, start Docker and run the first two commands. Run curl in another terminal.</p>
+      <CodeBlock
+        client:load
+        locale="en"
+        filename="Terminal"
+        code={`docker build -t practice-api .
+docker run --rm -p 127.0.0.1:8000:8000 practice-api
+# Another terminal
+curl -i http://127.0.0.1:8000/health`}
+      />
+      <p>Look for HTTP 200 and the expected health response. Stop the container with Ctrl+C. After deployment, repeat the check at the public API URL and test it from the published screen.</p>
 
       <Callout client:load locale="en" variant="info" title="Recommended next">
         <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
