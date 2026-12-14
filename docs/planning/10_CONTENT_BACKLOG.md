@@ -86,6 +86,15 @@
 
 ## P2 (중기) - 운영/신뢰성 강화
 
+### 운영 실습 경로 (2026-12-14)
+
+- 60분 과정의 완료 페이지에서 선택 실습으로 진입한다. 화면 공개와 API 확인 기준은 그대로 유지한다.
+- 1차 실습은 JSON 오류 로그 → 생존·준비 상태 검사 → 예상 비용 점검 순서로 진행한다.
+- 2차 실습은 장애·복구 알림 → SQLite 백업과 복구 → 시크릿 버전 선택 순서로 진행한다.
+- 기존 릴리즈·롤백과 멀티 환경 문서에서 각 실습을 찾아볼 수 있다. 새 실습은 개별 실행도 가능하다.
+- Python 3.12 표준 라이브러리로 실행한다. HTTP는 루프백, SQLite는 임시 데이터만 쓴다. 비용·알림·시크릿은 로컬 모의 실습으로, 외부 결제·메시지 발송·실제 자격 증명을 사용하지 않는다.
+- 저장소 루트에서 `python3.12 site/tests/test_operations.py`로 각 파일의 원본과 한 줄 변경 후의 출력을 확인한다. 사이트 빌드 후 `node site/scripts/release2-qa-audit.mjs`로 기존 10쌍과 운영 실습 6쌍의 구조를 검사한다.
+
 ### 5) Ops 심화 콘텐츠
 | 주제 | ko 경로 | en 경로 |
 |---|---|---|
@@ -108,7 +117,7 @@
 1. Release 2 묶음 10개 주제(Recipes 6 + Deploy 2 + Ops/Runtime 2) 우선 반영
 2. Release 2 모니터링 결과 기준으로 Render/Fly.io/AWS Amplify를 후순위 반영
 3. Mini SaaS 코스 공개 후 B2B Admin 코스 착수
-4. Ops 심화(`logging`, `alerts`, `backup-restore`)를 Release 3 후보로 이관
+4. 운영 실습 6개는 위 경로로 구현했다. 실서비스 연동과 운영 정책 변경은 별도 범위다.
 
 ## 품질 기준 (모든 신규 페이지 공통)
 - 템플릿 고정: `TL;DR`, `Prerequisites`, `Steps`, `Validation`, `Troubleshooting`, `References`.

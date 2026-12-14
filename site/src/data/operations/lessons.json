@@ -1,0 +1,194 @@
+[
+  {
+    "slug": "logging",
+    "section": "ops",
+    "file": "logs.py",
+    "minutes": 8,
+    "ref": "Structured logging",
+    "change": [
+      "db_ready = False",
+      "db_ready = True"
+    ],
+    "before": "{\"request_id\": \"req-02\", \"route\": \"/notes\", \"status\": 503, \"severity\": \"ERROR\"}",
+    "after": "No server errors",
+    "url": "https://docs.cloud.google.com/logging/docs/structured-logging",
+    "ko": {
+      "title": "JSON 로그로 오류 찾기",
+      "goal": "메모 저장이 실패했는데 상태 확인 화면은 정상입니다. 두 요청 중 무엇부터 조사할지 로그 한 줄로 판단합니다.",
+      "summary": "요청마다 식별자를 붙이면 시간대가 겹쳐도 구분할 수 있습니다. 이 예제는 메모 본문, 토큰, 사용자 이름을 읽지 않고 경로와 상태 코드만 골라 기록합니다.",
+      "task": "두 번째 요청의 상태는 가상의 데이터베이스 연결 상태에 따라 바뀝니다. 실행 전에 어떤 요청이 출력될지 예상하세요.",
+      "observe": "req-02와 /notes가 같은 줄에 있고 상태가 503인지 확인하세요. 200인 /health는 출력되지 않습니다.",
+      "verify": "연결이 돌아오면 두 요청 모두 200입니다. 오류가 없다는 메시지까지 확인하세요.",
+      "recover": "두 요청이 모두 출력되면 필터가 status >= 500인지 확인하세요. 로그만으로 장애 원인을 단정하지 말고 같은 요청의 처리 기록과 준비 상태를 함께 보세요."
+    },
+    "en": {
+      "title": "Find an error in JSON logs",
+      "goal": "Saving a note fails even though the health screen looks fine. Use one log line to decide which request to investigate.",
+      "summary": "A request ID distinguishes overlapping requests. This example records only selected fields and never reads note text, tokens or user names.",
+      "task": "The second request depends on a simulated database connection. Predict which request will appear.",
+      "observe": "Look for req-02, /notes and status 503 on one line. The successful /health request is filtered out.",
+      "verify": "Both requests return 200 once the connection recovers. Check that the error message disappears.",
+      "recover": "If both requests appear, check the status >= 500 filter. A status code alone cannot identify the cause. Compare the request trace with readiness checks."
+    }
+  },
+  {
+    "slug": "health-readiness",
+    "section": "runtime",
+    "file": "health.py",
+    "minutes": 12,
+    "ref": "Liveness, readiness and startup probes",
+    "change": [
+      "db_ready = False",
+      "db_ready = True"
+    ],
+    "before": "/live 200\n/ready 503",
+    "after": "/live 200\n/ready 200",
+    "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/",
+    "ko": {
+      "title": "헬스체크와 준비 상태",
+      "goal": "서버가 응답하는데 메모를 저장할 수 없다면 두 주소를 따로 검사해 보세요.",
+      "summary": "/live는 이 프로세스가 응답하는지, /ready는 새 요청을 처리할 준비가 됐는지 묻습니다. 실습에서는 데이터베이스 연결만 가정하고 HTTP 요청은 실제로 보냅니다.",
+      "task": "이 파일은 내 컴퓨터의 임시 포트에서 서버를 열고 두 요청을 보낸 뒤 닫습니다. 별도 터미널이나 공개 주소는 필요 없습니다.",
+      "observe": "/live는 200이고 /ready만 503입니다. 화면이 열려도 저장 기능은 준비되지 않은 상황입니다.",
+      "verify": "두 주소가 모두 200으로 바뀌는지 확인하세요. 실제 서비스에서는 마지막으로 테스트용 메모를 저장하고 다시 읽어 보세요.",
+      "recover": "연결 오류가 나면 실행 환경의 로컬 통신 허용 여부를 확인하세요. 실제 장애에서는 외부 DB 문제로 프로세스를 계속 재시작하지 말고 준비 상태를 분리하세요."
+    },
+    "en": {
+      "title": "Liveness and readiness",
+      "goal": "The server responds but cannot save a note. Test two endpoints to see why that can happen.",
+      "summary": "Liveness asks whether this process responds. Readiness asks whether it can take new work. The database state is simulated. The HTTP requests are real.",
+      "task": "The script opens a temporary loopback port, sends two requests and stops the server. You need only one terminal.",
+      "observe": "Expect 200 from /live and 503 from /ready. Opening a page does not prove that saving works.",
+      "verify": "Check that both endpoints return 200. On a real service, follow up by saving and reading a test note.",
+      "recover": "For connection errors, check whether your environment allows loopback traffic. Keep a database outage separate from liveness to avoid repeatedly restarting a working process."
+    }
+  },
+  {
+    "slug": "cost-guardrail",
+    "section": "ops",
+    "file": "budget.py",
+    "minutes": 8,
+    "ref": "Cloud Billing budgets and alerts",
+    "change": [
+      "jobs = 25",
+      "jobs = 5"
+    ],
+    "before": "Projected: 1050 / 1000\nPAUSE",
+    "after": "Projected: 850 / 1000\nWARN",
+    "url": "https://docs.cloud.google.com/billing/docs/how-to/budgets",
+    "ko": {
+      "title": "비용 한도 미리 점검하기",
+      "goal": "메모 요약 작업을 한꺼번에 실행하기 전에 남은 예산으로 감당할 수 있는지 계산합니다.",
+      "summary": "연습용 포인트 1,000개 중 800개를 썼습니다. 요약 한 건은 10포인트입니다. 실제 요금이나 결제 계정은 사용하지 않습니다.",
+      "task": "예상 합계가 예산의 80% 이상이면 경고하고 100% 이상이면 일시 정지를 권합니다. 계산기만 실행하며 실제 작업을 중지하지 않습니다.",
+      "observe": "25건이면 1,050포인트입니다. PAUSE가 나오면 새 작업을 시작하기 전에 작업량을 검토하세요.",
+      "verify": "5건이면 850포인트입니다. 한도 아래로 돌아와도 WARN이 남는 이유를 설명해 보세요.",
+      "recover": "예상치가 다르면 사용량과 단가의 단위를 먼저 맞추세요. 실제 환경에서는 저장·전송 비용도 확인하세요. Google Cloud 예산 알림만으로 사용이 자동 중단되지는 않습니다."
+    },
+    "en": {
+      "title": "Check costs before a batch",
+      "goal": "Estimate whether the remaining budget can cover a batch of note summaries.",
+      "summary": "You have spent 800 of 1,000 practice credits. Each summary costs 10 credits. No real prices or billing accounts are involved.",
+      "task": "The model warns at 80% and recommends pausing at 100%. It only prints a decision. It cannot stop a running job.",
+      "observe": "With 25 jobs the projected total is 1,050. Review the batch size before starting any work.",
+      "verify": "Five jobs bring the projection down to 850. Explain why the result still says WARN.",
+      "recover": "Check that usage and prices use consistent units. Include storage and transfer costs in a real estimate. A Google Cloud budget alert alone does not stop spending."
+    }
+  },
+  {
+    "slug": "alerts",
+    "section": "ops",
+    "file": "alerts.py",
+    "minutes": 10,
+    "ref": "Cloud Monitoring notification channels",
+    "change": [
+      "checks = [503, 503, 503]",
+      "checks = [503, 503, 503, 200]"
+    ],
+    "before": "Slack OPEN /ready\nEmail OPEN /ready",
+    "after": "Slack OPEN /ready\nEmail OPEN /ready\nSlack RESOLVED /ready\nEmail RESOLVED /ready",
+    "url": "https://docs.cloud.google.com/monitoring/support/notification-options",
+    "ko": {
+      "title": "장애와 복구 알림 구분하기",
+      "goal": "준비 상태 검사에서 세 번 연속 오류가 났습니다. 같은 장애로 세 번 연락하지 않도록 알림 조건을 정합니다.",
+      "summary": "실습에서는 두 번 연속 실패하면 장애를 열고 첫 200 응답에서 닫습니다. Slack과 이메일로 보낼 문구를 터미널에만 표시합니다.",
+      "task": "checks는 /ready를 순서대로 호출했다고 가정한 결과입니다. 첫 실패, 두 번째 실패, 세 번째 실패 중 언제 알림이 나올지 예상해 보세요.",
+      "observe": "실패가 세 번이어도 채널별 OPEN은 한 번입니다. 두 채널에 한 줄씩 보이면 됩니다.",
+      "verify": "마지막 200 응답 뒤 채널마다 RESOLVED가 한 번 추가되는지 확인하세요. [503, 200]으로도 실행해 보세요. 연속 실패가 없어 아무것도 출력되지 않습니다.",
+      "recover": "메시지가 반복되면 장애가 열린 상태를 반복문 밖에서 초기화했는지 보세요. 실제 설정은 알림 정책에서 확인된 담당 채널을 연결하고, 발송 권한이 있는 별도 테스트 채널에서 수신을 확인하세요."
+    },
+    "en": {
+      "title": "Send one alert per incident",
+      "goal": "Three readiness checks failed in a row. Decide when to notify the team without reporting the same incident three times.",
+      "summary": "This rule opens an incident after two consecutive failures and closes it on the first 200 response. Slack and email messages appear only in your terminal.",
+      "task": "The list represents successive /ready checks. Predict whether the first, second or third failure opens the incident.",
+      "observe": "Even after three failures, each channel should show OPEN just once. Expect one line per channel.",
+      "verify": "The final 200 adds one RESOLVED message per channel. Try [503, 200] too. A single failure followed by success produces no output.",
+      "recover": "If messages repeat, check that the incident state is initialized outside the loop. For a live setup, attach verified channels to an alert policy and confirm delivery in an authorized test channel."
+    }
+  },
+  {
+    "slug": "backup-restore",
+    "section": "ops",
+    "file": "restore.py",
+    "minutes": 12,
+    "ref": "Python sqlite3 · Connection.backup",
+    "change": [
+      "copy_backup = False",
+      "copy_backup = True"
+    ],
+    "before": "After deletion: 0\nRestored: 0\nCHECK BACKUP",
+    "after": "After deletion: 0\nRestored: 2\nVERIFIED",
+    "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Connection.backup",
+    "ko": {
+      "title": "SQLite 백업과 복구 연습",
+      "goal": "메모 두 건을 백업한 뒤 연습용 원본을 비우고 복구한 내용이 처음과 같은지 확인합니다.",
+      "summary": "메모리 안의 가짜 메모 두 건만 지웁니다. 백업 파일은 임시 폴더에 만들고 연습이 끝나면 자동 정리합니다. 실제 DB 경로를 넣지 마세요.",
+      "task": "첫 실행에서는 백업 파일을 만들지만 복원 단계는 건너뜁니다. 파일이 있다는 사실만으로 복구를 확인할 수 있을지 생각해 보세요.",
+      "observe": "삭제 후 0건이고 검증이 실패해야 합니다. CHECK BACKUP은 이 단계에서 의도한 결과입니다.",
+      "verify": "복원 후 2건과 VERIFIED를 모두 확인하세요. 검사는 건수뿐 아니라 두 메모의 ID와 제목도 대조합니다.",
+      "recover": "0건이 계속되면 복사 방향이 backup.backup(source)인지 보세요. 실제 복구는 별도 환경에서 먼저 시험하고 원본을 보존하세요. 이 연습의 임시 파일은 장기 백업용으로 쓸 수 없습니다."
+    },
+    "en": {
+      "title": "Back up and restore SQLite",
+      "goal": "Back up two sample notes, empty the practice database and compare the restored records with the originals.",
+      "summary": "Only two synthetic rows in memory are deleted. The backup is created in a temporary folder and removed on exit. Never substitute a real database path.",
+      "task": "The first run makes a backup but skips the restore. Can the existence of a file prove that you can recover the notes?",
+      "observe": "Expect zero rows after deletion and a failed check. CHECK BACKUP is intentional on this run.",
+      "verify": "Look for both 2 and VERIFIED. The comparison checks each note’s ID and title as well as the count.",
+      "recover": "If the count stays at zero, check the direction of backup.backup(source). Test real restores in a separate environment and preserve the original. This temporary file cannot serve as a long-term backup."
+    }
+  },
+  {
+    "slug": "secret-manager",
+    "section": "runtime",
+    "file": "versions.py",
+    "minutes": 10,
+    "ref": "Secret Manager best practices",
+    "change": [
+      "version = 3",
+      "version = 2"
+    ],
+    "before": "BLOCKED version 3",
+    "after": "READY version 2",
+    "url": "https://docs.cloud.google.com/secret-manager/docs/best-practices",
+    "ko": {
+      "title": "Secret Manager 버전 선택하기",
+      "goal": "새 버전으로 배포한 API가 시작되지 않습니다. 비밀값을 출력하지 않고 검증된 버전으로 되돌립니다.",
+      "summary": "가짜 저장소에서 서버가 사용할 버전 번호를 지정합니다. 읽을 수 없는 버전은 시작을 거부합니다. 실제 키나 클라우드 권한은 필요 없습니다.",
+      "task": "이 코드는 Secret Manager에서 버전을 읽는 과정을 로컬에서 흉내 냅니다. 예를 들어 projects/demo/secrets/notes/versions/2에서 마지막 숫자가 버전입니다. 실습에서는 버전 2만 허용합니다. 실제 IAM 권한과 이 연습의 버전 허용 목록은 구분하세요.",
+      "observe": "버전 3에서 BLOCKED가 나오는지 확인하세요. 버전 1도 저장소에는 있지만 권한이 없어 읽을 수 없습니다.",
+      "verify": "버전 2에서 READY가 나오고 비밀값 자체는 화면에 나타나지 않아야 합니다. 실제 서비스에서는 유효한 버전인지 별도 요청으로 점검하세요.",
+      "recover": "차단되면 환경, 버전 번호, 실행 계정을 순서대로 확인하세요. 실제 연동 시에는 관리자가 필요한 시크릿에 한해 서버 실행 계정에 Secret Accessor 역할을 부여하고 서버에서 버전을 지정해 읽습니다. 브라우저 코드와 로그에는 값을 남기지 마세요."
+    },
+    "en": {
+      "title": "Choose a Secret Manager version",
+      "goal": "An API fails to start after a version change. Roll back to a tested version without printing its contents.",
+      "summary": "Select a version number for the server in a fake store. An unreadable version blocks startup. You need no real key or cloud permissions.",
+      "task": "This local lookup models a Secret Manager read. In projects/demo/secrets/notes/versions/2 the last number selects the version. Our practice rule permits only version 2. The local rule is independent of any live IAM policy.",
+      "observe": "Expect BLOCKED for version 3. Version 1 also fails even though it exists because the example denies access.",
+      "verify": "Expect READY for version 2 without seeing its contents. On a real service, use a separate test request to verify that the credential works.",
+      "recover": "If blocked, check the environment, version and runtime identity. For a live integration, an administrator grants the server identity Secret Accessor on the required secret. Read a pinned version on the server. Keep values out of browser code and logs."
+    }
+  }
+]

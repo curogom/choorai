@@ -39,6 +39,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Run operations lessons with sample data
+        run: python site/tests/test_operations.py
+
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
@@ -159,3 +162,6 @@ jobs:
 
       - name: Audit rendered Korean and English content
         run: cd site && npm run audit:content
+
+      - name: Check bilingual lesson structure and metadata
+        run: node site/scripts/release2-qa-audit.mjs
