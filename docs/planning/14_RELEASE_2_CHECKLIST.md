@@ -29,7 +29,7 @@
 ### Gate B: 콘텐츠 품질
 - [x] 모든 신규 문서에 `TL;DR`, `Prerequisites`, `Steps`, `Validation`, `Troubleshooting`, `References` 포함
 - [x] ko/en 문서 쌍 누락 0건
-- [ ] 코드/명령어 오탈자 재현 불가
+- [x] 코드/명령어 오탈자 재현 불가 ([2026-12-14 점검 범위](16_RELEASE_2_QA_GATE_REPORT.md#recheck))
 - [x] References는 공식 문서 우선
 
 ### Gate C: 운영 승인 (#13 입력 반영)

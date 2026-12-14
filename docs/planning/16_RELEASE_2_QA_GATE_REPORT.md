@@ -61,3 +61,11 @@ node site/scripts/release2-qa-audit.mjs
   - `site/src/components/TemplateSections.astro` 공통 템플릿 섹션 컴포넌트 추가
   - Release 2 대상 20페이지에 템플릿 섹션 + 공식 문서 References 연결
   - `site/scripts/release2-qa-audit.mjs`를 렌더 결과 기반 점검으로 개선
+
+<a id="recheck"></a>
+## 8) 2026-12-14 재점검
+
+- #17, #18의 10개 주제와 한영 20페이지에서 빌드 및 감사 성공. 렌더링, 내부 링크, 구조화 데이터, 템플릿, 번역 쌍 오류가 각각 0건이었다. References의 서로 다른 30개 주소에서 리디렉션을 포함해 HTTP 200을 확인했다.
+- 한영 명령을 대조했다. 격리된 Linux의 Node 24에서 React TypeScript 템플릿 빌드와 개발 서버, Hono의 nodejs 템플릿 서버를 실행했다. Vite는 테스트 클라이언트와 같은 127.0.0.1에 바인딩했다. Python 3.12에서 합성 app/main.py에 app과 /health를 준비한 후 Uvicorn을 실행했다. 세 서버 모두 HTTP 200을 반환했다.
+- Netlify 설정과 Railway 환경변수 예시는 문서로 검토했다. 외부 배포나 운영 비밀값은 사용하지 않았다.
+- 이 점검은 당시의 72시간 운영 기록이나 승인 정보를 대체하지 않는다. #13, #14, #19는 미확인 항목을 유지하며 #27은 한영 문서 응답만 확인했고 원래 요청의 실패를 재현할 정보가 부족하다.

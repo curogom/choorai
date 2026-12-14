@@ -150,7 +150,9 @@ jobs:
         run: cd site && npm ci
 
       - name: Run site learner regression tests
-        run: cd site && node --test tests/*.test.mjs tests/sql/*.test.mjs
+        # The SQLite WASM worker intermittently exits with SIGBUS on Linux/Node 24.
+        # Keep baseline WASM compilation for tests only and report child signals.
+        run: cd site && node --liftoff-only --test --test-reporter=tap tests/*.test.mjs tests/sql/*.test.mjs
 
       - name: Build site
         run: cd site && npm run build
