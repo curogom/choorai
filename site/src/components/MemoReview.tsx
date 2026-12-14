@@ -22,13 +22,13 @@ export default function MemoReview({ locale }: { locale: 'ko' | 'en' }) {
   const [checks, setChecks] = useState<ReturnType<typeof verify>>([]);
   const changedGuard = source?.includes(reversed);
   const passed = checks.length > 0 && checks.every(check => check.passed);
-  const button = 'rounded-lg border border-primary px-4 py-2 text-sm font-semibold hover:bg-primary/10';
+  const button = 'min-h-11 rounded-lg border border-primary px-4 py-2 text-sm font-semibold hover:bg-primary/10';
   const labels = en
     ? ['Reject an empty note', 'Save a non-empty note', 'Start with 160 left', 'Show 159 after one character']
     : ['빈 메모 거부', '내용이 있는 메모 저장', '처음에 160자 남음', '한 글자 입력 후 159자 남음'];
 
   return <details id="memo-review" className="mb-5 rounded-xl border border-border bg-surface p-4">
-    <summary className="cursor-pointer font-semibold text-primary">
+    <summary className="min-h-11 py-2.5 cursor-pointer font-semibold text-primary">
       {en ? 'Optional · Review an AI change in 10 minutes' : '선택 · AI 변경 검토 10분 실습'}
     </summary>
     <div className="mt-4 space-y-4 text-sm leading-relaxed">

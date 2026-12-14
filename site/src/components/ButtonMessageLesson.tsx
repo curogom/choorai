@@ -217,9 +217,9 @@ const copy = {
   },
 } as const;
 
-const buttonClass = 'rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-background transition hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50';
-const secondaryClass = 'rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-white transition hover:border-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50';
-const editorClass = 'mt-2 block w-full rounded-lg border border-border bg-[#111827] p-3 font-mono text-sm leading-6 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+const buttonClass = 'min-h-11 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-background transition hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50';
+const secondaryClass = 'min-h-11 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-white transition hover:border-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50';
+const editorClass = 'mt-2 block w-full rounded-lg border border-border bg-[#111827] p-3 font-mono text-base sm:text-sm leading-6 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
 
 const EMPTY_LESSON_STATE: LessonState = { ...BUTTON_LESSON_STARTER, stage: 0, check: null, revision: 0, unchangedRevision: null, repairRevision: null };
 const storageConflictCopy = {

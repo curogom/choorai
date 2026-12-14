@@ -51,10 +51,10 @@ const lp = (path: string) => getLocalePath(lang, path);
 </nav>
 
 {(currentPath === '/path/60min' || currentPath.startsWith('/start/60min/')) && (
-  <fieldset data-challenge-tracks class="flex flex-wrap gap-4 mt-4 text-sm">
+  <fieldset data-challenge-tracks class="mt-4 grid min-w-0 grid-cols-1 gap-3 text-sm sm:grid-cols-2">
     <legend>{lang === 'en' ? 'Choose your learning track' : '학습 트랙 선택'}</legend>
-    <label>Frontend <select data-track="frontend" class="bg-surface"><option value="react">React</option><option value="vue">Vue</option></select></label>
-    <label>Backend <select data-track="backend" class="bg-surface"><option value="fastapi">FastAPI</option><option value="hono">Hono</option></select></label>
+    <label class="grid min-w-0 gap-1">Frontend <select data-track="frontend" class="min-h-11 min-w-0 w-full rounded-lg border border-border bg-surface px-3 text-base sm:text-sm"><option value="react">React</option><option value="vue">Vue</option></select></label>
+    <label class="grid min-w-0 gap-1">Backend <select data-track="backend" class="min-h-11 min-w-0 w-full rounded-lg border border-border bg-surface px-3 text-base sm:text-sm"><option value="fastapi">FastAPI</option><option value="hono">Hono</option></select></label>
   </fieldset>
   <p data-track-save-status role="status" hidden class="mt-2 text-sm text-amber-200"></p>
 )}

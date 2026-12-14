@@ -113,10 +113,10 @@ export default function ErrorCard({
       </div>
 
       {/* 액션 바 */}
-      <div className="bg-background/50 px-6 py-3 flex justify-between items-center border-t border-border">
+      <div className="bg-background/50 px-6 py-2 flex flex-wrap gap-2 justify-between items-center border-t border-border">
         <button
           onClick={() => handleCopy(solutionCode || solutionSteps.join('\n'), 'solution')}
-          className="text-text-secondary hover:text-white text-sm font-medium flex items-center gap-2 transition-colors"
+          className="min-h-11 text-text-secondary hover:text-white text-sm font-medium flex items-center gap-2 transition-colors"
         >
           {copied === 'solution' ? (
             <>
@@ -141,7 +141,7 @@ export default function ErrorCard({
             className="
               bg-gradient-to-r from-accent-purple to-primary
               hover:from-accent-purple-hover hover:to-primary-hover
-              text-white text-sm font-bold py-2 px-4 rounded-lg
+              min-h-11 text-white text-sm font-bold py-2 px-4 rounded-lg
               flex items-center gap-2 shadow-lg shadow-accent-purple/20
               transition-all transform active:scale-95
             "
