@@ -9,6 +9,7 @@
     "prebuild": "node scripts/count-tests.js",
     "build": "npm run prebuild && astro check && astro build && pagefind --site dist",
     "preview": "astro preview",
+    "audit:content": "node scripts/content-audit.mjs",
     "astro": "astro"
   },
   "dependencies": {
@@ -28,6 +29,7 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "pagefind": "^1.4.0",
+    "parse5": "^7.3.0",
     "vue": "^3.5.27"
   }
 }

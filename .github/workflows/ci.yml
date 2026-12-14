@@ -156,3 +156,6 @@ jobs:
 
       - name: Build site
         run: cd site && npm run build
+
+      - name: Audit rendered Korean and English content
+        run: cd site && npm run audit:content
