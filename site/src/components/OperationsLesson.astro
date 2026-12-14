@@ -79,6 +79,7 @@ const link = 'text-primary underline underline-offset-4';
       <h2 class={heading}>{en ? 'References' : '참고 문서'}</h2>
       <ul class="space-y-2">
         <li><a class={link} href={lab.url}>{lab.ref}</a></li>
+        {slug === 'secret-manager' && <li><a class={link} href="https://docs.cloud.google.com/secret-manager/docs/access-secret-version">Secret Manager · {en ? 'Access a version' : '특정 버전 읽기'}</a></li>}
         <li><a class={link} href={lp(related)}>{relatedLabel}</a></li>
       </ul>
     </section>
