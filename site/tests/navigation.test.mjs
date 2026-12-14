@@ -9,6 +9,7 @@ const nativeRequire = createRequire(import.meta.url);
 const cache = new Map();
 let states = [], effects = [], cursor = 0;
 const react = {
+  useId: () => 'test-setup',
   useState(initial) { const i = cursor++; if (!(i in states)) states[i] = initial; return [states[i], (v) => { states[i] = typeof v === 'function' ? v(states[i]) : v; }]; },
   useEffect(fn) { effects.push(fn); },
 };
@@ -17,13 +18,13 @@ function load(file) {
   if (cache.has(file)) return cache.get(file).exports;
   const mod = { exports: {} }; cache.set(file, mod);
   const output = ts.transpileModule(readFileSync(file, 'utf8'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText;
-  new Function('require', 'module', 'exports', output)((id) => id === 'react' ? react : id.startsWith('.') ? load(resolve(dirname(file), `${id}.ts`)) : nativeRequire(id), mod, mod.exports);
+  new Function('require', 'module', 'exports', output)((id) => id === 'react' ? react : id.startsWith('.') ? load(resolve(dirname(file), existsSync(resolve(dirname(file), `${id}.ts`)) ? `${id}.ts` : `${id}.tsx`)) : nativeRequire(id), mod, mod.exports);
   return mod.exports;
 }
 const store = new Map(); let writes = 0; let denyWrite = false;
 globalThis.localStorage = { getItem: (key) => store.get(key) ?? null, setItem: (key, value) => { writes++; if (denyWrite) throw new Error('QuotaExceededError'); store.set(key, value); }, removeItem: (key) => store.delete(key) };
 const listeners = new Map();
-globalThis.window = { addEventListener: (name, fn) => { if (!listeners.has(name)) listeners.set(name, new Set()); listeners.get(name).add(fn); }, removeEventListener: (name, fn) => listeners.get(name)?.delete(fn), dispatchEvent: (event) => { for (const fn of listeners.get(event.type) || []) fn(event); } };
+globalThis.window = { localStorage: globalThis.localStorage, addEventListener: (name, fn) => { if (!listeners.has(name)) listeners.set(name, new Set()); listeners.get(name).add(fn); }, removeEventListener: (name, fn) => listeners.get(name)?.delete(fn), dispatchEvent: (event) => { for (const fn of listeners.get(event.type) || []) fn(event); } };
 const tracks = load('src/data/challengePath.ts');
 const nav = load('src/data/pageOrder.ts');
 const progress = load('src/lib/progressStore.ts');
@@ -368,5 +369,43 @@ test('accepting a remote choice shows its new text immediately without replacing
     assert.deepEqual(JSON.parse(store.get(key)), {
       first: 'A', service: 'Local service', third: localText ?? 'Remote C', focus: 'third',
     });
+  }
+});
+
+test('the optional Python lab follows all five checklists and yields to resume on progress changes', () => {
+  const summary = load('src/components/ChallengeCompletionSummary.tsx').default;
+  for (const locale of ['ko', 'en']) {
+    reset();
+    const prefix = locale === 'en' ? '/en' : '';
+    const renderSummary = () => {
+      cursor = 0;
+      effects = [];
+      return summary({ locale });
+    };
+    const links = tree => nodes(tree, n => n.type === 'a').map(n => n.props.href);
+    assert.deepEqual(links(renderSummary()), []);
+    const cleanup = effects[0]();
+    assert.deepEqual(links(renderSummary()), [prefix + '/path/60min']);
+    for (const key of tracks.getChallengeStepKeys(tracks.getChallengeTracks())) {
+      const count = progress.CHALLENGE_STEPS[key].totalItems;
+      store.set('checklist-' + key, JSON.stringify(Array.from({ length: count }, (_, i) => String(i))));
+    }
+    window.dispatchEvent(new Event('storage'));
+    const done = renderSummary();
+    assert.deepEqual(links(done), [prefix + '/map/ops/logging/', prefix + '/map/']);
+    const [lab] = nodes(done, n => n.type === 'a');
+    const [hint] = nodes(done, n => n.props?.id === lab.props['aria-describedby']);
+    assert.match(contentText(hint), /Python 3\.12/);
+    assert.match(contentText(lab), locale === 'en' ? /Optional/ : /선택 실습/);
+    store.delete('checklist-60min-deploy');
+    window.dispatchEvent(new Event('60min-progress-change'));
+    const partial = renderSummary();
+    assert.deepEqual(links(partial), [prefix + '/start/60min/deploy']);
+    assert.doesNotMatch(contentText(partial), /Python 3\.12/);
+    store.set('checklist-60min-deploy', '{broken');
+    window.dispatchEvent(new Event('storage'));
+    assert.deepEqual(links(renderSummary()), []);
+    assert.equal(writes, 0);
+    cleanup();
   }
 });
