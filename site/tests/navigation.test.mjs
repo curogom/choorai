@@ -294,3 +294,47 @@ test('home resumes the first gap and follows completion, clear and storage error
     assert.equal(writes, 0);
   }
 });
+
+test('reflection focus stays local, survives KO/EN, and clears when the selected text is removed', () => {
+  reset();
+  const notes = load('src/components/MissionNotes.tsx').default;
+  const key = 'choorai-mission-reflection-v1';
+  const view = (en = false) => { cursor = 0; effects = []; return notes({ en }); };
+  const save = () => nodes(view(), n => n.type === 'button' && contentText(n) === '회고 저장')[0].props.onClick();
+  const change = value => nodes(view(), n => n.type === 'textarea')[6].props.onChange({ target: { value } });
+  view();
+  effects[0]();
+  assert.equal(nodes(view(), n => n.type === 'select').length, 0);
+  change('Less waiting');
+  nodes(view(), n => n.type === 'select')[0].props.onChange({ target: { value: 'second' } });
+  save();
+  assert.deepEqual(JSON.parse(store.get(key)), { second: 'Less waiting', focus: 'second' });
+  states = [];
+  view(true);
+  effects[0]();
+  assert.equal(nodes(view(true), n => n.type === 'select')[0].props.value, 'second');
+  assert.match(contentText(view(true).props.children), /15 minutes/);
+  change('');
+  save();
+  assert.equal(JSON.parse(store.get(key)).focus, undefined);
+  assert.equal(nodes(view(), n => n.type === 'select').length, 0);
+});
+
+test('choosing an improvement conflicts if another tab replaced its text', () => {
+  reset();
+  const notes = load('src/components/MissionNotes.tsx').default;
+  const key = 'choorai-mission-reflection-v1';
+  store.set(key, JSON.stringify({ first: 'Old text' }));
+  const view = () => { cursor = 0; effects = []; return notes({ en: true }); };
+  const button = name => nodes(view(), n => n.type === 'button' && contentText(n) === name)[0].props;
+  view();
+  effects[0]();
+  nodes(view(), n => n.type === 'select')[0].props.onChange({ target: { value: 'first' } });
+  store.set(key, JSON.stringify({ service: 'Other edit', first: 'New text' }));
+  button('Save reflection').onClick();
+  assert.equal(writes, 0);
+  assert.match(contentText(view()), /New text/);
+  button('Use other edit').onClick();
+  button('Save reflection').onClick();
+  assert.deepEqual(JSON.parse(store.get(key)), { service: 'Other edit', first: 'New text', focus: 'first' });
+});
