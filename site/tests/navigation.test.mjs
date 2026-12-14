@@ -338,3 +338,35 @@ test('choosing an improvement conflicts if another tab replaced its text', () =>
   button('Save reflection').onClick();
   assert.deepEqual(JSON.parse(store.get(key)), { service: 'Other edit', first: 'New text', focus: 'first' });
 });
+
+test('accepting a remote choice shows its new text immediately without replacing local edits', () => {
+  for (const localText of [undefined, 'Local C']) {
+    reset();
+    const notes = load('src/components/MissionNotes.tsx').default;
+    const key = 'choorai-mission-reflection-v1';
+    store.set(key, JSON.stringify({ first: 'A' }));
+    const view = () => { cursor = 0; effects = []; return notes({ en: true }); };
+    const field = index => nodes(view(), n => n.type === 'textarea')[index].props;
+    const button = name => nodes(view(), n => n.type === 'button' && contentText(n) === name)[0].props;
+    view();
+    effects[0]();
+    field(0).onChange({ target: { value: 'Local service' } });
+    if (localText) field(7).onChange({ target: { value: localText } });
+    nodes(view(), n => n.type === 'select')[0].props.onChange({ target: { value: 'first' } });
+    store.set(key, JSON.stringify({ first: 'A', third: 'Remote C', focus: 'third' }));
+    button('Save reflection').onClick();
+    const conflicts = nodes(view(), n => n.props?.role === 'alert');
+    const choice = conflicts.at(-1);
+    nodes(choice, n => n.type === 'button' && contentText(n) === 'Use other edit')[0].props.onClick();
+    assert.equal(field(0).value, 'Local service');
+    assert.equal(field(7).value, localText ?? 'Remote C');
+    assert.equal(nodes(view(), n => n.type === 'select')[0].props.value, 'third');
+    assert.match(contentText(view()), /15 minutes/);
+    if (localText) button('Keep my edit').onClick();
+    assert.equal(writes, 0);
+    button('Save reflection').onClick();
+    assert.deepEqual(JSON.parse(store.get(key)), {
+      first: 'A', service: 'Local service', third: localText ?? 'Remote C', focus: 'third',
+    });
+  }
+});

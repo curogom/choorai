@@ -137,8 +137,12 @@ export default function MissionNotes({ en }: { en: boolean }) {
                     {en ? 'Keep my edit' : '내 편집 유지'}
                   </button>
                   <button disabled={busy} onClick={() => {
-                    setBase({ ...base, [id]: incoming[id] });
-                    setDraft({ ...draft, [id]: incoming[id] });
+                    const accepted: Notes = { [id]: incoming[id] };
+                    if (id === 'focus' && otherFocus && draft[otherFocus] === base[otherFocus]) {
+                      accepted[otherFocus] = incoming[otherFocus];
+                    }
+                    setBase({ ...base, ...accepted });
+                    setDraft({ ...draft, ...accepted });
                   }}>{en ? 'Use other edit' : '다른 탭 값 사용'}</button>
                 </div>
               </div>}
