@@ -18,6 +18,9 @@ const release2Targets = [
   'deploy/railway',
   'map/runtime/environments',
   'map/ops/release-rollback',
+  'map/ops/logging',
+  'map/runtime/health-readiness',
+  'map/ops/cost-guardrail',
 ];
 
 const targetPages = release2Targets.flatMap((target) => ([
@@ -160,7 +163,7 @@ function extractJsonLdTypesFromHtml(htmlText) {
 const sectionMatchers = {
   tldr: [/TL;DR/i],
   prerequisites: [/Prerequisites/i, /사전 준비/i],
-  steps: [/Steps/i, /실행 순서/i, /단계/i, /절차/i],
+  steps: [/\bSteps\b/i, /\bStep \d+\b/i, /실행 순서/i, /단계/i, /절차/i],
   validation: [/Validation/i, /검증/i],
   troubleshooting: [/Troubleshooting/i, /문제 해결/i, /트러블슈팅/i],
   references: [/References/i, /관련 문서/i, /참고/i],
@@ -288,3 +291,6 @@ function runAudit() {
 
 const report = runAudit();
 process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+if (Object.entries(report.totals).some(([key, count]) => key.endsWith('Failures') && count > 0)) {
+  process.exitCode = 1;
+}

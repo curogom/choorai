@@ -92,8 +92,11 @@ export function getNavigation(lang: Lang): NavSection[] {
             { label: t('nav.envVars'), href: lp('/map/runtime'), indent: 1 },
             { label: lang === 'en' ? 'Env Basics' : '환경변수 기초', href: lp('/map/env-basics'), indent: 2 },
             { label: lang === 'en' ? 'Multi-Environment Ops' : '멀티 환경 운영', href: lp('/map/runtime/environments'), indent: 2 },
+            { label: lang === 'en' ? 'Liveness and readiness' : '헬스체크와 준비 상태', href: lp('/map/runtime/health-readiness'), indent: 2 },
             { label: t('nav.monitoring'), href: lp('/map/ops'), indent: 1 },
             { label: lang === 'en' ? 'Release/Rollback Runbook' : '릴리즈/롤백 런북', href: lp('/map/ops/release-rollback'), indent: 2 },
+            { label: lang === 'en' ? 'Find an error in JSON logs' : 'JSON 로그로 오류 찾기', href: lp('/map/ops/logging'), indent: 2 },
+            { label: lang === 'en' ? 'Check costs before a batch' : '비용 한도 미리 점검하기', href: lp('/map/ops/cost-guardrail'), indent: 2 },
           ],
         },
         {

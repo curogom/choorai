@@ -1,0 +1,18 @@
+---
+import lessons from '../data/operations/lessons.json';
+import { getLocalePath } from '../i18n/utils';
+
+interface Props {
+  lang: 'ko' | 'en';
+  section: 'ops' | 'runtime';
+}
+const { lang, section } = Astro.props;
+---
+{lessons.filter(item => item.section === section).map(item => (
+  <a href={getLocalePath(lang, `/map/${section}/${item.slug}/`)}
+     class="block rounded-lg border border-border bg-surface p-4 no-underline transition-colors hover:border-primary/50">
+    <span class="text-xs text-primary">Python · {item.minutes}{lang === 'en' ? ' min' : '분'}</span>
+    <h3 class="mb-1 font-bold text-white">{item[lang].title}</h3>
+    <p class="text-sm text-text-secondary">{item[lang].goal}</p>
+  </a>
+))}
