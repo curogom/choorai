@@ -58,11 +58,14 @@ export default function SqlPractice() {
   const [resultLabel, setResultLabel] = useState('실행 결과');
   const [fixture, setFixture] = useState(0);
   const [hints, setHints] = useState(0);
+  const [confirmExample, setConfirmExample] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [engineDetail, setEngineDetail] = useState('');
   // Every adoption path (storage, save reconciliation, and conflict choice) must
   // invalidate results for an answer that is no longer in the editor.
   const applyPracticeSnapshot = (next: PracticeProgress) => {
+    // Never apply a pending confirmation to a changed answer or another question.
+    setConfirmExample(false);
     const previous = stateRef.current;
     if (previous.current !== next.current ||
       (previous.answers[previous.current]?.text || '') !== (next.answers[next.current]?.text || '')) {
@@ -87,6 +90,7 @@ export default function SqlPractice() {
     }
     setLoaded(true);
     const onStorage = (event: StorageEvent) => {
+      if (event.key === SQL_PROGRESS_KEY || event.key === null) setConfirmExample(false);
       if (event.key === null) {
         blocked.current = true;
         setSaveLabel('다른 탭에서 브라우저 저장 자료가 지워졌습니다. 현재 답안은 이 탭에 유지되며 새로고침하면 사라질 수 있습니다.');
@@ -194,6 +198,24 @@ export default function SqlPractice() {
     stop(); setResult(null); setNotice('');
     saveAnswer(question.id, { ...answer, text, status: 'draft', verifiedAt: undefined });
   };
+  const canInsert = loaded && !busy && !conflictedIds.includes(question.id) && answer.text !== question.sql;
+  const insertExample = () => {
+    const { id, sql } = question;
+    if (!sql || !canInsert || (answer.text && !confirmExample)) return;
+    setConfirmExample(false);
+
+    // The other tab's storage event may not have reached this page yet.
+    try {
+      if (!sameStoredValue(readStoredPractice().answers[id], baselineRef.current.answers[id])) {
+        setSaveLabel('다른 탭에서 답안이 바뀌어 예시를 넣지 않았습니다. 최신 답안을 확인하세요.');
+        return;
+      }
+    } catch {
+      setSaveLabel('저장된 답안을 확인할 수 없어 예시를 넣지 않았습니다. 현재 답안은 그대로입니다.');
+      return;
+    }
+    changeAnswer(sql);
+  };
   const execute = async (query: string, preview = false) => {
     if (!loaded || busy) return;
     const token = ++generation.current;
@@ -219,6 +241,7 @@ export default function SqlPractice() {
     } finally { if (token === generation.current) setBusy(false); }
   };
   const reset = () => {
+    setConfirmExample(false);
     stop(); const fresh = freshPractice();
     try { localStorage.removeItem(SQL_PROGRESS_KEY); blocked.current = false; baselineRef.current = fresh; conflictRemoteRef.current = {}; setConflictedIds([]); setSaveLabel('이 실습장의 새 기록만 초기화했습니다. 기존 B01/B02 진행표와 다른 저장 키는 그대로입니다.'); }
     catch { setSaveLabel('브라우저 저장 기록을 지우지 못했습니다. 화면의 임시 기록만 초기화했습니다.'); }
@@ -267,7 +290,26 @@ export default function SqlPractice() {
         {engineDetail && <details className="mb-4 text-xs"><summary>실행 오류 원문</summary><pre className="mt-2 whitespace-pre-wrap break-words">{engineDetail}</pre></details>}
         {result && <div className="mb-5"><ResultTable result={result} label={resultLabel} /></div>}
         <div className="mb-4 rounded-lg border border-border p-3"><p className="mb-2 text-xs text-text-secondary">{feedback.hint}</p>{question.hints.slice(0,hints).map((hint,index) => <p className="my-2 text-sm" key={index}>힌트 {index+1} · {hint}</p>)}<button className={buttonClass} disabled={hints >= question.hints.length} onClick={() => setHints(hints+1)}>힌트 {Math.min(hints+1,question.hints.length)} 보기</button></div>
-        <details className="mb-4 rounded-lg border border-border p-3"><summary className="min-h-11 py-2.5 cursor-pointer text-sm">예시 답과 해설 · 보고 연습해도 괜찮아요</summary><div className="mt-3 space-y-3 text-sm text-text-secondary"><pre className="overflow-x-auto whitespace-pre-wrap break-words font-mono text-xs text-white">{question.sql || question.solution}</pre><p>{question.why}</p>{question.sql && <button className={buttonClass} onClick={() => changeAnswer(question.sql!)}>예시 SQL을 입력창에 넣기</button>}</div></details>
+        <details className="mb-4 rounded-lg border border-border p-3" onToggle={event => {
+          if (!event.currentTarget.open) setConfirmExample(false);
+        }}>
+          <summary className="min-h-11 py-2.5 cursor-pointer text-sm">예시 답과 해설 · 보고 연습해도 괜찮아요</summary>
+          <div className="mt-3 space-y-3 text-sm text-text-secondary">
+            <pre className="overflow-x-auto whitespace-pre-wrap break-words font-mono text-xs text-white">{question.sql || question.solution}</pre>
+            <p>{question.why}</p>
+            {question.sql && <button className={buttonClass} disabled={!canInsert || confirmExample}
+              onClick={() => answer.text ? setConfirmExample(true) : insertExample()}>예시 SQL을 입력창에 넣기</button>}
+            {confirmExample && (
+              <div role="group" aria-labelledby="sql-replace-prompt" className="rounded-lg border border-border p-3">
+                <p id="sql-replace-prompt" role="status">현재 답안을 예시 SQL로 바꿀까요? 기존 답안과 통과 기록은 사라지고 메모는 유지됩니다.</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <button className={buttonClass} onClick={() => setConfirmExample(false)}>내 답안 유지</button>
+                  <button className={buttonClass} disabled={!canInsert} onClick={insertExample}>예시로 교체</button>
+                </div>
+              </div>
+            )}
+          </div>
+        </details>
         <label className="mb-4 block text-sm">내 메모 · 자동 채점하지 않음<textarea className="mt-2 block w-full rounded-lg border border-border bg-background p-3 text-base sm:text-sm" rows={3} maxLength={4000} value={answer.notes} onChange={(event) => saveAnswer(question.id, { ...answer, notes: event.target.value })} /></label>
         <nav aria-label="SQL 문제 이동" className="flex justify-between gap-2"><button className={buttonClass} disabled={questions.indexOf(question)===0} onClick={() => navigate(questions[questions.indexOf(question)-1].id)}>이전 문제</button><button className={buttonClass} disabled={questions.indexOf(question)===questions.length-1} onClick={() => navigate(questions[questions.indexOf(question)+1].id)}>다음 문제</button></nav>
       </section>
