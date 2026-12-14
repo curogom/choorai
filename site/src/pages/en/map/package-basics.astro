@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../../../layouts/DocsLayout.astro';
+import CodeBlock from '../../../components/CodeBlock';
 import Callout from '../../../components/Callout';
 import PageNavigation from '../../../components/PageNavigation.astro';
 ---
@@ -37,6 +38,33 @@ import PageNavigation from '../../../components/PageNavigation.astro';
         <li><code>requirements.txt</code>: Versioned dependency list</li>
         <li>Use virtual environments to isolate per-project dependencies</li>
       </ul>
+
+      <h2 class="text-2xl font-bold text-white mb-3">Compare npm dependencies</h2>
+      <p>Start in an empty practice folder with Node 24 and npm. Run one command at a time.</p>
+      <CodeBlock
+        client:load
+        locale="en"
+        filename="Terminal"
+        code={`npm init -y
+npm install axios
+npm install --save-dev vitest
+npm ci
+npm ls --depth=0`}
+      />
+      <p>Look for axios under dependencies and vitest under devDependencies in package.json. npm ci recreates node_modules from the lockfile.</p>
+
+      <h2 class="text-2xl font-bold text-white mb-3">Isolate Python packages</h2>
+      <p>In a second empty folder, use Python 3.12 with bash or zsh. On Windows PowerShell, create the environment with py -3.12 -m venv .venv and use .venv\Scripts\python.exe in place of .venv/bin/python.</p>
+      <CodeBlock
+        client:load
+        locale="en"
+        filename="Terminal · bash or zsh"
+        code={`python3.12 -m venv .venv
+.venv/bin/python -m pip install fastapi uvicorn
+.venv/bin/python -m pip freeze > requirements.txt
+.venv/bin/python -m pip check`}
+      />
+      <p>Open requirements.txt and find the pinned versions of fastapi and uvicorn. pip check should report no broken requirements.</p>
 
       <Callout client:load locale="en" variant="info" title="Recommended next">
         <ul class="list-disc list-inside space-y-1 mt-2 text-sm">

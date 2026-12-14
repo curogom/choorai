@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../../../layouts/DocsLayout.astro';
+import CodeBlock from '../../../components/CodeBlock';
 import Callout from '../../../components/Callout';
 import PageNavigation from '../../../components/PageNavigation.astro';
 ---
@@ -26,6 +27,31 @@ import PageNavigation from '../../../components/PageNavigation.astro';
         <li>Add SPA fallback rule in hosting config</li>
         <li>Separate static assets and app routes correctly</li>
       </ul>
+
+      <h2 class="text-2xl font-bold text-white mb-3">Serve the app shell on a deep link</h2>
+      <p>For a frontend-only Netlify deployment of a Vite SPA, put this rule last in public/_redirects. Vite copies it into dist on build.</p>
+      <CodeBlock
+        client:load
+        locale="en"
+        filename="public/_redirects"
+        code={`/*  /index.html  200`}
+      />
+      <p>Open a route handled by your client router, such as /settings, then refresh. The same screen should load without changing the URL.</p>
+
+      <h2 class="text-2xl font-bold text-white mb-3">Use an Nginx fallback instead</h2>
+      <p>If Nginx serves your built SPA, use this inside the server block with root pointing at dist. Keep API routes separate.</p>
+      <CodeBlock
+        client:load
+        locale="en"
+        filename="nginx.conf · server block"
+        code={`location /assets/ {
+  try_files $uri =404;
+}
+location / {
+  try_files $uri $uri/ /index.html;
+}`}
+      />
+      <p>Refresh /settings and check that the HTML loads. A request for /assets/missing.js should return 404.</p>
 
       <Callout client:load locale="en" variant="info" title="Practical troubleshooting">
         <a href="/en/fix/spa-404" class="text-primary hover:underline">SPA 404 troubleshooting guide</a>

@@ -10,6 +10,14 @@ const normalize = path => path.endsWith('/') || /\.\w+$/.test(path) ? path : pat
 // Keep explicit contracts so losing the same feature in BOTH locales also fails.
 const tracks = ['track:frontend', 'track:backend'];
 export const lessons = {
+  '/map/auth-basics/': ['2 code examples'],
+  '/map/cors-basics/': ['2 code examples'],
+  '/map/deploy-basics/': ['2 code examples'],
+  '/map/frontend-data-flow/': ['2 code examples'],
+  '/map/http-api/': ['2 code examples'],
+  '/map/package-basics/': ['2 code examples'],
+  '/map/spa-routing/': ['2 code examples'],
+  '/map/testing-basics/': ['2 code examples'],
   '/learn/web-button/': ['ButtonMessageLesson', 'textarea#button-lesson-html', 'textarea#button-lesson-css', 'textarea#button-lesson-javascript'],
   '/project/memo/': ['ProjectStudio', 'input#preview-note-input', 'details#memo-review'],
   '/learn/sql/': ['SqlPractice', 'select#sql-question-picker', 'textarea#sql-answer'],
@@ -28,9 +36,9 @@ export const lessons = {
 
 export function inspect(path, html) {
   const ids = new Set(), features = new Set(), links = [], words = [], headings = [];
-  const checkpoints = new Set();
+  const checkpoints = new Set(), examples = new Set();
   let lang, redirect, mains = 0, sqlLang, untranslatedHeading = false;
-  function visit(node, main = false, prose = true, heading = null, language = '') {
+  function visit(node, main = false, prose = true, heading = null, language = '', example = null) {
     const tag = node.tagName;
     if (skip.has(tag)) return;
     if (tag === 'html') lang = attr(node, 'lang');
@@ -63,8 +71,10 @@ export function inspect(path, html) {
         // The shared feedback form is not a lesson editor.
         if (component === 'FeedbackBox') main = false;
         else if (component) features.add(component);
+        if (component === 'CodeBlock') example = node;
         if (component === 'SqlPractice') sqlLang = language;
       }
+      if (example && tag === 'code' && node.childNodes.some(child => child.value?.trim())) examples.add(example);
       if (['pre', 'code', 'textarea'].includes(tag)) prose = false;
       if (node.nodeName === '#text') {
         if (heading && prose && language === 'en' && /[가-힣]/.test(node.value)) untranslatedHeading = true;
@@ -72,10 +82,11 @@ export function inspect(path, html) {
         if (prose) words.push(node.value);
       }
     }
-    for (const child of node.childNodes || []) visit(child, main, prose, heading, language);
+    for (const child of node.childNodes || []) visit(child, main, prose, heading, language, example);
   }
   visit(parse(html));
   const text = words.join(' ').replace(/\s+/g, ' ');
+  if (examples.size >= 2) features.add('2 code examples');
   if (checkpoints.size === 14) features.add('14 checkpoints');
   const signals = {
     TLDR: /TL;DR/i.test(text),

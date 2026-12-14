@@ -27,17 +27,17 @@ import PageNavigation from '../../components/PageNavigation.astro';
       </ul>
 
       <h2 class="text-2xl font-bold text-white mb-3">토큰 전달 예시</h2>
+      <p>브라우저 콘솔에서 연습용 값으로 요청을 만들어 보세요. 서버로 전송하지 않습니다.</p>
       <CodeBlock
         client:load
-        filename="frontend/api.ts"
-        code={`const token = localStorage.getItem('accessToken');
-
-await fetch('/api/v1/me', {
-  headers: {
-    Authorization: ` + '"Bearer ${token}"' + `,
-  },
-});`}
+        filename="header.js"
+        code={`const token = 'demo-only';
+const request = new Request('https://example.test/api/v1/me', {
+  headers: { Authorization: 'Bearer ' + token },
+});
+console.log(request.headers.get('Authorization'));`}
       />
+      <p>Bearer demo-only가 출력되면 성공입니다. 실제 토큰은 실습에 붙여 넣거나 로그에 출력하지 마세요.</p>
 
       <h2 class="text-2xl font-bold text-white mb-3">권한 체크 예시</h2>
       <CodeBlock

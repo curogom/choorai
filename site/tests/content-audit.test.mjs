@@ -75,3 +75,12 @@ test('14 daily checks must be distinct checkbox controls', () => {
   assert.equal(check(make(13) + make(1)), false);
   assert.equal(check(make(14).replace('checkbox', 'hidden')), false);
 });
+
+test('paired map guides keep two rendered examples, even when both translations regress', () => {
+  const path = '/map/http-api/';
+  const sample = island('CodeBlock', '<pre><code>GET /todos</code></pre>');
+  const check = html => validate([page(path, html), page('/en' + path, html)], new Set(), { [path]: lessons[path] }).errors;
+  assert.deepEqual(check(sample + sample.replace('GET', 'POST')), []);
+  assert.equal(check(sample + island('CodeBlock', '<pre><code> </code></pre>')).length, 2);
+  assert.equal(check(sample + '<code>POST /todos</code>').length, 2);
+});

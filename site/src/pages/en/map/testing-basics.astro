@@ -1,5 +1,6 @@
 ---
 import DocsLayout from '../../../layouts/DocsLayout.astro';
+import CodeBlock from '../../../components/CodeBlock';
 import Callout from '../../../components/Callout';
 import PageNavigation from '../../../components/PageNavigation.astro';
 ---
@@ -26,6 +27,44 @@ import PageNavigation from '../../../components/PageNavigation.astro';
         <li>Integration test critical API flows</li>
         <li>E2E test core user scenarios</li>
       </ol>
+
+      <h2 class="text-2xl font-bold text-white mb-3">Run a small unit test</h2>
+      <p>In an empty Node 24 practice project with Vitest installed, save this file and run npx vitest run sum.test.js.</p>
+      <CodeBlock
+        client:load
+        locale="en"
+        filename="sum.test.js"
+        code={`import { expect, it } from 'vitest';
+
+function sum(a, b) {
+  return a + b;
+}
+
+it('adds two numbers', () => {
+  expect(sum(2, 3)).toBe(5);
+});`}
+      />
+      <p>Expect one passing test. Change 5 to 6, run again to see the failure, then restore 5.</p>
+
+      <h2 class="text-2xl font-bold text-white mb-3">Check an API response</h2>
+      <p>Use a test project with Vitest, Supertest and an Express app exported from app.js. Connect only to disposable test data. Save the file beside app.js and run npx vitest run todos.test.js.</p>
+      <CodeBlock
+        client:load
+        locale="en"
+        filename="todos.test.js"
+        code={`import { expect, it } from 'vitest';
+import request from 'supertest';
+import { app } from './app.js';
+
+it('creates a todo', async () => {
+  const res = await request(app)
+    .post('/api/v1/todos')
+    .send({ title: 'Read a chapter' });
+  expect(res.status).toBe(201);
+  expect(res.body.title).toBe('Read a chapter');
+});`}
+      />
+      <p>The test passes when the endpoint returns 201 and echoes the submitted title. A 200 response should fail this check.</p>
 
       <Callout client:load locale="en" variant="info" title="Further learning">
         <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
