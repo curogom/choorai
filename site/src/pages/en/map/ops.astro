@@ -79,20 +79,19 @@ import PageNavigation from '../../../components/PageNavigation.astro';
           <div class="p-4 bg-purple-500/10 border border-purple-500/30 rounded-xl">
             <h3 class="text-white font-bold mb-2">Rolling Update</h3>
             <p class="text-text-secondary text-sm mb-3">
-              Replaces instances sequentially. This is Cloud Run's default strategy.
+              Replace instances in batches. Check readiness before replacing the next batch.
             </p>
-            <div class="flex items-center gap-2 text-sm">
-              <span class="px-2 py-1 rounded bg-blue-500/30 text-blue-300">v1</span>
-              <span class="px-2 py-1 rounded bg-blue-500/30 text-blue-300">v1</span>
-              <span class="px-2 py-1 rounded bg-green-500/30 text-green-300">v2</span>
-              <span class="text-text-secondary">→</span>
-              <span class="px-2 py-1 rounded bg-blue-500/30 text-blue-300">v1</span>
-              <span class="px-2 py-1 rounded bg-green-500/30 text-green-300">v2</span>
-              <span class="px-2 py-1 rounded bg-green-500/30 text-green-300">v2</span>
-              <span class="text-text-secondary">→</span>
-              <span class="px-2 py-1 rounded bg-green-500/30 text-green-300">v2</span>
-              <span class="px-2 py-1 rounded bg-green-500/30 text-green-300">v2</span>
-              <span class="px-2 py-1 rounded bg-green-500/30 text-green-300">v2</span>
+            <div class="flex flex-col items-center gap-2 text-sm sm:flex-row">
+              {[1, 2, 3].map(count => (
+                <>
+                  {count > 1 && <span aria-hidden="true" class="rotate-90 sm:rotate-0">→</span>}
+                  <div class="flex gap-2">
+                    {[3, 2, 1].map(position => position > count
+                      ? <span class="rounded bg-blue-500/30 px-2 py-1 text-blue-300">v1</span>
+                      : <span class="rounded bg-green-500/30 px-2 py-1 text-green-300">v2</span>)}
+                  </div>
+                </>
+              ))}
             </div>
             <p class="text-xs text-text-secondary mt-3">
               Pros: Resource efficient | Cons: Rollback is the same as a new deployment
