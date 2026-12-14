@@ -4,42 +4,29 @@ import Callout from '../../../components/Callout';
 import PlatformTabs from '../../../components/PlatformTabs';
 import PageNavigation from '../../../components/PageNavigation.astro';
 
+import { unixPractice, windowsPractice } from '../../../data/cliPractice';
+
 const cliTabs = [
   {
     id: 'mac',
     label: 'macOS',
     summary: 'Common file/navigation commands for zsh shell.',
-    commands: `pwd
-ls -la
-cd my-project
-mkdir src
-cp .env.example .env
-rm -rf dist`,
+    commands: unixPractice,
     notes: ['Default shell is usually zsh.', 'Path separator is /'],
   },
   {
     id: 'windows',
     label: 'Windows',
     summary: 'Common PowerShell commands for file operations.',
-    commands: `Get-Location
-Get-ChildItem -Force
-Set-Location .\\my-project
-New-Item -ItemType Directory src
-Copy-Item .env.example .env
-Remove-Item dist -Recurse -Force`,
+    commands: windowsPractice,
     notes: ['Path separator often appears as \\.', 'PowerShell and CMD syntax can differ.'],
   },
   {
     id: 'linux',
     label: 'Linux',
     summary: 'Common bash commands and permission note.',
-    commands: `pwd
-ls -la
-cd my-project
-mkdir src
-cp .env.example .env
-rm -rf dist`,
-    notes: ['For permission issues, check chmod/chown.'],
+    commands: unixPractice,
+    notes: ['If permission is denied, try a writable location such as your home folder.'],
   },
 ];
 ---
@@ -51,13 +38,14 @@ rm -rf dist`,
 
     <Callout client:load locale="en" variant="tip" title="Understand these first">
       <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
-        <li>Always check current path first (<code>pwd</code> or <code>Get-Location</code>).</li>
-        <li>Double-check paths before delete commands.</li>
-        <li>Run commands from project root consistently.</li>
+        <li>Open a terminal in a folder where you can create a new practice folder. Check the path first.</li>
+        <li>Run the whole block for your OS. It creates <code>choorai-practice</code>, enters it and creates <code>src</code> inside.</li>
+        <li>If the folder already exists or a step fails, stop. Keep the existing folder and try again in a different location.</li>
       </ul>
     </Callout>
 
     <PlatformTabs client:load title="CLI commands by OS" tabs={cliTabs} />
+    <p class="mt-4 text-sm text-text-secondary">The final path should end in <code>choorai-practice</code> and the list should include <code>src</code>. For a Node project, open its own folder and check for <code>package.json</code> before following its setup steps.</p>
 
     <article class="prose prose-invert max-w-none">
       <Callout client:load locale="en" variant="info" title="Related docs">
