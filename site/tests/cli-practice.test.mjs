@@ -10,6 +10,20 @@ for (const shell of ['bash', 'zsh', 'pwsh']) {
   const windows = shell === 'pwsh';
   const args = windows ? ['-NoProfile', '-NonInteractive', '-Command'] : ['-c'];
   const available = !spawnSync(shell, [...args, 'exit 0']).error;
+  for (const command of windows ? ['Get-Location', 'Get-ChildItem'] : ['pwd', 'ls']) {
+    test(`CLI practice stops before creating a directory when ${command} fails in ${shell}`, { skip: !available }, t => {
+      const cwd = mkdtempSync(join(tmpdir(), 'choorai inspection '));
+      t.after(() => rmSync(cwd, { recursive: true, force: true }));
+      const script = windows
+        ? `function ${command} { Write-Error 'inspection failed' }\n${windowsPractice}`
+        : `${command}() { echo 'inspection failed' >&2; return 1; }\n${unixPractice}`;
+      const result = spawnSync(shell, [...args, script], { cwd, encoding: 'utf8' });
+      assert.match(result.stderr, /inspection failed/);
+      assert.deepEqual(readdirSync(cwd), []);
+      assert.notEqual(result.status, 0);
+    });
+  }
+
   test(`CLI practice protects the working directory in ${shell}`, { skip: !available }, t => {
     const cwd = mkdtempSync(join(tmpdir(), 'choorai practice '));
     t.after(() => rmSync(cwd, { recursive: true, force: true }));
