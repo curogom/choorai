@@ -109,3 +109,70 @@ test('an unrelated remote answer does not cancel or discard a valid SQL completi
  assert.equal(saved.answers['B01-Q01'].status, 'pass');
  assert.equal(saved.answers['B01-Q02'].text, 'SELECT 20');
 });
+
+const exampleButton = tree => button(tree, '예시 SQL을 입력창에 넣기');
+const passedAnswer = {
+  ...answer('SELECT 7'), status: 'pass', notes: 'keep my note', verifiedAt: '2026-01-02T00:00:00Z',
+};
+
+test('example insert asks before replacing a solution and never clears its notes', t => {
+  const storage = setupBrowser(t);
+  const original = progress({ 'B01-Q01': passedAnswer });
+  let tree = mounted(storage, original);
+  exampleButton(tree).props.onClick();
+  assert.deepEqual(JSON.parse(storage.get(key)), original);
+  button(render(), '내 답안 유지').props.onClick();
+  tree = render();
+  assert.equal(input(tree).props.value, passedAnswer.text);
+  assert.deepEqual(JSON.parse(storage.get(key)), original);
+  exampleButton(tree).props.onClick();
+  button(render(), '예시로 교체').props.onClick();
+  tree = render();
+  const replaced = JSON.parse(storage.get(key)).answers['B01-Q01'];
+  assert.notEqual(replaced.text, passedAnswer.text);
+  assert.equal(replaced.text, input(tree).props.value);
+  assert.equal(replaced.status, 'draft');
+  assert.equal(replaced.verifiedAt, undefined);
+  assert.equal(replaced.notes, passedAnswer.notes);
+});
+
+test('blank insert needs no confirmation and the identical example keeps its pass', async t => {
+  const storage = setupBrowser(t);
+  let tree = mounted(storage, progress({}));
+  exampleButton(tree).props.onClick();
+  tree = render();
+  assert.ok(input(tree).props.value.length);
+  runQuery = async () => ({ result: {columns: [], values: []}, pass: true, checks: [] });
+  await button(tree, 'SQL 실행·검증').props.onClick();
+  tree = render();
+  const saved = storage.get(key);
+  assert.equal(JSON.parse(saved).answers['B01-Q01'].status, 'pass');
+  exampleButton(tree).props.onClick();
+  assert.equal(storage.get(key), saved);
+});
+
+test('a save in another tab during confirmation prevents a stale example replacement', t => {
+  const storage = setupBrowser(t);
+  const tree = mounted(storage, progress({ 'B01-Q01': passedAnswer }));
+  const remote = progress({ 'B01-Q01': answer('SELECT 99') });
+  exampleButton(tree).props.onClick();
+  storage.set(key, JSON.stringify(remote));
+  button(render(), '예시로 교체').props.onClick();
+  assert.deepEqual(JSON.parse(storage.get(key)), remote);
+  assert.equal(input(render()).props.value, passedAnswer.text);
+  assert.equal(input(remoteWrite(storage, remote)).props.value, 'SELECT 99');
+});
+
+test('changing tabs or questions cancels pending example consent', t => {
+  const storage = setupBrowser(t);
+  let tree = mounted(storage, progress({ 'B01-Q01': passedAnswer }));
+  exampleButton(tree).props.onClick();
+  assert.ok(button(render(), '예시로 교체'));
+  tree = remoteWrite(storage, progress({ 'B01-Q01': answer('SELECT 99') }));
+  assert.equal(button(tree, '예시로 교체'), undefined);
+  assert.equal(input(tree).props.value, 'SELECT 99');
+  exampleButton(tree).props.onClick();
+  tree = navigateTo(render(), 'B01-Q02');
+  assert.equal(button(tree, '예시로 교체'), undefined);
+  assert.equal(JSON.parse(storage.get(key)).answers['B01-Q01'].text, 'SELECT 99');
+});
