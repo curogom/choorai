@@ -1,5 +1,8 @@
 # Choorai uses Codex for review and GitHub Actions for required checks.
 reviews:
+  review_status: false
+  review_progress: false
+  commit_status: false
   auto_review:
     enabled: false
     auto_incremental_review: false
