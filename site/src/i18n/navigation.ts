@@ -55,6 +55,7 @@ export function getNavigation(lang: Lang): NavSection[] {
       ],
       items: [
         { label: lang === 'en' ? 'Choorai Lab · Web requests' : 'Choorai Lab · 웹 요청 실험실', href: lp('/lab') },
+        { label: lang === 'en' ? 'Choorai Tools · Utilities' : 'Choorai Tools · 변환과 비교', href: lp('/tools') },
         { label: t('nav.tools'), href: lp('/map/tools') },
         { label: lang === 'en' ? 'Git Basics' : 'Git 기초', href: lp('/map/git'), indent: 1 },
         { label: lang === 'en' ? 'CLI Basics' : 'CLI 기초', href: lp('/map/cli-basics'), indent: 1 },
