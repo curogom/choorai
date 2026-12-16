@@ -1,5 +1,7 @@
+import type { GuideTopic } from '../../data/guidePractice';
+
 type Locale = 'ko' | 'en';
-type Course = 'mission' | 'quickstart' | 'web_button';
+type Course = 'mission' | 'quickstart' | 'web_button' | `guide_${GuideTopic}`;
 
 // Count each observed milestone once in this browser, across tabs and languages.
 // Never read lesson text or use the learner's identifiers as event parameters.
@@ -16,7 +18,7 @@ function once(course: Course, action: string, step: number, locale: Locale) {
   };
   try {
     // A pending lock request can be cancelled as soon as a link navigates.
-    if (course === 'web_button' && action === 'next') send();
+    if (action === 'next') send();
     else if (window.navigator?.locks) void window.navigator.locks.request(key, send).catch(() => {});
     else send();
   } catch { /* No storage access: skip the event. */ }
@@ -45,4 +47,10 @@ export function quickCheck(key: string, locale: Locale, stageDone: boolean, allD
 const buttonSteps = { run: 1, repair_confirmed: 3, variation_confirmed: 4, next: 5 } as const;
 export function buttonAction(action: keyof typeof buttonSteps, locale: Locale) {
   once('web_button', action, buttonSteps[action], locale);
+}
+
+export function guideAction(topic: string | undefined, action: 'try' | 'next', locale: string | undefined) {
+  if (locale !== 'ko' && locale !== 'en') return;
+  if (topic !== 'spa' && topic !== 'cors' && topic !== 'fetch' && topic !== 'preflight') return;
+  once(`guide_${topic}`, action, action === 'try' ? 1 : 2, locale);
 }

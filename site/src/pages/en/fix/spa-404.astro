@@ -1,4 +1,5 @@
 ---
+import GuidePractice from '../../../components/GuidePractice.astro';
 import DocsLayout from '../../../layouts/DocsLayout.astro';
 import ErrorCard from '../../../components/ErrorCard';
 import CodeBlock from '../../../components/CodeBlock';
@@ -22,7 +23,7 @@ const faqStructuredData = {
       name: 'How do I fix SPA 404 on Cloudflare Pages?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Add a public/_redirects file with /* /index.html 200 so every route is served through index.html.',
+        text: 'For a static SPA, check the build output. Pages falls back to index.html when it finds neither a matching file nor a custom 404 page. A top-level 404.html disables this fallback.',
       },
     },
   ],
@@ -61,11 +62,13 @@ const faqStructuredData = {
     <section class="mb-8">
       <Callout client:load locale="en" variant="tip" title="TL;DR">
         <p class="mt-2">
-          Configure all routes to redirect to <code class="bg-surface px-1 rounded">index.html</code>.
+          Serve <code class="bg-surface px-1 rounded">index.html</code> for app routes without changing the URL. Keep API and asset paths separate.
           The setup method varies by hosting service.
         </p>
       </Callout>
     </section>
+
+    <GuidePractice lang="en" topic="spa" />
 
     <section class="mb-8 space-y-6">
       <ErrorCard locale="en"
@@ -74,8 +77,8 @@ const faqStructuredData = {
         severity="critical"
         cause="SPAs use client-side routing. The server doesn't know about paths like /about or /dashboard, so it returns a 404."
         solution={[
-          "Configure all routes to redirect to index.html in your hosting settings",
-          "Cloudflare Pages: Create a _redirects file",
+          "Serve index.html for app routes",
+          "Check for a top-level 404.html on Cloudflare Pages",
           "Vercel: Set up rewrites in vercel.json",
           "Nginx: Configure try_files"
         ]}
@@ -92,15 +95,16 @@ const faqStructuredData = {
           Cloudflare Pages
         </h3>
         <p class="text-text-secondary mb-3">
-          Create a <code class="bg-surface px-1 rounded">_redirects</code> file in the project root or <code class="bg-surface px-1 rounded">public</code> folder.
+          For a static SPA, check the build output. Pages falls back to index.html when it finds neither a matching file nor a custom 404 page. A top-level 404.html disables this fallback. For a Vite app, put a custom error page in public/assets/404.html to keep missing assets under /assets/ at 404. Verify the build output below. <a href="https://developers.cloudflare.com/pages/configuration/serving-pages/">Pages documentation</a>
         </p>
         <CodeBlock locale="en"
           client:load
-          filename="public/_redirects"
-          code={`/* /index.html 200`}
+          filename="Build output"
+          code={`dist/\n  index.html\n  assets/\n    404.html`}
         />
       </section>
 
+      <p>The Vercel and Netlify examples cover /settings only. Replace it with an actual app route and repeat for each screen.</p>
       <section class="mb-8">
         <h3 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
           <span class="px-2 py-0.5 rounded bg-black text-white text-xs font-bold">Vercel</span>
@@ -110,7 +114,7 @@ const faqStructuredData = {
           filename="vercel.json"
           code={`{
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/settings", "destination": "/index.html" }
   ]
 }`}
         />
@@ -123,7 +127,7 @@ const faqStructuredData = {
         <CodeBlock locale="en"
           client:load
           filename="public/_redirects"
-          code={`/*    /index.html   200`}
+          code={`/settings    /index.html   200`}
         />
         <p class="text-text-secondary text-sm mt-2">
           Or use a <code class="bg-surface px-1 rounded">netlify.toml</code> file:
@@ -132,7 +136,7 @@ const faqStructuredData = {
           client:load
           filename="netlify.toml"
           code={`[[redirects]]
-  from = "/*"
+  from = "/settings"
   to = "/index.html"
   status = 200`}
         />
@@ -151,6 +155,9 @@ const faqStructuredData = {
     root /var/www/html;
     index index.html;
 
+    location /assets/ {
+        try_files $uri =404;
+    }
     location / {
         try_files $uri $uri/ /index.html;
     }
@@ -164,7 +171,7 @@ const faqStructuredData = {
             SPAs handle URLs with JavaScript in the browser.
             But when you refresh, the browser requests that path from the server,
             and the server returns a 404 because there's no actual file at that path.
-            The solution is to route all requests to index.html so JS can handle the routing.
+            Serve index.html for the client route so the router can restore that screen.
           </p>
         </Callout>
       </section>

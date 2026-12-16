@@ -62,3 +62,37 @@ test('next lesson click queues before the browser can discard the current docume
   api.buttonAction('next', 'en');
   assert.deepEqual(calls, [['web_button_next', { course: 'web_button', step: 5, locale: 'ko' }]]);
 });
+
+test('guide practice counts reveals and onward clicks once per topic across languages', () => {
+  for (const topic of ['spa', 'cors', 'fetch', 'preflight']) {
+    for (const lang of ['en', 'ko']) {
+      api.guideAction(topic, 'try', lang);
+      api.guideAction(topic, 'next', lang);
+    }
+    const course = 'guide_' + topic;
+    assert.deepEqual(calls.slice(-2), [
+      [course + '_try', { course, step: 1, locale: 'en' }],
+      [course + '_next', { course, step: 2, locale: 'en' }],
+    ]);
+  }
+  assert.equal(calls.length, 8);
+});
+
+test('unknown guide topics, invalid languages, opt-out and blocked storage never count', () => {
+  api.guideAction('https://example.org/?input=example', 'try', 'ko');
+  api.guideAction('spa', 'try', 'invalid');
+  const track = window.chooraiTrack;
+  delete window.chooraiTrack;
+  api.guideAction('spa', 'try', 'ko');
+  assert.equal(storage.size, 0);
+  window.chooraiTrack = track;
+  localStorage.getItem = () => { throw Error('blocked'); };
+  api.guideAction('spa', 'next', 'en');
+  assert.deepEqual(calls, []);
+});
+
+test('a direct handoff queues immediately without claiming a practice attempt or completion', () => {
+  window.navigator = { locks: { request: () => new Promise(() => {}) } };
+  api.guideAction('fetch', 'next', 'ko');
+  assert.deepEqual(calls, [['guide_fetch_next', { course: 'guide_fetch', step: 2, locale: 'ko' }]]);
+});

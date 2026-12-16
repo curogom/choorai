@@ -1,0 +1,64 @@
+---
+import { guidePractice, type GuideTopic } from '../data/guidePractice';
+
+interface Props { topic: GuideTopic; lang: 'ko' | 'en' }
+const { topic, lang } = Astro.props;
+const en = lang === 'en';
+const prefix = en ? '/en' : '';
+const item = guidePractice[topic];
+const deploy = topic === 'spa';
+const followUp = {
+  spa: en ? 'Published your 60-minute app? Refresh the public page and check the heading.' : '60분 과정에서 화면을 공개했다면 공개 주소를 새로고침하고 제목을 확인하세요.',
+  fetch: en ? 'Connected the 60-minute app to its local API? Stop the API and test recovery.' : '60분 과정에서 로컬 API를 연결했다면 서버를 멈췄다가 다시 연결해 보세요.',
+  cors: en ? 'Connected the 60-minute app? Compare the two origins on the GET request and response.' : '60분 과정에서 로컬 API를 연결했다면 GET 요청의 출처와 응답의 허용 출처를 비교하세요.',
+  preflight: en ? 'Connected the 60-minute app? Add Test2 and look for the POST request in Network.' : '60분 과정에서 로컬 API를 연결했다면 Test2를 추가하고 Network에서 POST를 찾으세요.',
+};
+const target = deploy ? 'deploy/#verify-deploy' : 'connect/#retry';
+---
+<details id="guide-practice" data-topic={topic} data-lang={lang}
+  class="my-6 rounded-xl border border-primary/40 bg-surface text-sm [overflow-wrap:anywhere]">
+  <summary class="cursor-pointer rounded-xl p-4 font-bold text-white marker:text-primary">
+    <span class="mr-2 text-primary">{en ? '1-minute practice' : '1분 실습'}</span>
+    {item.title[lang]}
+  </summary>
+  <div class="px-4 pb-4">
+    <pre class="whitespace-pre-wrap rounded-lg bg-background p-3 text-xs leading-relaxed text-white"><code>{item.trace}</code></pre>
+    <p class="my-3">{item.question[lang]}</p>
+    {item.options.map((option, index) => (
+      <details name="guide-choice" class="mb-2 rounded-lg border border-border open:border-primary">
+        <summary class="cursor-pointer rounded-lg px-3 py-3 font-semibold hover:text-primary">{option[lang]}</summary>
+        <p class="px-3 pb-3 leading-relaxed">
+          <strong class="text-primary">{index === item.correct ? (en ? 'Correct.' : '맞았어요.') : (en ? 'Try again.' : '다시 골라 보세요.')}</strong>
+          {index === item.correct ? item.explanation[lang] : item.hint[lang]}
+        </p>
+      </details>
+    ))}
+    <p class="mt-4 border-t border-border pt-3 text-text-secondary">
+      {followUp[topic]}
+    </p>
+    <div class="flex flex-wrap items-center gap-x-5">
+      <a data-guide-next href={prefix + '/start/60min/' + target} class="py-3 font-bold text-primary hover:underline">
+        {deploy ? (en ? 'Check my deployment' : '배포 화면 확인하기') : (en ? 'Test my API connection' : 'API 연결 실습하기')} →
+      </a>
+      <a href={prefix + '/path/60min/'} class="py-3 underline underline-offset-4">
+        {en ? 'Start with setup' : '처음이라면 준비 단계부터'}
+      </a>
+    </div>
+  </div>
+</details>
+
+<script>
+  import { guideAction } from '../lib/learning/milestones';
+
+  const card = document.getElementById('guide-practice');
+  if (card) {
+    const { topic, lang } = card.dataset;
+    // Count an explicit answer reveal, never the outer disclosure or a restored open state.
+    card.querySelectorAll<HTMLDetailsElement>('details').forEach(choice => {
+      choice.querySelector('summary')?.addEventListener('click', () => {
+        if (!choice.open) guideAction(topic, 'try', lang);
+      });
+    });
+    card.querySelector('[data-guide-next]')?.addEventListener('click', () => guideAction(topic, 'next', lang));
+  }
+</script>

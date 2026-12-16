@@ -1,4 +1,5 @@
 ---
+import GuidePractice from '../../components/GuidePractice.astro';
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import Callout from '../../components/Callout';
 import CodeBlock from '../../components/CodeBlock';
@@ -14,9 +15,11 @@ import PageNavigation from '../../components/PageNavigation.astro';
       <ul class="list-disc list-inside space-y-1 mt-2 text-sm">
         <li><strong>SPA</strong>: 브라우저에서 라우팅을 처리하는 단일 페이지 앱</li>
         <li><strong>Client-side Routing</strong>: JS 라우터가 경로를 바꿔 화면 전환</li>
-        <li><strong>Fallback</strong>: 서버가 알 수 없는 경로를 <code>index.html</code>로 반환</li>
+        <li><strong>Fallback</strong>: 앱이 처리할 화면 경로에 <code>index.html</code> 제공</li>
       </ul>
     </Callout>
+
+    <GuidePractice lang="ko" topic="spa" />
 
     <article class="prose prose-invert max-w-none mt-8">
       <h2 class="text-2xl font-bold text-white mb-3">왜 새로고침에서 404가 날까?</h2>
@@ -24,29 +27,36 @@ import PageNavigation from '../../components/PageNavigation.astro';
 
       <h2 class="text-2xl font-bold text-white mb-3">해결 방식</h2>
       <ol class="list-decimal list-inside text-text-secondary space-y-1 mb-6">
-        <li>정적 파일이 없는 경로는 <code>index.html</code>로 fallback</li>
+        <li>앱이 처리할 화면 경로는 <code>index.html</code>로 fallback</li>
         <li>프론트 라우터가 경로를 받아 올바른 화면 렌더링</li>
       </ol>
 
       <h2 class="text-2xl font-bold text-white mb-3">Cloudflare Pages 예시</h2>
+      <p>정적 SPA의 빌드 결과를 확인하세요. Pages는 일치하는 파일과 맞춤 404 페이지가 모두 없을 때 index.html을 제공합니다. 최상위 404.html은 이 동작을 끕니다. Vite에서 /assets/ 아래 없는 파일에 404를 돌려주려면 public/assets/404.html에 오류 페이지를 두세요. 빌드 결과는 아래와 같습니다.</p>
       <CodeBlock
         client:load
-        filename="public/_redirects"
-        code={`/* /index.html 200`}
+        filename="빌드 결과"
+        code={`dist/\n  index.html\n  assets/\n    404.html`}
       />
+
+      <h2 class="text-2xl font-bold text-white mb-3">Netlify 예시</h2>
+      <p>Vite 프로젝트의 public/_redirects에 다음 규칙을 추가하세요. /settings는 실제 앱 화면 경로로 바꾸세요. 빌드 후 dist에 파일이 복사됐는지 확인합니다.</p>
+      <CodeBlock client:load filename="public/_redirects" code={`/settings  /index.html  200`} />
 
       <h2 class="text-2xl font-bold text-white mb-3">Nginx 예시</h2>
       <CodeBlock
         client:load
         filename="nginx.conf"
-        code={`location / {
+        code={`location /assets/ {
+  try_files $uri =404;
+}
+location / {
   try_files $uri $uri/ /index.html;
 }`}
       />
 
-      <h2 class="text-2xl font-bold text-white mb-3">60분 챌린지 연결 지점</h2>
+      <h2 class="text-2xl font-bold text-white mb-3">관련 오류 해결</h2>
       <ul class="list-disc list-inside text-text-secondary space-y-1 mb-6">
-        <li><a href="/start/60min/deploy" class="text-primary hover:underline">배포 단계</a>: 라우팅 정책 반영</li>
         <li><a href="/fix/spa-404" class="text-primary hover:underline">SPA 404 트러블슈팅</a>: 플랫폼별 상세 설정</li>
       </ul>
 
