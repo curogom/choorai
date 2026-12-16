@@ -25,6 +25,7 @@ export const lessons = {
   '/map/cors-basics/': ['2 code examples', 'details#guide-practice'],
   '/map/deploy-basics/': ['2 code examples'],
   '/map/frontend-data-flow/': ['2 code examples'],
+  '/tools/': ['LocalTools', 'textarea', 'section#tool-json', 'section#tool-time', 'section#tool-url', 'section#tool-base64', 'section#tool-diff'],
   '/map/http-api/': ['2 code examples'],
   '/map/package-basics/': ['2 code examples'],
   '/map/spa-routing/': ['2 code examples', 'details#guide-practice'],
