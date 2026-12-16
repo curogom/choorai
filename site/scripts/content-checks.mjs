@@ -33,6 +33,7 @@ export const lessons = {
   '/learn/web-button/': ['ButtonMessageLesson', 'textarea#button-lesson-html', 'textarea#button-lesson-css', 'textarea#button-lesson-javascript'],
   '/project/memo/': ['ProjectStudio', 'input#preview-note-input', 'details#memo-review'],
   '/learn/sql/': ['SqlPractice', 'select#sql-question-picker', 'textarea#sql-answer'],
+  '/check/': ['SkillCheck', 'section#skill-check'],
   '/path/mission/': ['MissionCheckpoints', '14 checkpoints'],
   '/path/mission/complete/': ['MissionSummary', 'textarea'],
   '/path/60min/': ['ChallengeProgressBar', ...tracks],
