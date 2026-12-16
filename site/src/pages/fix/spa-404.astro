@@ -1,4 +1,5 @@
 ---
+import GuidePractice from '../../components/GuidePractice.astro';
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import ErrorCard from '../../components/ErrorCard';
 import CodeBlock from '../../components/CodeBlock';
@@ -22,7 +23,7 @@ const faqStructuredData = {
       name: 'Cloudflare Pages에서 SPA 404를 해결하려면 어떻게 하나요?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'public/_redirects 파일에 /* /index.html 200 규칙을 추가해 모든 경로를 index.html로 전달합니다.',
+        text: '정적 SPA의 빌드 결과를 확인하세요. Pages는 일치하는 파일과 맞춤 404 페이지가 모두 없을 때 index.html을 제공합니다. 최상위 404.html은 이 동작을 끕니다.',
       },
     },
   ],
@@ -60,11 +61,13 @@ const faqStructuredData = {
     <section class="mb-8">
       <Callout client:load variant="tip" title="TL;DR (핵심 요약)">
         <p class="mt-2">
-          모든 경로를 <code class="bg-surface px-1 rounded">index.html</code>로 리다이렉트하도록 설정하세요.
+          앱 경로의 주소를 유지한 채 <code class="bg-surface px-1 rounded">index.html</code>을 제공하고 API와 정적 파일 경로를 분리하세요.
           호스팅 서비스마다 설정 방법이 다릅니다.
         </p>
       </Callout>
     </section>
+
+    <GuidePractice lang="ko" topic="spa" />
 
     <section class="mb-8 space-y-6">
       <ErrorCard
@@ -73,8 +76,8 @@ const faqStructuredData = {
         severity="critical"
         cause="SPA는 클라이언트 사이드 라우팅을 사용합니다. 서버는 /about, /dashboard 같은 경로를 모르기 때문에 404를 반환합니다."
         solution={[
-          "호스팅 서비스 설정에서 모든 경로를 index.html로 리다이렉트",
-          "Cloudflare Pages: _redirects 파일 생성",
+          "앱 경로에 index.html 제공",
+          "Cloudflare Pages에서 최상위 404.html 확인",
           "Vercel: vercel.json rewrites 설정",
           "Nginx: try_files 설정"
         ]}
@@ -91,15 +94,16 @@ const faqStructuredData = {
           Cloudflare Pages
         </h3>
         <p class="text-text-secondary mb-3">
-          프로젝트 루트 또는 <code class="bg-surface px-1 rounded">public</code> 폴더에 <code class="bg-surface px-1 rounded">_redirects</code> 파일을 생성하세요.
+          정적 SPA의 빌드 결과를 확인하세요. Pages는 일치하는 파일과 맞춤 404 페이지가 모두 없을 때 index.html을 제공합니다. 최상위 404.html은 이 동작을 끕니다. Vite에서 /assets/ 아래 없는 파일에 404를 돌려주려면 public/assets/404.html에 오류 페이지를 두세요. 빌드 결과는 아래와 같습니다. <a href="https://developers.cloudflare.com/pages/configuration/serving-pages/">Pages 공식 문서</a>
         </p>
         <CodeBlock
           client:load
-          filename="public/_redirects"
-          code={`/* /index.html 200`}
+          filename="빌드 결과"
+          code={`dist/\n  index.html\n  assets/\n    404.html`}
         />
       </section>
 
+      <p>아래 Vercel과 Netlify 예시는 /settings 한 경로만 처리합니다. 실제 화면 경로로 바꾸고 필요한 경로마다 규칙을 추가하세요.</p>
       <section class="mb-8">
         <h3 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
           <span class="px-2 py-0.5 rounded bg-black text-white text-xs font-bold">Vercel</span>
@@ -109,7 +113,7 @@ const faqStructuredData = {
           filename="vercel.json"
           code={`{
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/settings", "destination": "/index.html" }
   ]
 }`}
         />
@@ -122,7 +126,7 @@ const faqStructuredData = {
         <CodeBlock
           client:load
           filename="public/_redirects"
-          code={`/*    /index.html   200`}
+          code={`/settings    /index.html   200`}
         />
         <p class="text-text-secondary text-sm mt-2">
           또는 <code class="bg-surface px-1 rounded">netlify.toml</code> 파일:
@@ -131,7 +135,7 @@ const faqStructuredData = {
           client:load
           filename="netlify.toml"
           code={`[[redirects]]
-  from = "/*"
+  from = "/settings"
   to = "/index.html"
   status = 200`}
         />
@@ -150,6 +154,9 @@ const faqStructuredData = {
     root /var/www/html;
     index index.html;
 
+    location /assets/ {
+        try_files $uri =404;
+    }
     location / {
         try_files $uri $uri/ /index.html;
     }
@@ -163,7 +170,7 @@ const faqStructuredData = {
             SPA는 JavaScript가 브라우저에서 URL을 처리합니다.
             하지만 새로고침하면 브라우저가 서버에 해당 경로를 요청하고,
             서버는 그 경로에 실제 파일이 없으니 404를 반환합니다.
-            해결책은 모든 요청을 index.html로 보내서 JS가 라우팅을 처리하게 하는 것입니다.
+            앱 경로에 index.html을 제공하면 라우터가 원래 화면을 복원할 수 있습니다.
           </p>
         </Callout>
       </section>

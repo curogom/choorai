@@ -16,6 +16,7 @@ const prefix = en ? '/en' : '';
   <h2 id="retry" class="scroll-mt-24">{en ? '3. Test a change and a failure' : '3. 변경과 실패를 직접 확인'}</h2>
   <ol>
     <li>{en ? 'Add Test2, refresh the browser and find Test2. Delete it and reload. Confirm the list with GET in Network.' : 'Test2를 추가하고 브라우저를 새로고침해 Test2를 찾으세요. 삭제하고 다시 조회하세요. Network에서 GET 응답과 목록을 비교합니다.'}</li>
+    <li>{en ? 'In Network, compare Origin on the GET request with Access-Control-Allow-Origin on the response. For Test2, check that POST succeeded. An earlier preflight may be cached, so OPTIONS may be absent.' : 'Network에서 GET 요청의 Origin과 응답의 Access-Control-Allow-Origin을 비교하세요. Test2를 추가한 POST의 성공 여부도 확인합니다. 사전 요청 결과가 캐시되면 OPTIONS는 보이지 않을 수 있어요.'}</li>
     <li>{en ? 'Stop the API. Reload should show an error. Restart the server as in Step 3 and click Reload again. Demo should return.' : 'API를 끄고 Reload를 눌러 오류를 확인하세요. 3단계 명령으로 서버를 다시 켜고 Reload를 누르면 Demo가 보입니다.'}</li>
   </ol>
   <a href={prefix + '/fix/cors/#quick-connect'}>{en ? 'Fix CORS' : 'CORS 해결'}</a> ·

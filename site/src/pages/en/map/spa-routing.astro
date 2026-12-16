@@ -1,4 +1,5 @@
 ---
+import GuidePractice from '../../../components/GuidePractice.astro';
 import DocsLayout from '../../../layouts/DocsLayout.astro';
 import CodeBlock from '../../../components/CodeBlock';
 import Callout from '../../../components/Callout';
@@ -18,6 +19,8 @@ import PageNavigation from '../../../components/PageNavigation.astro';
       </ul>
     </Callout>
 
+    <GuidePractice lang="en" topic="spa" />
+
     <article class="prose prose-invert max-w-none mt-8">
       <h2 class="text-2xl font-bold text-white mb-3">Why refresh gives 404</h2>
       <p class="text-text-secondary mb-6">On refresh, browser requests current path from server directly. If server has no matching file, you get 404.</p>
@@ -28,13 +31,18 @@ import PageNavigation from '../../../components/PageNavigation.astro';
         <li>Separate static assets and app routes correctly</li>
       </ul>
 
-      <h2 class="text-2xl font-bold text-white mb-3">Serve the app shell on a deep link</h2>
-      <p>For a frontend-only Netlify deployment of a Vite SPA, put this rule last in public/_redirects. Vite copies it into dist on build.</p>
+      <h2 class="text-2xl font-bold text-white mb-3">Cloudflare Pages</h2>
+      <p>Without a matching file or custom 404 page, Pages serves the root index.html. A top-level 404.html disables this fallback. Put a custom 404.html in public/assets/ to keep missing scripts under /assets/ at 404.</p>
+
+      <CodeBlock client:load locale="en" filename="Build output" code={`dist/\n  index.html\n  assets/\n    404.html`} />
+
+      <h2 class="text-2xl font-bold text-white mb-3">Serve a deep link on Netlify</h2>
+      <p>For a Vite SPA on Netlify, add this rule for /settings in public/_redirects. Replace /settings with a real app route. Vite copies the file into dist.</p>
       <CodeBlock
         client:load
         locale="en"
         filename="public/_redirects"
-        code={`/*  /index.html  200`}
+        code={`/settings  /index.html  200`}
       />
       <p>Open a route handled by your client router, such as /settings, then refresh. The same screen should load without changing the URL.</p>
 
@@ -57,13 +65,6 @@ location / {
         <a href="/en/fix/spa-404" class="text-primary hover:underline">SPA 404 troubleshooting guide</a>
       </Callout>
     </article>
-
-    <section class="my-6 rounded-xl border border-border p-5">
-      <h2 class="mb-2 font-bold">Apply this concept</h2>
-      <ul class="space-y-2">
-        <li><a class="text-primary hover:underline" href="/en/start/60min/deploy/">Deploy: Cloudflare Pages</a></li>
-      </ul>
-    </section>
 
     <PageNavigation lang="en" currentPath="/map/spa-routing" />
   </div>

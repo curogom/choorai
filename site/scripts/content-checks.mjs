@@ -10,6 +10,10 @@ const normalize = path => path.endsWith('/') || /\.\w+$/.test(path) ? path : pat
 // Keep explicit contracts so losing the same feature in BOTH locales also fails.
 const tracks = ['track:frontend', 'track:backend'];
 export const lessons = {
+  '/fix/spa-404/': ['details#guide-practice'],
+  '/fix/preflight-405/': ['details#guide-practice'],
+  '/fix/cors/': ['details#guide-practice'],
+  '/fix/failed-to-fetch/': ['details#guide-practice'],
   '/map/ops/logging/': ['CodeBlock', '#first-output', '#second-output', '#original-line', '#replacement-line'],
   '/map/runtime/health-readiness/': ['CodeBlock', '#first-output', '#second-output', '#original-line', '#replacement-line'],
   '/map/ops/cost-guardrail/': ['CodeBlock', '#first-output', '#second-output', '#original-line', '#replacement-line'],
@@ -17,12 +21,12 @@ export const lessons = {
   '/map/ops/backup-restore/': ['CodeBlock', '#first-output', '#second-output', '#original-line', '#replacement-line'],
   '/map/runtime/secret-manager/': ['CodeBlock', '#first-output', '#second-output', '#original-line', '#replacement-line'],
   '/map/auth-basics/': ['2 code examples'],
-  '/map/cors-basics/': ['2 code examples'],
+  '/map/cors-basics/': ['2 code examples', 'details#guide-practice'],
   '/map/deploy-basics/': ['2 code examples'],
   '/map/frontend-data-flow/': ['2 code examples'],
   '/map/http-api/': ['2 code examples'],
   '/map/package-basics/': ['2 code examples'],
-  '/map/spa-routing/': ['2 code examples'],
+  '/map/spa-routing/': ['2 code examples', 'details#guide-practice'],
   '/map/testing-basics/': ['2 code examples'],
   '/learn/web-button/': ['ButtonMessageLesson', 'textarea#button-lesson-html', 'textarea#button-lesson-css', 'textarea#button-lesson-javascript'],
   '/project/memo/': ['ProjectStudio', 'input#preview-note-input', 'details#memo-review'],
