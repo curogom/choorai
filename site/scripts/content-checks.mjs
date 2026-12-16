@@ -10,6 +10,7 @@ const normalize = path => path.endsWith('/') || /\.\w+$/.test(path) ? path : pat
 // Keep explicit contracts so losing the same feature in BOTH locales also fails.
 const tracks = ['track:frontend', 'track:backend'];
 export const lessons = {
+  '/lab/': ['NetworkLab', 'section#routing', 'section#api', 'section#cors'],
   '/fix/spa-404/': ['details#guide-practice'],
   '/fix/preflight-405/': ['details#guide-practice'],
   '/fix/cors/': ['details#guide-practice'],
