@@ -35,6 +35,7 @@ export function getNavigation(lang: Lang): NavSection[] {
           title: t('nav.courseList'),
           storageKey: 'path-courses',
           items: [
+            { label: lang === 'en' ? 'Choorai Check · Find a lesson' : 'Choorai Check · 시작점 찾기', href: lp('/check'), indent: 1 },
             { label: t('nav.60min'), href: lp('/path/60min'), tags: ['🌱'], indent: 1 },
             { label: lang === 'ko' ? '2주 완주 미션 (베타)' : '2-Week Mission (Beta)', href: lp('/path/mission'), tags: ['🧭'], indent: 1 },
             { label: lang === 'ko' ? 'AI 서비스 빌더' : 'AI Service Builder', href: lp('/path/ai-builder'), tags: ['🤖'], indent: 1 },
