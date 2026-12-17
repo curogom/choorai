@@ -8,8 +8,9 @@ import TemplateSections from '../../components/TemplateSections.astro';
 ---
 
 <DocsLayout
-  title="Netlify 배포 가이드"
-  description="React/Vite SPA를 Netlify에 배포하고 리라이트를 설정하는 방법"
+  title="Netlify에 React와 Vite 배포하기 · 새로고침 404 해결"
+  description="Netlify 빌드 명령과 공개 폴더를 맞추고 앱에서 하위 주소를 직접 열 때 발생하는 404를 확인하세요."
+  modified="2026-12-17"
   currentPath="/deploy/netlify"
 >
   <div class="max-w-4xl mx-auto px-6 py-8">
@@ -25,11 +26,15 @@ import TemplateSections from '../../components/TemplateSections.astro';
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 text-teal-300 text-xs font-bold mb-4">
         Frontend Hosting
       </div>
-      <h1 class="text-3xl md:text-4xl font-black text-white mb-4">Netlify 배포 가이드</h1>
+      <h1 class="text-3xl md:text-4xl font-black text-white mb-4">Netlify에 React와 Vite 배포하기 · 새로고침 404 해결</h1>
       <p class="text-text-secondary text-lg leading-relaxed">
         Git 연동 기반으로 React/Vite 앱을 Netlify에 배포하고, SPA 라우팅 리라이트까지 설정합니다.
       </p>
     </header>
+    <div class="mb-6 space-y-3 break-words">
+      <p>앱에 /settings 화면이 있다면 메뉴로 열고 새 탭에서 같은 주소를 직접 열어 보세요. 두 화면이 같고 새로고침해도 주소가 유지되어야 합니다. Network에서 실제 JS 파일이 HTML 대신 JavaScript로 내려오는지도 확인하세요.</p>
+      <a class="inline-block text-primary underline" href="/fix/spa-404/">새로고침에서만 404가 발생할 때</a>
+    </div>
 
     <section class="mb-10">
       <Callout client:load variant="tip" title="TL;DR">
@@ -57,10 +62,10 @@ Publish directory: dist`}
         <CodeBlock
           client:load
           filename="public/_redirects"
-          code={`/*    /index.html   200`}
+          code={`/settings    /index.html   200`}
         />
         <Callout client:load variant="info" title="왜 필요한가요?">
-          <p class="text-sm">클라이언트 라우팅 경로 직접 접근 시 404를 방지하기 위해 필요합니다.</p>
+          <p class="text-sm">이 예시는 /settings에 앱 화면을 제공합니다. 실제 클라이언트 경로에 맞춰 규칙을 추가하고, 없는 파일은 404로 유지하세요.</p>
         </Callout>
       </section>
 

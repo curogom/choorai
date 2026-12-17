@@ -4,6 +4,6 @@ import MissionSummary from '../../../../components/MissionSummary';
 import { missions } from '../../../../data/missions.ko';
 const items = missions.map(({ id, day, title }) => ({ id, day, title }));
 ---
-<DocsLayout title="14일 미션 진도와 회고" currentPath="/path/mission/complete" lang="ko">
+<DocsLayout title="14일 미션 진도와 회고" description="이 브라우저에 저장한 14일 미션의 진행 상황을 확인하고 남은 과제와 마지막 회고로 이동하세요." currentPath="/path/mission/complete" lang="ko">
   <MissionSummary client:load locale="ko" items={items} />
 </DocsLayout>

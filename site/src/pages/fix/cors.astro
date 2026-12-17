@@ -31,8 +31,9 @@ const faqStructuredData = {
 ---
 
 <DocsLayout
-  title="CORS 에러 해결하기"
-  description="Access to XMLHttpRequest blocked by CORS policy 에러 해결 방법"
+  title="CORS 오류 해결하기 · 200 응답이 차단되는 이유"
+  description="포트가 다르면 출처도 다릅니다. 요청 Origin과 허용된 출처를 비교하고 브라우저에서 응답을 읽는 방법을 확인하세요."
+  modified="2026-12-17"
   currentPath="/fix/cors"
   structuredData={[faqStructuredData]}
 >
@@ -51,14 +52,16 @@ const faqStructuredData = {
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-error/10 text-error text-xs font-bold mb-4">
         자주 발생하는 에러
       </div>
-      <h1 class="text-3xl md:text-4xl font-black text-white mb-4">
-        CORS 에러 해결하기
-      </h1>
+      <h1 class="text-3xl md:text-4xl font-black text-white mb-4">CORS 오류 해결하기 · 200 응답이 차단되는 이유</h1>
       <p class="text-text-secondary text-lg leading-relaxed">
         "Access to XMLHttpRequest blocked by CORS policy" 에러가 발생했나요?
         프론트엔드와 백엔드가 다른 도메인에 있을 때 흔히 발생하는 문제입니다.
       </p>
     </header>
+    <div class="mb-6 space-y-3 break-words">
+      <p>화면이 http://localhost:3000에서 실행되는데 API가 http://localhost:5173만 허용하면 포트가 다릅니다. 서버가 200으로 응답해도 스크립트는 본문을 읽을 수 없습니다. Network에서 Origin과 Access-Control-Allow-Origin을 비교하고 신뢰하는 화면의 출처를 허용한 뒤 같은 요청을 다시 확인하세요.</p>
+      <a class="inline-block text-primary underline" href="/map/cors-basics/">같은 출처를 구분하는 기준</a>
+    </div>
 
     <a data-mission-return href="/path/mission/#mission-connect" class="mb-6 inline-block rounded-lg border border-primary/40 px-4 py-3 font-bold text-primary">
       ← 6일차 미션 이어하기

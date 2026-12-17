@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { inspect, lessons, validate } from './content-checks.mjs';
+import { checkSearch } from './check-search.mjs';
 
 const site = resolve(import.meta.dirname, '..');
 const dist = resolve(site, 'dist');
@@ -10,6 +11,8 @@ const pages = [], assets = new Set();
 if (!existsSync(dist)) throw new Error('Missing dist/. Run npm run build first.');
 for (const name of readdirSync(dist, { recursive: true }).sort()) {
   const path = '/' + name.replaceAll('\\', '/');
+  // The shared bilingual error page is checked separately.
+  if (path === '/404.html') continue;
   if (name.endsWith('.html')) {
     pages.push(inspect(path.replace(/\/index\.html$/, '/'), readFileSync(resolve(dist, name), 'utf8')));
   } else if (statSync(resolve(dist, name)).isFile()) {
@@ -17,6 +20,9 @@ for (const name of readdirSync(dist, { recursive: true }).sort()) {
   }
 }
 const { active, internal, fragments, errors } = validate(pages, assets);
+const read = file => readFileSync(resolve(dist, file), 'utf8');
+errors.push(...checkSearch(active, read('sitemap-0.xml'), read('404.html'),
+  route => read('.' + route + 'index.html')));
 const lines = [
   '# Rendered content audit',
   '',

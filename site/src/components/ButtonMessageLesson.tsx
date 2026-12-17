@@ -769,7 +769,7 @@ export default function ButtonMessageLesson({ locale = 'ko' }: { locale?: Locale
         <h3 id="button-lesson-next-title" className="font-bold">{ui.nextTitle}</h3>
         <p className="mt-2 text-sm">{locale === 'en' ? 'Without installing anything, try changing both the button color and message. Run and click again to check both.' : '설치 없이 더 해 보려면 버튼 색과 문구를 함께 바꾸고 다시 실행해 보세요. 새 색이 보이고 클릭하면 새 문구가 뜨는지 확인하세요.'}</p>
         <p className="mt-2 text-sm text-text-secondary">{ui.nextBody}</p>
-        <a onClick={() => buttonAction('next', locale)} className="mt-3 inline-block font-semibold text-primary underline underline-offset-2" href={`${locale === 'en' ? '/en' : ''}/start/60min/frontend/react`}>{ui.nextLink}</a>
+        <a onClick={() => buttonAction('next', locale)} className="mt-3 inline-block font-semibold text-primary underline underline-offset-2" href={`${locale === 'en' ? '/en' : ''}/start/60min/frontend/react/`}>{ui.nextLink}</a>
       </div>
     </section>}
 

@@ -115,7 +115,7 @@ export default function NavGroup({
             item.href ? (
               <li key={idx}>
                 <a
-                  href={item.href}
+                  href={item.href.endsWith('/') ? item.href : item.href + '/'}
                   className={`
                     flex items-center justify-between py-1.5 rounded-lg text-sm font-medium
                     transition-colors pr-3

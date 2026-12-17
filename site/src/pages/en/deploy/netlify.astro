@@ -9,8 +9,9 @@ import TemplateSections from '../../../components/TemplateSections.astro';
 
 <DocsLayout
   lang="en"
-  title="Netlify Deployment Guide"
-  description="Deploy a React/Vite SPA to Netlify with rewrite rules"
+  title="Deploy React with Vite on Netlify and fix 404s on refresh"
+  description="Set the Netlify build command and publish directory. Test a nested route on refresh and check the JavaScript response."
+  modified="2026-12-17"
   currentPath="/deploy/netlify"
 >
   <div class="max-w-4xl mx-auto px-6 py-8">
@@ -26,11 +27,15 @@ import TemplateSections from '../../../components/TemplateSections.astro';
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 text-teal-300 text-xs font-bold mb-4">
         Frontend Hosting
       </div>
-      <h1 class="text-3xl md:text-4xl font-black text-white mb-4">Netlify Deployment Guide</h1>
+      <h1 class="text-3xl md:text-4xl font-black text-white mb-4">Deploy React with Vite on Netlify and fix 404s on refresh</h1>
       <p class="text-text-secondary text-lg leading-relaxed">
         Deploy React/Vite apps with Git integration and configure SPA rewrites for route safety.
       </p>
     </header>
+    <div class="mb-6 space-y-3 break-words">
+      <p>If your app has a /settings route, open it from the menu and paste its URL into a new tab. Both views should match and the address should survive a refresh. Verify that a real JS asset returns JavaScript in Network.</p>
+      <a class="inline-block text-primary underline" href="/en/fix/spa-404/">Diagnose a 404 that only happens on refresh</a>
+    </div>
 
     <section class="mb-10">
       <Callout client:load locale="en" variant="tip" title="TL;DR">
@@ -60,10 +65,10 @@ Publish directory: dist`}
           client:load
           locale="en"
           filename="public/_redirects"
-          code={`/*    /index.html   200`}
+          code={`/settings    /index.html   200`}
         />
         <Callout client:load locale="en" variant="info" title="Why this matters">
-          <p class="text-sm">Prevents 404 when users directly open client-side routes.</p>
+          <p class="text-sm">This example serves the app for /settings. Add rules for your own client routes and keep a real 404 for unknown files.</p>
         </Callout>
       </section>
 

@@ -15,8 +15,8 @@ export interface CompletionSnapshot {
 }
 
 export function localizeChallengePath(path: string, locale: 'ko' | 'en'): string {
-  if (locale === 'ko' || path.startsWith('/en/')) return path;
-  return `/en${path}`;
+  const prefix = locale === 'en' && !path.startsWith('/en/') ? '/en' : '';
+  return prefix + (path.endsWith('/') ? path : path + '/');
 }
 
 export function readCompletionSnapshot(tracks: ChallengeTracks = getChallengeTracks()): CompletionSnapshot {

@@ -32,8 +32,9 @@ const faqStructuredData = {
 
 <DocsLayout
   lang="en"
-  title="Fixing CORS Errors"
-  description="How to fix Access to XMLHttpRequest blocked by CORS policy error"
+  title="Fix a CORS error when the API returns 200"
+  description="Compare the request origin with Access-Control-Allow-Origin, check the port and verify that your script can read the response."
+  modified="2026-12-17"
   currentPath="/fix/cors"
   structuredData={[faqStructuredData]}
 >
@@ -52,14 +53,16 @@ const faqStructuredData = {
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-error/10 text-error text-xs font-bold mb-4">
         Common Error
       </div>
-      <h1 class="text-3xl md:text-4xl font-black text-white mb-4">
-        Fixing CORS Errors
-      </h1>
+      <h1 class="text-3xl md:text-4xl font-black text-white mb-4">Fix a CORS error when the API returns 200</h1>
       <p class="text-text-secondary text-lg leading-relaxed">
         Getting "Access to XMLHttpRequest blocked by CORS policy"?
         This is a common issue when your frontend and backend are on different domains.
       </p>
     </header>
+    <div class="mb-6 space-y-3 break-words">
+      <p>Suppose your page runs at http://localhost:3000 and the API allows only http://localhost:5173. The ports differ. You can see 200 in Network while JavaScript cannot read the body. Compare Origin with Access-Control-Allow-Origin, allow the trusted page origin and try the same request again.</p>
+      <a class="inline-block text-primary underline" href="/en/map/cors-basics/">How browsers compare origins</a>
+    </div>
 
     <a data-mission-return href="/en/path/mission/#mission-connect" class="mb-6 inline-block rounded-lg border border-primary/40 px-4 py-3 font-bold text-primary">
       ← Resume Day 6 checkpoints
