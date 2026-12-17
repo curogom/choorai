@@ -69,23 +69,22 @@ const faqStructuredData = {
     <section class="mb-8">
       <Callout client:load locale="en" variant="tip" title="TL;DR">
         <p class="mt-2">
-          Set the <code class="bg-surface px-1 rounded">Access-Control-Allow-Origin</code> header on your backend server.
-          Use <code class="bg-surface px-1 rounded">*</code> during development and specify the actual domain in production.
+          Allow the frontend origin (scheme, host and port) on the server. Requests with cookies require an explicit origin even in development.
         </p>
       </Callout>
     </section>
 
     <GuidePractice lang="en" topic="cors" />
+    <p class="my-6 text-text-secondary">For a rejected preflight see <a class="text-primary underline" href="/en/fix/preflight-405/">OPTIONS 405</a>. If your script can read an access error, check <a class="text-primary underline" href="/en/fix/http-401-403/">401 vs 403</a>.</p>
 
     <!-- Error card -->
     <section class="mb-8 space-y-6">
       <ErrorCard locale="en"
         client:load
         errorMessage="Access to XMLHttpRequest at 'http://api.example.com' from origin 'http://localhost:3000' has been blocked by CORS policy"
-        errorCode="403"
         severity="critical"
         cause="The frontend (localhost:3000) sent a request to a backend on a different domain (api.example.com), but the backend did not allow this request."
-        solutionCode="Access-Control-Allow-Origin: https://your-frontend.com"
+        solutionCode="Access-Control-Allow-Origin: http://localhost:3000"
         aiPrompt="I'm getting a CORS error. My frontend is localhost:3000 and my backend is FastAPI. How do I fix it?"
       />
     </section>
@@ -113,11 +112,11 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:3000",      # Development
-        "https://your-domain.com",    # Production
+        "https://app.example.com",    # Production
     ],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", "Authorization"],
 )`}
         />
       </section>
@@ -140,8 +139,10 @@ const app = express();
 app.use(cors({
   origin: [
     'http://localhost:3000',
-    'https://your-domain.com'
+    'https://app.example.com'
   ],
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true
 }));`}
         />
@@ -164,12 +165,12 @@ app.use(cors({
           <li>Restart your backend server</li>
           <li>Open browser DevTools (F12) → Network tab</li>
           <li>Send the request again and check the Response Headers</li>
-          <li>If the <code class="bg-surface px-1 rounded">Access-Control-Allow-Origin</code> header is present, success!</li>
+          <li>Confirm that the origin is allowed and JavaScript can read the expected status and body of the actual response.</li>
         </ol>
       </section>
     </article>
 
-    <TroubleshootingTemplate topic="cors" lang="en" />
+    <TroubleshootingTemplate questions={faqStructuredData.mainEntity} topic="cors" lang="en" />
 
     <!-- Related docs -->
     <section class="mt-12 pt-8 border-t border-border">

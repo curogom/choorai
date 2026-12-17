@@ -68,23 +68,22 @@ const faqStructuredData = {
     <section class="mb-8">
       <Callout client:load variant="tip" title="TL;DR (핵심 요약)">
         <p class="mt-2">
-          백엔드 서버에서 <code class="bg-surface px-1 rounded">Access-Control-Allow-Origin</code> 헤더를 설정하세요.
-          개발 중에는 <code class="bg-surface px-1 rounded">*</code>로, 프로덕션에서는 실제 도메인을 지정하세요.
+          프론트엔드의 Origin(프로토콜·호스트·포트)을 서버 허용 목록에 등록하세요. 쿠키를 보낼 때는 개발 중에도 *를 쓸 수 없습니다.
         </p>
       </Callout>
     </section>
 
     <GuidePractice lang="ko" topic="cors" />
+    <p class="my-6 text-text-secondary">사전 요청이 거절되면 <a class="text-primary underline" href="/fix/preflight-405/">OPTIONS 405</a>, 스크립트에서 상태를 읽을 수 있지만 접근이 거절되면 <a class="text-primary underline" href="/fix/http-401-403/">401과 403</a>을 확인하세요.</p>
 
     <!-- 에러 카드 -->
     <section class="mb-8 space-y-6">
       <ErrorCard
         client:load
         errorMessage="Access to XMLHttpRequest at 'http://api.example.com' from origin 'http://localhost:3000' has been blocked by CORS policy"
-        errorCode="403"
         severity="critical"
         cause="프론트엔드(localhost:3000)가 다른 도메인의 백엔드(api.example.com)에 요청을 보냈지만, 백엔드가 이 요청을 허용하지 않았습니다."
-        solutionCode="Access-Control-Allow-Origin: https://your-frontend.com"
+        solutionCode="Access-Control-Allow-Origin: http://localhost:3000"
         aiPrompt="CORS 에러가 발생했어. 프론트엔드는 localhost:3000이고 백엔드는 FastAPI야. 어떻게 해결해?"
       />
     </section>
@@ -112,11 +111,11 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:3000",      # 개발 환경
-        "https://your-domain.com",    # 프로덕션
+        "https://app.example.com",    # 프로덕션
     ],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", "Authorization"],
 )`}
         />
       </section>
@@ -139,8 +138,10 @@ const app = express();
 app.use(cors({
   origin: [
     'http://localhost:3000',
-    'https://your-domain.com'
+    'https://app.example.com'
   ],
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true
 }));`}
         />
@@ -163,12 +164,12 @@ app.use(cors({
           <li>백엔드 서버를 재시작합니다</li>
           <li>브라우저 개발자 도구(F12) → Network 탭을 엽니다</li>
           <li>요청을 다시 보내고 Response Headers를 확인합니다</li>
-          <li><code class="bg-surface px-1 rounded">Access-Control-Allow-Origin</code> 헤더가 있으면 성공!</li>
+          <li>Origin이 허용되었는지 확인하고 실제 요청의 상태와 본문을 JavaScript에서 예상대로 읽어야 성공입니다.</li>
         </ol>
       </section>
     </article>
 
-    <TroubleshootingTemplate topic="cors" />
+    <TroubleshootingTemplate questions={faqStructuredData.mainEntity} topic="cors" />
 
     <!-- 관련 문서 -->
     <section class="mt-12 pt-8 border-t border-border">

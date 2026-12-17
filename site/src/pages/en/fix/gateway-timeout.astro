@@ -11,10 +11,10 @@ const faqStructuredData = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'Why do 502/504 gateway timeouts happen?',
+      name: 'What is the difference between 502 and 504?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'They happen when a proxy cannot get upstream responses in time or your backend exceeds timeout limits.',
+        text: 'A 502 means the gateway received an invalid response from the upstream server. A 504 means it did not receive a response in time.',
       },
     },
     {
@@ -31,8 +31,8 @@ const faqStructuredData = {
 
 <DocsLayout
   lang="en"
-  title="Fixing 502/504 Gateway Timeouts"
-  description="How to diagnose and resolve 502/504 timeout issues between proxy and backend"
+  title="Fix 502 Bad Gateway and 504 Gateway Timeout"
+  description="A 502 means the gateway received an invalid response from the upstream server. A 504 means it did not receive a response in time."
   currentPath="/fix/gateway-timeout"
   structuredData={[faqStructuredData]}
 >
@@ -42,19 +42,18 @@ const faqStructuredData = {
       <span>/</span>
       <a href="/en/fix" class="hover:text-white transition-colors">Troubleshooting</a>
       <span>/</span>
-      <span class="text-primary font-medium">502/504 Timeout</span>
+      <span class="text-primary font-medium">502 / 504</span>
     </nav>
 
     <header class="mb-8 pb-6 border-b border-border">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-error/10 text-error text-xs font-bold mb-4">
-        Runtime/proxy timeout
+        Gateway errors
       </div>
       <h1 class="text-3xl md:text-4xl font-black text-white mb-4">
-        Fixing 502/504 Gateway Timeouts
+        Fix 502 Bad Gateway and 504 Gateway Timeout
       </h1>
       <p class="text-text-secondary text-lg leading-relaxed">
-        Repeated <code class="bg-surface px-1 rounded">502</code> and <code class="bg-surface px-1 rounded">504</code>
-        usually mean proxy timeout settings and backend processing time are misaligned.
+        A 502 means the gateway received an invalid response from the upstream server. A 504 means it did not receive a response in time.
       </p>
     </header>
     <a data-mission-return class="text-primary" href="/en/path/mission/#mission-recovery-routine">← Resume Day 12</a>
@@ -62,14 +61,21 @@ const faqStructuredData = {
     <section class="mb-8">
       <Callout client:load locale="en" variant="tip" title="TL;DR">
         <p class="mt-2">
-          1) Measure failing endpoint latency
-          2) Compare proxy timeout vs app execution time
-          3) Move long jobs to async processing
+          Match the path and timestamp. For 502 check the connection and response format. For 504 check elapsed time and slow operations.
         </p>
       </Callout>
     </section>
 
     <section class="mb-8 space-y-6">
+      <ErrorCard
+        locale="en"
+        errorMessage="502 Bad Gateway"
+        cause="The gateway could not process the upstream response."
+        solution={[
+          'Compare proxy and app logs at the same time for closed connections or malformed responses.',
+          'Check the target service port and HTTP or HTTPS configuration.',
+        ]}
+      />
       <ErrorCard locale="en"
         client:load
         errorMessage="504 Gateway Timeout"
@@ -91,10 +97,10 @@ const faqStructuredData = {
       <section class="mb-8">
         <CodeBlock locale="en"
           client:load
-          filename="terminal"
-          code={`curl -w "status=%{http_code} total=%{time_total}\n" -o /dev/null -s https://api.example.com/reports
-
-curl -i https://api.example.com/health`}
+          filename="Sample logs"
+          code={`GET /reports 502  upstream closed connection before headers
+GET /reports 504  upstream timed out waiting for headers
+GET /health  200  OK`}
         />
       </section>
 
@@ -119,7 +125,7 @@ curl -i https://api.example.com/health`}
       </section>
     </article>
 
-    <TroubleshootingTemplate topic="gateway-timeout" lang="en" />
+    <TroubleshootingTemplate questions={faqStructuredData.mainEntity} topic="gateway-timeout" lang="en" />
 
     <section class="mt-12 pt-8 border-t border-border">
       <h3 class="text-lg font-bold text-white mb-4">Related Articles</h3>

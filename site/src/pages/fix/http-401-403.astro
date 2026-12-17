@@ -1,0 +1,61 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ErrorCard from '../../components/ErrorCard';
+import TroubleshootingTemplate from '../../components/TroubleshootingTemplate.astro';
+---
+
+<DocsLayout
+  lang="ko"
+  title="401 Unauthorized와 403 Forbidden 차이와 해결 방법"
+  description="401이면 로그인 상태를, 403이면 요청한 작업에 필요한 권한과 정책을 확인하세요. 같은 요청으로 해결 여부를 검증합니다."
+  currentPath="/fix/http-401-403"
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 break-words">
+    <a href="/fix/" class="text-primary">← 트러블슈팅</a>
+    <header class="my-6">
+      <h1 class="text-3xl md:text-4xl font-black text-white mb-4">401 Unauthorized와 403 Forbidden 차이와 해결 방법</h1>
+      <p class="text-text-secondary text-lg">401이면 로그인 상태를, 403이면 요청한 작업에 필요한 권한과 정책을 확인하세요. 같은 요청으로 해결 여부를 검증합니다.</p>
+    </header>
+
+    <section class="space-y-6">
+      <ErrorCard
+        locale="ko"
+        errorMessage="401 Unauthorized"
+        cause="서버가 이 요청에서 유효한 인증 정보를 확인하지 못했습니다."
+        solution={[
+          'Network에서 실패한 요청과 WWW-Authenticate 응답 헤더의 인증 방식을 확인합니다.',
+          '앱의 정상 로그인 화면에서 테스트 계정으로 다시 로그인하고 같은 조회를 시도합니다.',
+          '다시 401이면 세션 만료와 쿠키 전송 여부를 확인합니다. 토큰이나 쿠키 값은 공유하지 마세요.',
+        ]}
+      />
+      <ErrorCard
+        locale="ko"
+        errorMessage="403 Forbidden"
+        cause="서버가 요청을 이해했지만 접근을 거부했습니다. 다시 로그인해도 정책은 바뀌지 않습니다."
+        solution={[
+          '요청한 작업과 대상이 테스트 계정의 역할과 소유 범위에 맞는지 확인합니다.',
+          '허용된 조회도 거절된다면 담당자에게 경로와 시각을 알려 정책을 확인합니다. 권한 검사는 유지합니다.',
+        ]}
+      />
+    </section>
+
+    <section class="my-8 space-y-3">
+      <h2 class="text-2xl font-bold text-white">예시로 확인하기</h2>
+      <p>예제 앱에서는 로그인한 회원이 자신의 메모만 읽을 수 있습니다. 관리자 메뉴는 관리자만 볼 수 있습니다.</p>
+      <pre class="whitespace-pre-wrap [overflow-wrap:anywhere] text-sm p-4 bg-surface rounded-lg"><code>GET /api/notes   → 401 (로그인 전)
+GET /api/notes   → 200 (회원)
+GET /api/admin   → 403 (회원)</code></pre>
+      <details id="diagnosis" class="p-4 border border-border rounded-lg">
+        <summary class="text-primary cursor-pointer">회원에게 마지막 403이 나오면 고쳐야 할까요?</summary>
+        <p class="mt-3">이 예시에서는 정상입니다. 본인 메모가 보이고 관리자 정보는 보호되어야 합니다.</p>
+      </details>
+    </section>
+
+    <TroubleshootingTemplate topic="http-401-403" lang="ko" />
+    <nav class="mt-8 flex flex-wrap gap-4 text-primary" aria-label="관련 가이드">
+      <a href="/map/auth-basics/">인증과 권한 기초</a>
+      <a href="/fix/auth-cookie/">로그인 쿠키가 사라질 때</a>
+      <a href="/fix/cors/">CORS</a>
+    </nav>
+  </div>
+</DocsLayout>

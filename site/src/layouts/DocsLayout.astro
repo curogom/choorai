@@ -30,8 +30,8 @@ const docsVersion = `v${packageJson.version}`;
 // `currentPath` is stored without locale (e.g. `/map/frontend`). Sidebar hrefs are localized (e.g. `/en/map/frontend`),
 // so compare using a localized version to keep active highlighting correct.
 const currentPathLocalized = currentPath ? lp(currentPath) : undefined;
-const localizedDocPath = currentPath ? lp(currentPath) : Astro.url.pathname;
-const absoluteDocUrl = `https://choorai.com${localizedDocPath}`;
+// Match the rendered canonical URL, including the locale and trailing slash.
+const absoluteDocUrl = `https://choorai.com${Astro.url.pathname}`;
 const absoluteHomeUrl = `https://choorai.com${lp('/')}`;
 const inLanguage = lang === 'en' ? 'en-US' : 'ko-KR';
 const docsSourceRoot = path.join(fileURLToPath(new URL('..', import.meta.url)), 'pages');

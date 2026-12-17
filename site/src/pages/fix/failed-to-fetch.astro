@@ -32,7 +32,7 @@ const faqStructuredData = {
 
 <DocsLayout
   title="Failed to fetch 에러 해결하기"
-  description="TypeError: Failed to fetch 에러 해결 방법"
+  description="Failed to fetch 뜻과 해결 순서. 브라우저에서 URL, CORS, HTTPS를 확인하고 HTTP 오류와 구분합니다."
   currentPath="/fix/failed-to-fetch"
   structuredData={[faqStructuredData]}
 >
@@ -53,8 +53,7 @@ const faqStructuredData = {
         Failed to fetch 에러 해결하기
       </h1>
       <p class="text-text-secondary text-lg leading-relaxed">
-        <code class="bg-surface px-1 rounded">TypeError: Failed to fetch</code>는 원인이 하나가 아닙니다.
-        URL, CORS, HTTPS, DNS를 순서대로 분리해서 확인해야 빠르게 해결됩니다.
+        <code>TypeError: Failed to fetch</code>는 브라우저가 스크립트에 응답을 전달하지 못했다는 뜻입니다. 서버에 요청이 도착해도 CORS로 응답이 차단될 수 있습니다.
       </p>
     </header>
 
@@ -69,6 +68,7 @@ const faqStructuredData = {
     </section>
 
     <GuidePractice lang="ko" topic="fetch" />
+    <p class="my-6 text-text-secondary">fetch는 HTTP 오류만으로 실패하지 않습니다. response.status를 읽을 수 있다면 <a class="text-primary underline" href="/fix/http-401-403/">401·403 인증과 권한</a> 또는 <a class="text-primary underline" href="/fix/gateway-timeout/">502·504 게이트웨이 오류</a>를 확인하세요. 콘솔에 CORS 차단이 보이면 <a class="text-primary underline" href="/fix/cors/">CORS 설정</a>부터 확인하세요.</p>
 
     <section class="mb-8 space-y-6">
       <ErrorCard
@@ -99,10 +99,11 @@ if (!apiUrl) {
   throw new Error('VITE_API_URL is missing');
 }
 
-const response = await fetch(apiUrl + '/health', {
-  method: 'GET',
-  credentials: 'include',
-});`}
+const response = await fetch(apiUrl + '/health');
+if (!response.ok) {
+  throw new Error('HTTP ' + response.status);
+}
+console.log(await response.text());`}
         />
       </section>
 
@@ -132,7 +133,7 @@ https://app.example.com -> https://api.example.com`}
       </section>
     </article>
 
-    <TroubleshootingTemplate topic="failed-to-fetch" />
+    <TroubleshootingTemplate questions={faqStructuredData.mainEntity} topic="failed-to-fetch" />
 
     <section class="mt-12 pt-8 border-t border-border">
       <h3 class="text-lg font-bold text-white mb-4">관련 문서</h3>

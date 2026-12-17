@@ -2,6 +2,8 @@
 import type { Lang } from '../i18n/ui';
 
 type Topic =
+  | 'http-401-403'
+  | 'npm-install'
   | 'cors'
   | 'env'
   | 'spa-404'
@@ -33,10 +35,46 @@ interface TopicData {
 interface Props {
   topic: Topic;
   lang?: Lang;
+  questions?: { name: string; acceptedAnswer: { text: string } }[];
 }
 
 const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
   ko: {
+    'http-401-403': {
+      prerequisites: [
+        '테스트 계정과 허용된 조회 경로를 준비합니다.',
+        '개발자 도구의 Network에서 상태 코드를 확인합니다.',
+      ],
+      validation: [
+        '로그인한 테스트 계정에서 허용된 요청은 예상 상태와 본문을 반환합니다.',
+        '허용되지 않은 요청은 계속 거부되고 보호된 내용이 노출되지 않습니다.',
+      ],
+      troubleshooting: [
+        '스크립트에서 상태를 읽지 못하면 CORS 메시지와 OPTIONS 응답부터 확인하세요.',
+      ],
+      references: [
+        { label: 'MDN · 401 Unauthorized', href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/401' },
+        { label: 'MDN · 403 Forbidden', href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403' },
+      ],
+    },
+    'npm-install': {
+      prerequisites: [
+        '신뢰하는 npm 프로젝트의 별도 복사본에서만 실행하세요. npm ci는 기존 node_modules를 지웁니다.',
+        'Node와 npm 버전을 프로젝트 및 CI에 맞춥니다.',
+      ],
+      validation: [
+        '두 파일이 일치할 때 복사본에서 npm ci가 종료 코드 0으로 끝납니다.',
+        '설치 뒤 두 파일에 추가 변경이 없고 프로젝트의 테스트나 빌드가 통과합니다.',
+      ],
+      troubleshooting: [
+        '같은 오류가 나면 CI의 npm 설정과 최초 오류를 비교하세요. pnpm이나 Yarn 프로젝트는 해당 도구의 절차를 따르세요.',
+      ],
+      references: [
+        { label: 'npm ci', href: 'https://docs.npmjs.com/cli/v11/commands/npm-ci/' },
+        { label: 'npm · peerDependencies', href: 'https://docs.npmjs.com/cli/v11/configuring-npm/package-json/' },
+        { label: 'npm · legacy-peer-deps', href: 'https://docs.npmjs.com/cli/v11/using-npm/config/' },
+      ],
+    },
     cors: {
       prerequisites: [
         '프론트엔드 URL과 백엔드 URL을 정확히 확인할 수 있어야 합니다.',
@@ -44,17 +82,17 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
         '브라우저 개발자 도구 Network 탭을 열 수 있어야 합니다.',
       ],
       validation: [
-        'OPTIONS preflight 요청이 200 또는 204로 응답됩니다.',
-        '응답 헤더에 Access-Control-Allow-Origin이 정확한 도메인으로 포함됩니다.',
-        'credentials를 쓰는 경우 Access-Control-Allow-Credentials=true이며 origin에 *를 쓰지 않습니다.',
+        '사전 요청이 필요한 경우 OPTIONS가 2xx로 응답하고 요청 메서드와 헤더가 허용됩니다.',
+        '쿠키를 포함할 때는 정확한 Origin과 Access-Control-Allow-Credentials 값 true를 확인합니다.',
+        '브라우저의 JavaScript에서 실제 요청의 예상 상태와 본문을 읽습니다.',
       ],
       troubleshooting: [
         'Nginx/Cloudflare 같은 프록시 계층이 CORS 헤더를 덮어쓰는지 확인하세요.',
-        'origin 문자열의 프로토콜(http/https), 포트, 끝 슬래시가 일치하는지 확인하세요.',
+        'Origin에는 프로토콜, 호스트와 포트만 포함하며 경로나 끝 슬래시는 넣지 않습니다.',
         '브라우저 캐시를 비우고 강력 새로고침 후 다시 확인하세요.',
       ],
       references: [
-        { label: 'MDN - CORS', href: 'https://developer.mozilla.org/docs/Web/HTTP/CORS' },
+        { label: 'MDN - CORS', href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS' },
         { label: 'FastAPI - CORS Middleware', href: 'https://fastapi.tiangolo.com/tutorial/cors/' },
         { label: 'Express - cors middleware', href: 'https://expressjs.com/en/resources/middleware/cors.html' },
       ],
@@ -142,7 +180,7 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
         'allow_origins에 * 와 allow_credentials=true를 동시에 쓰지 않았는지 확인하세요.',
       ],
       references: [
-        { label: 'MDN - Set-Cookie', href: 'https://developer.mozilla.org/docs/Web/HTTP/Headers/Set-Cookie' },
+        { label: 'MDN - Set-Cookie', href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie' },
         { label: 'MDN - Request.credentials', href: 'https://developer.mozilla.org/docs/Web/API/Request/credentials' },
         { label: 'FastAPI - Response Cookies', href: 'https://fastapi.tiangolo.com/advanced/response-cookies/' },
       ],
@@ -208,9 +246,9 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
         'CORS 프리플라이트 실패 시 서버 OPTIONS 핸들링을 먼저 확인하세요.',
       ],
       references: [
-        { label: 'MDN - Fetch API', href: 'https://developer.mozilla.org/docs/Web/API/Fetch_API' },
+        { label: 'MDN - Fetch API', href: 'https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch' },
         { label: 'MDN - Mixed content', href: 'https://developer.mozilla.org/docs/Web/Security/Mixed_content' },
-        { label: 'MDN - CORS', href: 'https://developer.mozilla.org/docs/Web/HTTP/CORS' },
+        { label: 'MDN - CORS', href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS' },
       ],
     },
     'node-version': {
@@ -286,9 +324,8 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
         '백엔드 타임아웃 설정 값을 점검할 수 있어야 합니다.',
       ],
       validation: [
-        '문제 구간 요청이 502/504 대신 2xx/4xx로 안정적으로 응답합니다.',
-        '프록시와 앱 서버 타임아웃 값이 일관되게 설정됩니다.',
-        '장시간 처리 작업이 비동기 큐 또는 백그라운드 작업으로 분리됩니다.',
+        '문제가 난 조회 경로에서 예상한 상태와 본문을 다시 확인합니다. /health만으로 판단하지 않습니다.',
+        '같은 조건에서 반복했을 때 정상 응답이 제한 시간 안에 도착합니다.',
       ],
       troubleshooting: [
         '업스트림 서버가 느린 쿼리로 지연되는지 APM/로그로 확인하세요.',
@@ -296,8 +333,8 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
         '동기 처리 대신 작업 큐/웹훅 콜백 모델로 전환을 고려하세요.',
       ],
       references: [
-        { label: 'MDN - 502 Bad Gateway', href: 'https://developer.mozilla.org/docs/Web/HTTP/Status/502' },
-        { label: 'MDN - 504 Gateway Timeout', href: 'https://developer.mozilla.org/docs/Web/HTTP/Status/504' },
+        { label: 'MDN - 502 Bad Gateway', href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/502' },
+        { label: 'MDN - 504 Gateway Timeout', href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/504' },
         { label: 'Nginx proxy timeout directives', href: 'https://nginx.org/en/docs/http/ngx_http_proxy_module.html' },
       ],
     },
@@ -341,7 +378,7 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
       ],
       references: [
         { label: 'MDN - Preflight request', href: 'https://developer.mozilla.org/docs/Glossary/Preflight_request' },
-        { label: 'MDN - CORS', href: 'https://developer.mozilla.org/docs/Web/HTTP/CORS' },
+        { label: 'MDN - CORS', href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS' },
         { label: 'FastAPI - CORS', href: 'https://fastapi.tiangolo.com/tutorial/cors/' },
       ],
     },
@@ -369,6 +406,41 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
     },
   },
   en: {
+    'http-401-403': {
+      prerequisites: [
+        'Prepare a test account and a permitted read endpoint.',
+        'Check the status in the Network panel of developer tools.',
+      ],
+      validation: [
+        'An allowed request returns the expected status and body for the signed-in test user.',
+        'A restricted request stays blocked and returns no protected content.',
+      ],
+      troubleshooting: [
+        'If JavaScript cannot read the status, check CORS messages and any OPTIONS response.',
+      ],
+      references: [
+        { label: 'MDN · 401 Unauthorized', href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/401' },
+        { label: 'MDN · 403 Forbidden', href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403' },
+      ],
+    },
+    'npm-install': {
+      prerequisites: [
+        'Use a fresh copy of a trusted npm project. npm ci removes existing node_modules.',
+        'Match Node and npm versions to the project and CI.',
+      ],
+      validation: [
+        'With matching files, npm ci exits with code 0 in the copy.',
+        'Installation leaves both files unchanged and project tests or the build pass.',
+      ],
+      troubleshooting: [
+        'Compare the first error and npm settings with CI. For pnpm or Yarn, use that project’s install instructions.',
+      ],
+      references: [
+        { label: 'npm ci', href: 'https://docs.npmjs.com/cli/v11/commands/npm-ci/' },
+        { label: 'npm · peerDependencies', href: 'https://docs.npmjs.com/cli/v11/configuring-npm/package-json/' },
+        { label: 'npm · legacy-peer-deps', href: 'https://docs.npmjs.com/cli/v11/using-npm/config/' },
+      ],
+    },
     cors: {
       prerequisites: [
         'You can identify exact frontend and backend URLs.',
@@ -376,17 +448,17 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
         'You can inspect requests in browser DevTools Network tab.',
       ],
       validation: [
-        'OPTIONS preflight returns 200 or 204.',
-        'Access-Control-Allow-Origin is present with the exact origin.',
-        'If credentials are enabled, Access-Control-Allow-Credentials=true and origin is not *.',
+        'When preflight is required, OPTIONS returns 2xx and permits the requested method and headers.',
+        'For credentialed requests, check the exact allowed origin and Access-Control-Allow-Credentials set to true.',
+        'Browser JavaScript can read the expected status and body of the actual request.',
       ],
       troubleshooting: [
         'Check whether reverse proxies (Nginx/Cloudflare) overwrite CORS headers.',
-        'Verify protocol/port/trailing-slash consistency in origin matching.',
+        'Match scheme, host and port without a path or trailing slash.',
         'Clear browser cache and re-test with hard refresh.',
       ],
       references: [
-        { label: 'MDN - CORS', href: 'https://developer.mozilla.org/docs/Web/HTTP/CORS' },
+        { label: 'MDN - CORS', href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS' },
         { label: 'FastAPI - CORS Middleware', href: 'https://fastapi.tiangolo.com/tutorial/cors/' },
         { label: 'Express - cors middleware', href: 'https://expressjs.com/en/resources/middleware/cors.html' },
       ],
@@ -474,7 +546,7 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
         'Do not combine allow_origins=* with allow_credentials=true.',
       ],
       references: [
-        { label: 'MDN - Set-Cookie', href: 'https://developer.mozilla.org/docs/Web/HTTP/Headers/Set-Cookie' },
+        { label: 'MDN - Set-Cookie', href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie' },
         { label: 'MDN - Request.credentials', href: 'https://developer.mozilla.org/docs/Web/API/Request/credentials' },
         { label: 'FastAPI - Response Cookies', href: 'https://fastapi.tiangolo.com/advanced/response-cookies/' },
       ],
@@ -540,9 +612,9 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
         'If preflight fails, validate OPTIONS handling first.',
       ],
       references: [
-        { label: 'MDN - Fetch API', href: 'https://developer.mozilla.org/docs/Web/API/Fetch_API' },
+        { label: 'MDN - Fetch API', href: 'https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch' },
         { label: 'MDN - Mixed content', href: 'https://developer.mozilla.org/docs/Web/Security/Mixed_content' },
-        { label: 'MDN - CORS', href: 'https://developer.mozilla.org/docs/Web/HTTP/CORS' },
+        { label: 'MDN - CORS', href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS' },
       ],
     },
     'node-version': {
@@ -618,9 +690,8 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
         'You can review timeout settings across proxy and app runtime.',
       ],
       validation: [
-        'Affected requests return stable 2xx/4xx instead of 502/504.',
-        'Timeout values are aligned across proxy and upstream services.',
-        'Long-running tasks are moved to async jobs or background workers.',
+        'Verify the intended status and body on the affected read endpoint. A successful /health alone is insufficient.',
+        'Repeat the same read and verify a valid response within the deadline.',
       ],
       troubleshooting: [
         'Check slow queries or blocking upstream handlers in logs/APM.',
@@ -628,8 +699,8 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
         'Consider queue + callback/webhook patterns for long operations.',
       ],
       references: [
-        { label: 'MDN - 502 Bad Gateway', href: 'https://developer.mozilla.org/docs/Web/HTTP/Status/502' },
-        { label: 'MDN - 504 Gateway Timeout', href: 'https://developer.mozilla.org/docs/Web/HTTP/Status/504' },
+        { label: 'MDN - 502 Bad Gateway', href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/502' },
+        { label: 'MDN - 504 Gateway Timeout', href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/504' },
         { label: 'Nginx proxy timeout directives', href: 'https://nginx.org/en/docs/http/ngx_http_proxy_module.html' },
       ],
     },
@@ -673,7 +744,7 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
       ],
       references: [
         { label: 'MDN - Preflight request', href: 'https://developer.mozilla.org/docs/Glossary/Preflight_request' },
-        { label: 'MDN - CORS', href: 'https://developer.mozilla.org/docs/Web/HTTP/CORS' },
+        { label: 'MDN - CORS', href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS' },
         { label: 'FastAPI - CORS', href: 'https://fastapi.tiangolo.com/tutorial/cors/' },
       ],
     },
@@ -704,10 +775,10 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
 
 const LABELS = {
   ko: {
-    prerequisites: 'Prerequisites',
-    validation: 'Validation',
-    troubleshooting: 'Troubleshooting',
-    references: 'References',
+    prerequisites: '사전 준비',
+    validation: '해결 검증',
+    troubleshooting: '문제가 계속될 때',
+    references: '참고 문서',
   },
   en: {
     prerequisites: 'Prerequisites',
@@ -717,13 +788,24 @@ const LABELS = {
   },
 } as const;
 
-const { topic, lang = 'ko' } = Astro.props;
+const { topic, lang = 'ko', questions } = Astro.props;
 const locale = lang === 'en' ? 'en' : 'ko';
 const section = CONTENT[locale][topic];
 const labels = LABELS[locale];
 ---
 
 <section class="mt-10 space-y-8">
+  {questions && (
+    <section class="space-y-3">
+      <h2 class="text-2xl font-bold text-white">{locale === 'en' ? 'Common questions' : '자주 묻는 질문'}</h2>
+      {questions.map(({ name, acceptedAnswer }) => (
+        <details class="rounded-lg border border-border p-4">
+          <summary class="cursor-pointer text-primary">{name}</summary>
+          <p class="mt-2 text-text-secondary">{acceptedAnswer.text}</p>
+        </details>
+      ))}
+    </section>
+  )}
   <section>
     <h2 class="text-2xl font-bold text-white mb-4">{labels.prerequisites}</h2>
     <ul class="list-disc list-inside text-text-secondary space-y-2">

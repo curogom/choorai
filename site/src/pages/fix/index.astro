@@ -13,7 +13,7 @@ const issues = [
     title: 'CORS 에러',
     description: '백엔드 API 호출 시 "has been blocked by CORS policy" 에러',
     category: '배포',
-    symptoms: ['CORS', 'blocked', 'cross-origin', 'preflight'],
+    symptoms: ['CORS', 'blocked', 'cross-origin', 'preflight', 'CORS 오류'],
     href: '/fix/cors',
     frequency: 'high',
   },
@@ -21,7 +21,7 @@ const issues = [
     id: 'spa-404',
     title: 'SPA 404 에러',
     description: '새로고침하면 404 Not Found가 뜨는 문제',
-    category: '배포',
+    category: '라우팅',
     symptoms: ['404', 'refresh', 'route', 'SPA', 'history'],
     href: '/fix/spa-404',
     frequency: 'high',
@@ -33,6 +33,24 @@ const issues = [
     category: '환경변수',
     symptoms: ['env', 'undefined', 'environment', 'VITE_', 'process.env'],
     href: '/fix/env',
+    frequency: 'medium',
+  },
+  {
+    id: 'http-401-403',
+    title: '401과 403 차이',
+    description: '401 Unauthorized와 403 Forbidden의 원인과 확인 방법',
+    category: '인증',
+    symptoms: ['401', '403', 'HTTP', '401 403', '401 vs 403', '401 403 차이', '인증 오류', '권한 오류'],
+    href: '/fix/http-401-403',
+    frequency: 'medium',
+  },
+  {
+    id: 'npm-install',
+    title: 'npm 설치 오류',
+    description: 'npm install 오류와 npm ci 잠금 파일 불일치 해결',
+    category: '빌드',
+    symptoms: ['npm install', 'ERESOLVE', 'npm ci', 'peerDependencies', 'EUSAGE', 'package-lock.json', 'unable to resolve dependency tree', 'npm 설치 에러', 'npm install 에러', '의존성 충돌'],
+    href: '/fix/npm-install',
     frequency: 'medium',
   },
   {
@@ -76,7 +94,7 @@ const issues = [
     title: 'Failed to fetch',
     description: '브라우저에서 TypeError: Failed to fetch가 발생하는 문제',
     category: '네트워크',
-    symptoms: ['fetch', 'network', 'CORS', 'mixed content', 'API URL'],
+    symptoms: ['fetch', 'network', 'CORS', 'mixed content', 'API URL', 'failed to fatch', 'failed to fetch 뜻', 'failed to fetch 해결', 'failed to fetch 오류'],
     href: '/fix/failed-to-fetch',
     frequency: 'medium',
   },
@@ -109,8 +127,8 @@ const issues = [
   },
   {
     id: 'gateway-timeout',
-    title: '502/504 Gateway Timeout',
-    description: '프록시-백엔드 구간 지연으로 502/504가 발생하는 문제',
+    title: '502 Bad Gateway / 504 Gateway Timeout',
+    description: '잘못된 응답과 응답 시간 초과 구분하기',
     category: '네트워크',
     symptoms: ['502', '504', 'timeout', 'gateway', 'upstream'],
     href: '/fix/gateway-timeout',
@@ -149,8 +167,8 @@ const categories = ['전체', '배포', '인증', '환경변수', '빌드', '라
 ---
 
 <DocsLayout
-  title="Fix - 트러블슈팅"
-  description="에러 메시지나 증상을 검색해서 해결책을 찾아보세요"
+  title="웹 개발 오류 해결 가이드 · 에러 메시지 검색"
+  description="Failed to fetch, CORS, HTTP 상태 코드와 npm 설치 오류를 검색하고 증상에 맞는 해결 방법을 확인하세요."
   currentPath="/fix"
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8">

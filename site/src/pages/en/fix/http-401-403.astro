@@ -1,0 +1,61 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import ErrorCard from '../../../components/ErrorCard';
+import TroubleshootingTemplate from '../../../components/TroubleshootingTemplate.astro';
+---
+
+<DocsLayout
+  lang="en"
+  title="401 Unauthorized vs 403 Forbidden and how to fix them"
+  description="Check sign-in for 401 and access policy for 403. Verify an allowed request and a denied request using test data."
+  currentPath="/fix/http-401-403"
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 break-words">
+    <a href="/en/fix/" class="text-primary">← Troubleshooting</a>
+    <header class="my-6">
+      <h1 class="text-3xl md:text-4xl font-black text-white mb-4">401 Unauthorized vs 403 Forbidden and how to fix them</h1>
+      <p class="text-text-secondary text-lg">Check sign-in for 401 and access policy for 403. Verify an allowed request and a denied request using test data.</p>
+    </header>
+
+    <section class="space-y-6">
+      <ErrorCard
+        locale="en"
+        errorMessage="401 Unauthorized"
+        cause="The server did not receive valid credentials for this request."
+        solution={[
+          'Check the failed request and the authentication scheme in the WWW-Authenticate response header.',
+          'Sign in with your test account through the app and repeat the same read.',
+          'If 401 persists, check session expiry and whether cookies were sent. Keep token and cookie values private.',
+        ]}
+      />
+      <ErrorCard
+        locale="en"
+        errorMessage="403 Forbidden"
+        cause="The server understood the request but refused access. Signing in again usually leaves the policy unchanged."
+        solution={[
+          'Compare the requested action and resource with the test role and ownership rules.',
+          'If an allowed read fails, ask the maintainer to check the policy using the route and time. Keep permission checks enabled.',
+        ]}
+      />
+    </section>
+
+    <section class="my-8 space-y-3">
+      <h2 class="text-2xl font-bold text-white">Check your diagnosis</h2>
+      <p>In this example, signed-in members can read their own notes. Only administrators can view the admin menu.</p>
+      <pre class="whitespace-pre-wrap [overflow-wrap:anywhere] text-sm p-4 bg-surface rounded-lg"><code>GET /api/notes   → 401 (signed out)
+GET /api/notes   → 200 (member)
+GET /api/admin   → 403 (member)</code></pre>
+      <details id="diagnosis" class="p-4 border border-border rounded-lg">
+        <summary class="text-primary cursor-pointer">Should you fix the last 403 for a member?</summary>
+        <p class="mt-3">This is expected. The member should see their notes while admin data stays private.</p>
+      </details>
+    </section>
+
+    <TroubleshootingTemplate topic="http-401-403" lang="en" />
+    <nav class="mt-8 flex flex-wrap gap-4 text-primary" aria-label="Related guides">
+      <a href="/en/map/auth-basics/">Authentication basics</a>
+      <a href="/en/fix/auth-cookie/">Missing session cookies</a>
+      <a href="/en/fix/cors/">CORS</a>
+    </nav>
+  </div>
+</DocsLayout>
