@@ -1,0 +1,65 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import ErrorCard from '../../../components/ErrorCard';
+import TroubleshootingTemplate from '../../../components/TroubleshootingTemplate.astro';
+---
+
+<DocsLayout
+  lang="en"
+  title="Fix npm install ERESOLVE and npm ci lockfile mismatches"
+  description="Read the first npm error, compare peer dependency ranges and check package-lock.json safely in a fresh copy."
+  currentPath="/fix/npm-install"
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 break-words">
+    <a href="/en/fix/" class="text-primary">← Troubleshooting</a>
+    <header class="my-6">
+      <h1 class="text-3xl md:text-4xl font-black text-white mb-4">Fix npm install ERESOLVE and npm ci lockfile mismatches</h1>
+      <p class="text-text-secondary text-lg">Read the first npm error, compare peer dependency ranges and check package-lock.json safely in a fresh copy.</p>
+    </header>
+
+    <section class="space-y-6">
+      <ErrorCard
+        client:load
+        locale="en"
+        errorMessage="npm error code ERESOLVE"
+        cause="npm could not resolve the dependency tree. Locate the two conflicting versions first."
+        solution={[
+          'Read Found for the selected version and peer under Could not resolve dependency for the required range.',
+          'Choose a supported pair with overlapping ranges in a working copy. Avoid masking conflicts with --force or --legacy-peer-deps.',
+        ]}
+      />
+      <ErrorCard
+        client:load
+        locale="en"
+        errorMessage="npm error code EUSAGE"
+        cause="This code covers several usage errors. Follow these steps only if npm ci mentions in sync or a missing lockfile."
+        solution={[
+          'Check the npm project root and compare changes to package.json and package-lock.json.',
+          'For an accidental omission, check both files from the same commit in a fresh folder. For an intentional update, run npm install --package-lock-only in the copy and review the diff.',
+        ]}
+      />
+    </section>
+
+    <section class="my-8 space-y-3">
+      <h2 class="text-2xl font-bold text-white">Check your diagnosis</h2>
+      <p>Read versions in a trusted project copy. The last two lines below are sample output from a fictional project.</p>
+      <pre class="whitespace-pre-wrap [overflow-wrap:anywhere] text-sm p-4 bg-surface rounded-lg"><code>node -v
+npm -v
+npm pkg get dependencies devDependencies
+
+Found: demo-host@2.0.0
+peer demo-host@"^1.0.0" from demo-plugin@1.0.0</code></pre>
+      <details id="diagnosis" class="p-4 border border-border rounded-lg">
+        <summary class="text-primary cursor-pointer">Would deleting the lockfile make these versions compatible?</summary>
+        <p class="mt-3">No. The range ^1.0.0 excludes 2.0.0. Keep the lockfile and check for a plugin version that supports 2.x.</p>
+      </details>
+    </section>
+
+    <TroubleshootingTemplate topic="npm-install" lang="en" />
+    <nav class="mt-8 flex flex-wrap gap-4 text-primary" aria-label="Related guides">
+      <a href="/en/map/package-basics/">Package basics</a>
+      <a href="/en/fix/node-version/">Check Node versions</a>
+      <a href="/en/fix/build-fail/">Build failure after install</a>
+    </nav>
+  </div>
+</DocsLayout>

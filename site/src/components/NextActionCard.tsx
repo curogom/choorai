@@ -19,38 +19,38 @@ interface PathStep {
 function buildStepsKo(frontend: FrontendChoice, backend: BackendChoice): PathStep[] {
   const frontendTitle = frontend === 'vue' ? 'Vue로 UI 만들기' : 'React로 UI 만들기';
   const frontendDesc = frontend === 'vue' ? 'Vite + Vue로 프론트엔드 구축' : 'Vite + React로 프론트엔드 구축';
-  const frontendHref = frontend === 'vue' ? '/start/60min/frontend/vue' : '/start/60min/frontend/react';
+  const frontendHref = frontend === 'vue' ? '/start/60min/frontend/vue/' : '/start/60min/frontend/react/';
 
   const backendTitle = backend === 'hono' ? 'Hono로 API 서버 만들기' : 'FastAPI로 API 서버 만들기';
   const backendDesc = backend === 'hono' ? 'Hono로 백엔드 API 구축' : 'FastAPI로 백엔드 API 구축';
-  const backendHref = backend === 'hono' ? '/start/60min/backend/hono' : '/start/60min/backend/fastapi';
+  const backendHref = backend === 'hono' ? '/start/60min/backend/hono/' : '/start/60min/backend/fastapi/';
 
   return [
-    { id: 'tools', step: 1, title: '도구 준비하기', description: '편집기, Git, Node와 선택한 서버 준비 확인', estimatedTime: '10분', href: '/path/60min' },
+    { id: 'tools', step: 1, title: '도구 준비하기', description: '편집기, Git, Node와 선택한 서버 준비 확인', estimatedTime: '10분', href: '/path/60min/' },
     { id: `frontend-${frontend}`, step: 2, title: frontendTitle, description: frontendDesc, estimatedTime: '15분', href: frontendHref },
     { id: `backend-${backend}`, step: 3, title: backendTitle, description: backendDesc, estimatedTime: '15분', href: backendHref },
-    { id: 'connect', step: 4, title: '프론트-백엔드 연결', description: 'API 연동 및 CORS 설정', estimatedTime: '10분', href: '/start/60min/connect' },
-    { id: 'deploy', step: 5, title: '배포하기', description: 'Cloudflare Pages 화면 공개', estimatedTime: '10분', href: '/start/60min/deploy' },
-    { id: 'complete', step: 6, title: '완료!', description: '체크리스트와 실제 화면을 비교하세요', estimatedTime: '', href: '/start/60min/complete' },
+    { id: 'connect', step: 4, title: '프론트-백엔드 연결', description: 'API 연동 및 CORS 설정', estimatedTime: '10분', href: '/start/60min/connect/' },
+    { id: 'deploy', step: 5, title: '배포하기', description: 'Cloudflare Pages 화면 공개', estimatedTime: '10분', href: '/start/60min/deploy/' },
+    { id: 'complete', step: 6, title: '완료!', description: '체크리스트와 실제 화면을 비교하세요', estimatedTime: '', href: '/start/60min/complete/' },
   ];
 }
 
 function buildStepsEn(frontend: FrontendChoice, backend: BackendChoice): PathStep[] {
   const frontendTitle = frontend === 'vue' ? 'Build UI with Vue' : 'Build UI with React';
   const frontendDesc = frontend === 'vue' ? 'Build frontend with Vite + Vue' : 'Build frontend with Vite + React';
-  const frontendHref = frontend === 'vue' ? '/en/start/60min/frontend/vue' : '/en/start/60min/frontend/react';
+  const frontendHref = frontend === 'vue' ? '/en/start/60min/frontend/vue/' : '/en/start/60min/frontend/react/';
 
   const backendTitle = backend === 'hono' ? 'Build API Server with Hono' : 'Build API Server with FastAPI';
   const backendDesc = backend === 'hono' ? 'Build backend API with Hono' : 'Build backend API with FastAPI';
-  const backendHref = backend === 'hono' ? '/en/start/60min/backend/hono' : '/en/start/60min/backend/fastapi';
+  const backendHref = backend === 'hono' ? '/en/start/60min/backend/hono/' : '/en/start/60min/backend/fastapi/';
 
   return [
-    { id: 'tools', step: 1, title: 'Set Up Tools', description: 'Check tools and the selected runtime', estimatedTime: '10 min', href: '/en/path/60min' },
+    { id: 'tools', step: 1, title: 'Set Up Tools', description: 'Check tools and the selected runtime', estimatedTime: '10 min', href: '/en/path/60min/' },
     { id: `frontend-${frontend}`, step: 2, title: frontendTitle, description: frontendDesc, estimatedTime: '15 min', href: frontendHref },
     { id: `backend-${backend}`, step: 3, title: backendTitle, description: backendDesc, estimatedTime: '15 min', href: backendHref },
-    { id: 'connect', step: 4, title: 'Connect Front & Back', description: 'API integration & CORS setup', estimatedTime: '10 min', href: '/en/start/60min/connect' },
-    { id: 'deploy', step: 5, title: 'Deploy', description: 'Publish the screen on Cloudflare Pages', estimatedTime: '10 min', href: '/en/start/60min/deploy' },
-    { id: 'complete', step: 6, title: 'Done!', description: 'Review your checklist and public screen', estimatedTime: '', href: '/en/start/60min/complete' },
+    { id: 'connect', step: 4, title: 'Connect Front & Back', description: 'API integration & CORS setup', estimatedTime: '10 min', href: '/en/start/60min/connect/' },
+    { id: 'deploy', step: 5, title: 'Deploy', description: 'Publish the screen on Cloudflare Pages', estimatedTime: '10 min', href: '/en/start/60min/deploy/' },
+    { id: 'complete', step: 6, title: 'Done!', description: 'Review your checklist and public screen', estimatedTime: '', href: '/en/start/60min/complete/' },
   ];
 }
 
@@ -65,7 +65,7 @@ const i18n = {
     progressLabel: '60분 완주 진행률',
     start: '시작하기',
     continue: '계속하기',
-    mapHref: '/map',
+    mapHref: '/map/',
     reviewHref: '/start/60min/complete/',
   },
   en: {
@@ -78,7 +78,7 @@ const i18n = {
     progressLabel: '60-min challenge progress',
     start: 'Get Started',
     continue: 'Continue',
-    mapHref: '/en/map',
+    mapHref: '/en/map/',
     reviewHref: '/en/start/60min/complete/',
   },
 };
@@ -93,7 +93,7 @@ export default function NextActionCard({ locale = 'ko', onStartClick }: NextActi
   const steps = locale === 'en'
     ? buildStepsEn(frontendChoice, backendChoice)
     : buildStepsKo(frontendChoice, backendChoice);
-  const PATH_STEPS = steps.map((step, index) => ({ ...step, href: `${locale === 'en' ? '/en' : ''}${getChallengePath({ frontend: frontendChoice, backend: backendChoice })[index]}` }));
+  const PATH_STEPS = steps.map((step, index) => ({ ...step, href: `${locale === 'en' ? '/en' : ''}${getChallengePath({ frontend: frontendChoice, backend: backendChoice })[index]}/` }));
 
   useEffect(() => {
     const update = () => {

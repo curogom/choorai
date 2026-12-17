@@ -22,7 +22,7 @@ const faqStructuredData = {
       name: 'How do I keep cookies across different domains?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Enable credentials include on the client, allow credentials and exact origin on the server, and set cookies with SameSite=None and Secure.',
+        text: 'For cross-origin requests, check the allowed origin and credential settings. Cross-site fetch cookies need SameSite=None and Secure, and browser policy may still block them.',
       },
     },
   ],
@@ -57,6 +57,7 @@ const faqStructuredData = {
         This could be a cookie configuration or CORS-related issue.
       </p>
     </header>
+    <p class="mb-6"><a class="text-primary underline" href="/en/fix/http-401-403/">Still getting 401 or 403 after sending cookies?</a></p>
     <a data-mission-return class="text-primary" href="/en/path/mission/#mission-auth-flow">← Resume Day 9</a>
 
     <section class="mb-8">
@@ -64,7 +65,7 @@ const faqStructuredData = {
         <p class="mt-2">
           1) Set <code class="bg-surface px-1 rounded">credentials: 'include'</code>
           2) Set <code class="bg-surface px-1 rounded">allow_credentials=True</code> in server CORS
-          3) Add <code class="bg-surface px-1 rounded">SameSite=None; Secure</code> attributes to cookies
+          3) Only when cookies are needed for cross-site requests, use <code class="bg-surface px-1 rounded">SameSite=None; Secure</code>
         </p>
       </Callout>
     </section>
@@ -76,14 +77,15 @@ const faqStructuredData = {
         severity="warning"
         cause="Configuration for cookie transmission is missing when the frontend and backend are on different domains."
         solution={[
-          "Frontend: Set credentials: 'include' in fetch/axios",
+          "Frontend: Set credentials: 'include' in fetch",
           "Backend: Set allow_credentials=True in CORS, specify exact domain in allow_origins",
-          "Cookie: Set SameSite=None, Secure=True (HTTPS required)"
+          "For cross-site requests check SameSite=None, Secure and browser cookie policy"
         ]}
         aiPrompt="I implemented login with React and FastAPI, but cookies aren't being saved after login. I've set up CORS."
       />
     </section>
 
+    <p class="mb-6">This example illustrates cross-site cookie transport and omits authentication. Use synthetic data only. A real service requires a session issued after verified sign-in and CSRF protection.</p>
     <article class="prose prose-invert max-w-none">
       <h2 class="text-2xl font-bold text-white mb-4">Frontend Configuration</h2>
 
@@ -111,10 +113,6 @@ fetch('https://api.example.com/login', {
           filename="api.js"
           code={`import axios from 'axios';
 
-// Global configuration
-axios.defaults.withCredentials = true;
-
-// Or per request
 axios.post('https://api.example.com/login', data, {
   withCredentials: true  // Important!
 });`}
@@ -138,10 +136,10 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://your-frontend.com"],  # Cannot use *!
+    allow_origins=["https://app.example.org"],  # Cannot use *!
     allow_credentials=True,  # Important!
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 @app.post("/login")
@@ -149,13 +147,13 @@ async def login(response: Response):
     # Set cookie
     response.set_cookie(
         key="session",
-        value="token-value",
+        value="demo-only",
         httponly=True,
         secure=True,        # HTTPS required
         samesite="none",    # Allow cross-site
         max_age=3600 * 24 * 7  # 7 days
     )
-    return {"message": "Login successful"}`}
+    return {"message": "Demo cookie set"}`}
         />
       </section>
 
@@ -173,18 +171,18 @@ const cors = require('cors');
 const app = express();
 
 app.use(cors({
-  origin: 'https://your-frontend.com',
+  origin: 'https://app.example.org',
   credentials: true  // Important!
 }));
 
 app.post('/login', (req, res) => {
-  res.cookie('session', 'token-value', {
+  res.cookie('session', 'demo-only', {
     httpOnly: true,
     secure: true,
     sameSite: 'none',
     maxAge: 7 * 24 * 60 * 60 * 1000  // 7 days
   });
-  res.json({ message: 'Login successful' });
+  res.json({ message: 'Demo cookie set' });
 });`}
         />
       </section>
@@ -220,7 +218,7 @@ app.post('/login', (req, res) => {
       </section>
     </article>
 
-    <TroubleshootingTemplate topic="auth-cookie" lang="en" />
+    <TroubleshootingTemplate questions={faqStructuredData.mainEntity} topic="auth-cookie" lang="en" />
 
     <section class="mt-12 pt-8 border-t border-border">
       <h3 class="text-lg font-bold text-white mb-4">Related Articles</h3>

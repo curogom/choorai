@@ -22,7 +22,7 @@ const faqStructuredData = {
       name: 'Module not found 에러는 어떻게 해결하나요?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '누락된 패키지를 설치하고 import 경로를 점검한 뒤 lockfile 상태에서 npm install 또는 npm ci를 다시 실행합니다.',
+        text: 'import 경로와 대소문자, package.json의 의존성을 확인하고 같은 커밋의 잠금 파일로 설치를 검증하세요.',
       },
     },
   ],
@@ -64,10 +64,7 @@ const faqStructuredData = {
     <section class="mb-8">
       <Callout client:load variant="tip" title="TL;DR (핵심 요약)">
         <p class="mt-2">
-          1) 에러 메시지를 잘 읽으세요 (어떤 파일, 몇 번째 줄)
-          2) TypeScript 에러면 타입 문제
-          3) Module not found면 패키지 설치 필요
-          4) <code class="bg-surface px-1 rounded">npm install</code> 후 다시 빌드
+          첫 오류의 파일과 줄 번호를 찾으세요. Module not found라면 import 경로, 대소문자와 의존성 선언을 확인한 후 다시 빌드합니다.
         </p>
       </Callout>
     </section>
@@ -83,17 +80,16 @@ const faqStructuredData = {
           "터미널에서 에러 메시지 전체를 확인하세요",
           "에러가 발생한 파일과 줄 번호를 찾으세요",
           "로컬에서 npm run build를 실행해 같은 에러가 나는지 확인",
-          "에러 메시지를 AI에게 복사해서 물어보세요"
+          "첫 오류를 수정한 뒤 같은 명령을 다시 실행하세요"
         ]}
-        aiPrompt="npm run build 했더니 에러가 나. 에러 메시지: [여기에 에러 복사]. 어떻게 해결해?"
       />
 
       <ErrorCard
         client:load
         errorMessage="Module not found: Can't resolve 'package-name'"
         severity="warning"
-        cause="코드에서 import한 패키지가 설치되지 않았습니다."
-        solutionCode="npm install package-name"
+        cause="의존성 선언이나 import 경로가 다를 수 있습니다."
+        solutionCode="npm pkg get dependencies devDependencies"
         aiPrompt="Module not found: Can't resolve 'axios' 에러가 나. 어떻게 해결해?"
       />
 
@@ -105,9 +101,8 @@ const faqStructuredData = {
         solution={[
           "해당 변수의 타입을 확인하세요",
           "타입 정의가 누락되었다면 추가하세요",
-          "any 타입으로 임시 해결 가능 (비추천)"
+          "값이 없을 수 있다면 사용 전에 검사하세요"
         ]}
-        aiPrompt="TypeScript에서 Property 'name' does not exist on type 'never' 에러가 나. 코드는 [코드 복사]. 어떻게 고쳐?"
       />
     </section>
 
@@ -116,17 +111,9 @@ const faqStructuredData = {
 
       <section class="mb-8">
         <h3 class="text-xl font-bold text-white mb-3">1. 의존성 문제</h3>
-        <CodeBlock
-          client:load
-          filename="터미널"
-          code={`# node_modules 삭제 후 재설치
-rm -rf node_modules package-lock.json
-npm install
-
-# 또는 캐시 정리
-npm cache clean --force
-npm install`}
-        />
+        <p class="mb-3">신뢰하는 npm 프로젝트의 별도 복사본에서 package.json과 package-lock.json이 일치할 때만 실행하세요. npm ci는 기존 node_modules를 삭제합니다.</p>
+        <CodeBlock client:load filename="Terminal" code="npm ci" />
+        <p><a class="text-primary underline" href="/fix/npm-install/">npm install ERESOLVE 또는 npm ci 잠금 파일 오류 해결</a></p>
       </section>
 
       <section class="mb-8">
@@ -142,25 +129,10 @@ npm install`}
 
       <section class="mb-8">
         <h3 class="text-xl font-bold text-white mb-3">3. TypeScript 엄격 모드</h3>
-        <p class="text-text-secondary mb-3">
-          TypeScript의 엄격한 타입 체크를 임시로 완화하려면:
-        </p>
-        <CodeBlock
-          client:load
-          filename="tsconfig.json"
-          code={`{
-  "compilerOptions": {
-    "strict": false,           // 임시 해결 (비추천)
-    "noImplicitAny": false,    // any 허용
-    "skipLibCheck": true       // 라이브러리 타입 체크 건너뛰기
-  }
-}`}
-        />
-        <Callout client:load variant="warning" title="주의">
-          <p class="mt-2">
-            이 방법은 임시 해결책입니다. 타입 에러는 근본적으로 해결하는 것이 좋습니다.
-          </p>
-        </Callout>
+        <p>strict 설정은 유지하고 첫 오류가 가리키는 타입과 값의 차이를 확인하세요. 예를 들어 undefined일 수 있는 값은 먼저 검사합니다.</p>
+        <CodeBlock client:load filename="label.ts" code={`function label(name: string | undefined) {
+  return name?.trim() || 'Guest';
+}`} />
       </section>
 
       <section class="mb-8">
@@ -180,7 +152,7 @@ npm run preview`}
       </section>
     </article>
 
-    <TroubleshootingTemplate topic="build-fail" />
+    <TroubleshootingTemplate questions={faqStructuredData.mainEntity} topic="build-fail" />
 
     <section class="mt-12 pt-8 border-t border-border">
       <h3 class="text-lg font-bold text-white mb-4">관련 문서</h3>

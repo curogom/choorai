@@ -22,7 +22,7 @@ const faqStructuredData = {
       name: 'How do I fix Module not found errors?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Install missing packages, verify import paths, and rerun npm install or npm ci to restore dependency consistency.',
+        text: 'Check import paths, filename case and dependencies in package.json. Verify the install with the lockfile from the same commit.',
       },
     },
   ],
@@ -65,10 +65,7 @@ const faqStructuredData = {
     <section class="mb-8">
       <Callout client:load locale="en" variant="tip" title="TL;DR">
         <p class="mt-2">
-          1) Read the error message carefully (which file, which line)
-          2) If TypeScript error, it's a type issue
-          3) If Module not found, install the package
-          4) Run <code class="bg-surface px-1 rounded">npm install</code> then build again
+          Find the first failing file and line. For Module not found, check the import path, case and dependency declaration before rebuilding.
         </p>
       </Callout>
     </section>
@@ -84,17 +81,16 @@ const faqStructuredData = {
           "Check the full error message in the terminal",
           "Find the file and line number where the error occurred",
           "Run npm run build locally to see if the same error occurs",
-          "Copy the error message and ask AI about it"
+          "Fix the first error and rerun the same command"
         ]}
-        aiPrompt="I ran npm run build and got an error. Error message: [paste error here]. How do I fix it?"
       />
 
       <ErrorCard locale="en"
         client:load
         errorMessage="Module not found: Can't resolve 'package-name'"
         severity="warning"
-        cause="A package imported in your code is not installed."
-        solutionCode="npm install package-name"
+        cause="Check the dependency declaration and the import path."
+        solutionCode="npm pkg get dependencies devDependencies"
         aiPrompt="I'm getting Module not found: Can't resolve 'axios' error. How do I fix it?"
       />
 
@@ -106,9 +102,8 @@ const faqStructuredData = {
         solution={[
           "Check the type of the variable",
           "Add the type definition if it's missing",
-          "Can temporarily fix with any type (not recommended)"
+          "Check for missing values before use"
         ]}
-        aiPrompt="I'm getting TypeScript error: Property 'name' does not exist on type 'never'. My code is [paste code]. How do I fix it?"
       />
     </section>
 
@@ -117,17 +112,9 @@ const faqStructuredData = {
 
       <section class="mb-8">
         <h3 class="text-xl font-bold text-white mb-3">1. Dependency Issues</h3>
-        <CodeBlock locale="en"
-          client:load
-          filename="Terminal"
-          code={`# Delete node_modules and reinstall
-rm -rf node_modules package-lock.json
-npm install
-
-# Or clear the cache
-npm cache clean --force
-npm install`}
-        />
+        <p class="mb-3">Use a fresh copy of a trusted npm project with matching package.json and package-lock.json. npm ci removes existing node_modules.</p>
+        <CodeBlock locale="en" client:load filename="Terminal" code="npm ci" />
+        <p><a class="text-primary underline" href="/en/fix/npm-install/">Resolve npm install ERESOLVE or npm ci lockfile errors</a></p>
       </section>
 
       <section class="mb-8">
@@ -143,25 +130,10 @@ npm install`}
 
       <section class="mb-8">
         <h3 class="text-xl font-bold text-white mb-3">3. TypeScript Strict Mode</h3>
-        <p class="text-text-secondary mb-3">
-          To temporarily relax TypeScript's strict type checking:
-        </p>
-        <CodeBlock locale="en"
-          client:load
-          filename="tsconfig.json"
-          code={`{
-  "compilerOptions": {
-    "strict": false,           // Temporary fix (not recommended)
-    "noImplicitAny": false,    // Allow any
-    "skipLibCheck": true       // Skip library type checking
-  }
-}`}
-        />
-        <Callout client:load locale="en" variant="warning" title="Warning">
-          <p class="mt-2">
-            This is a temporary workaround. It's best to fix type errors at their root cause.
-          </p>
-        </Callout>
+        <p>Keep strict checks enabled. Compare the first reported type with the actual value. Check potentially undefined values before using them.</p>
+        <CodeBlock locale="en" client:load filename="label.ts" code={`function label(name: string | undefined) {
+  return name?.trim() || 'Guest';
+}`} />
       </section>
 
       <section class="mb-8">
@@ -181,7 +153,7 @@ npm run preview`}
       </section>
     </article>
 
-    <TroubleshootingTemplate topic="build-fail" lang="en" />
+    <TroubleshootingTemplate questions={faqStructuredData.mainEntity} topic="build-fail" lang="en" />
 
     <section class="mt-12 pt-8 border-t border-border">
       <h3 class="text-lg font-bold text-white mb-4">Related Articles</h3>

@@ -476,7 +476,7 @@ test('a failed button save survives unrelated remote file edits and persists on 
 for (const lang of ['ko', 'en']) test(`${lang} next web practice appears after completion and keeps a restored draft intact`, () => {
   locale = lang;
   let tree = render();
-  const href = `${lang === 'en' ? '/en' : ''}/start/60min/frontend/react`;
+  const href = `${lang === 'en' ? '/en' : ''}/start/60min/frontend/react/`;
   assert.equal(nodes(tree, n => n.type === 'a' && n.props.href === href).length, 0);
   const original = seed(4);
   activeHooks = createHooks(); tree = render();

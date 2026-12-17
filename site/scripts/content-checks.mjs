@@ -11,6 +11,8 @@ const normalize = path => path.endsWith('/') || /\.\w+$/.test(path) ? path : pat
 const tracks = ['track:frontend', 'track:backend'];
 export const lessons = {
   '/lab/': ['NetworkLab', 'section#routing', 'section#api', 'section#cors'],
+  '/fix/http-401-403/': ['details#diagnosis'],
+  '/fix/npm-install/': ['details#diagnosis'],
   '/fix/spa-404/': ['details#guide-practice'],
   '/fix/preflight-405/': ['details#guide-practice'],
   '/fix/cors/': ['details#guide-practice'],

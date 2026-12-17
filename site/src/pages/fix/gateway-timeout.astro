@@ -11,10 +11,10 @@ const faqStructuredData = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: '502/504 Gateway Timeout은 왜 발생하나요?',
+      name: '502와 504는 어떻게 다른가요?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '프록시가 업스트림 서버 응답을 제시간에 받지 못하거나, 애플리케이션이 타임아웃보다 오래 걸릴 때 발생합니다.',
+        text: '502는 게이트웨이가 상위 서버에서 잘못된 응답을 받았다는 뜻입니다. 504는 제한 시간 안에 응답을 받지 못한 경우입니다.',
       },
     },
     {
@@ -30,8 +30,8 @@ const faqStructuredData = {
 ---
 
 <DocsLayout
-  title="502/504 Gateway Timeout 해결하기"
-  description="프록시-백엔드 구간에서 발생하는 502/504 타임아웃 문제 해결"
+  title="502 Bad Gateway와 504 Gateway Timeout 차이와 해결 방법"
+  description="502는 게이트웨이가 상위 서버에서 잘못된 응답을 받았다는 뜻입니다. 504는 제한 시간 안에 응답을 받지 못한 경우입니다."
   currentPath="/fix/gateway-timeout"
   structuredData={[faqStructuredData]}
 >
@@ -41,19 +41,18 @@ const faqStructuredData = {
       <span>/</span>
       <a href="/fix" class="hover:text-white transition-colors">트러블슈팅</a>
       <span>/</span>
-      <span class="text-primary font-medium">502/504 Timeout</span>
+      <span class="text-primary font-medium">502 / 504</span>
     </nav>
 
     <header class="mb-8 pb-6 border-b border-border">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-error/10 text-error text-xs font-bold mb-4">
-        런타임/프록시 타임아웃
+        게이트웨이 오류
       </div>
       <h1 class="text-3xl md:text-4xl font-black text-white mb-4">
-        502/504 Gateway Timeout 해결하기
+        502 Bad Gateway와 504 Gateway Timeout 차이와 해결 방법
       </h1>
       <p class="text-text-secondary text-lg leading-relaxed">
-        프록시와 애플리케이션 타임아웃 설정이 어긋나면 <code class="bg-surface px-1 rounded">502</code>,
-        <code class="bg-surface px-1 rounded">504</code>가 반복됩니다.
+        502는 게이트웨이가 상위 서버에서 잘못된 응답을 받았다는 뜻입니다. 504는 제한 시간 안에 응답을 받지 못한 경우입니다.
       </p>
     </header>
     <a data-mission-return class="text-primary" href="/path/mission/#mission-recovery-routine">← 12일차로 돌아가기</a>
@@ -61,14 +60,22 @@ const faqStructuredData = {
     <section class="mb-8">
       <Callout client:load variant="tip" title="TL;DR (핵심 요약)">
         <p class="mt-2">
-          1) 문제 요청 경로/소요시간 측정
-          2) 프록시 타임아웃과 앱 처리시간 비교
-          3) 장시간 작업은 비동기 처리로 분리
+          실패한 경로와 시각을 확인하세요. 502라면 연결과 응답 형식을, 504라면 처리 시간과 지연 구간을 먼저 점검하세요.
         </p>
       </Callout>
     </section>
 
     <section class="mb-8 space-y-6">
+      <ErrorCard
+        client:load
+        locale="ko"
+        errorMessage="502 Bad Gateway"
+        cause="게이트웨이가 상위 서버의 응답을 처리하지 못했습니다."
+        solution={[
+          '같은 시각의 프록시와 앱 로그에서 연결 종료나 응답 형식 오류를 확인합니다.',
+          '대상 서비스의 포트와 HTTP 또는 HTTPS 설정을 대조합니다.',
+        ]}
+      />
       <ErrorCard
         client:load
         errorMessage="504 Gateway Timeout"
@@ -90,12 +97,10 @@ const faqStructuredData = {
       <section class="mb-8">
         <CodeBlock
           client:load
-          filename="terminal"
-          code={`# 응답 시간 확인
-curl -w "status=%{http_code} total=%{time_total}\n" -o /dev/null -s https://api.example.com/reports
-
-# 헬스체크 분리
-curl -i https://api.example.com/health`}
+          filename="가상 로그 예시"
+          code={`GET /reports 502  upstream closed connection before headers
+GET /reports 504  upstream timed out waiting for headers
+GET /health  200  OK`}
         />
       </section>
 
@@ -121,7 +126,7 @@ curl -i https://api.example.com/health`}
       </section>
     </article>
 
-    <TroubleshootingTemplate topic="gateway-timeout" />
+    <TroubleshootingTemplate questions={faqStructuredData.mainEntity} topic="gateway-timeout" />
 
     <section class="mt-12 pt-8 border-t border-border">
       <h3 class="text-lg font-bold text-white mb-4">관련 문서</h3>

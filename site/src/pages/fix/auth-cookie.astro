@@ -22,7 +22,7 @@ const faqStructuredData = {
       name: '크로스 도메인 환경에서 쿠키를 유지하려면 어떻게 해야 하나요?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '클라이언트는 credentials include를 설정하고, 서버는 allow_credentials와 정확한 origin 허용, SameSite=None; Secure 쿠키 속성을 사용합니다.',
+        text: '교차 출처 요청은 허용할 Origin과 쿠키 전송 설정을 확인하세요. 교차 사이트 쿠키에만 SameSite=None과 Secure가 필요하며 브라우저 정책으로 차단될 수도 있습니다.',
       },
     },
   ],
@@ -56,6 +56,7 @@ const faqStructuredData = {
         쿠키 설정이나 CORS 관련 문제일 수 있습니다.
       </p>
     </header>
+    <p class="mb-6"><a class="text-primary underline" href="/fix/http-401-403/">쿠키 전송 후에도 401 또는 403이 나온다면</a></p>
     <a data-mission-return class="text-primary" href="/path/mission/#mission-auth-flow">← 9일차로 돌아가기</a>
 
     <section class="mb-8">
@@ -63,7 +64,7 @@ const faqStructuredData = {
         <p class="mt-2">
           1) <code class="bg-surface px-1 rounded">credentials: 'include'</code> 설정
           2) 서버의 CORS에서 <code class="bg-surface px-1 rounded">allow_credentials=True</code>
-          3) 쿠키에 <code class="bg-surface px-1 rounded">SameSite=None; Secure</code> 속성 추가
+          3) 교차 사이트 요청에 쿠키가 필요할 때만 <code class="bg-surface px-1 rounded">SameSite=None; Secure</code>
         </p>
       </Callout>
     </section>
@@ -75,14 +76,15 @@ const faqStructuredData = {
         severity="warning"
         cause="프론트엔드와 백엔드가 다른 도메인에 있을 때 쿠키 전송을 위한 설정이 누락되었습니다."
         solution={[
-          "프론트엔드: fetch/axios에서 credentials: 'include' 설정",
+          "프론트엔드: fetch에서 credentials: 'include' 설정",
           "백엔드: CORS에서 allow_credentials=True, allow_origins에 정확한 도메인 지정",
-          "쿠키: SameSite=None, Secure=True 설정 (HTTPS 필수)"
+          "교차 사이트 요청에만 SameSite=None, Secure=True 적용 후 브라우저 차단 여부 확인"
         ]}
         aiPrompt="React와 FastAPI로 로그인을 구현했는데, 로그인 후 쿠키가 저장되지 않아. CORS 설정은 했어."
       />
     </section>
 
+    <p class="mb-6">아래는 서로 다른 사이트에서 쿠키 전송을 확인하는 예제입니다. 로그인 처리는 생략했습니다. 가상 데이터만 사용하고 실제 서비스에서는 로그인 검증 후 발급한 세션과 CSRF 보호를 사용하세요.</p>
     <article class="prose prose-invert max-w-none">
       <h2 class="text-2xl font-bold text-white mb-4">프론트엔드 설정</h2>
 
@@ -110,10 +112,6 @@ fetch('https://api.example.com/login', {
           filename="api.js"
           code={`import axios from 'axios';
 
-// 전역 설정
-axios.defaults.withCredentials = true;
-
-// 또는 개별 요청에서
 axios.post('https://api.example.com/login', data, {
   withCredentials: true  // 중요!
 });`}
@@ -137,10 +135,10 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://your-frontend.com"],  # * 사용 불가!
+    allow_origins=["https://app.example.org"],  # * 사용 불가!
     allow_credentials=True,  # 중요!
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 @app.post("/login")
@@ -148,13 +146,13 @@ async def login(response: Response):
     # 쿠키 설정
     response.set_cookie(
         key="session",
-        value="token-value",
+        value="demo-only",
         httponly=True,
         secure=True,        # HTTPS 필수
         samesite="none",    # 크로스 사이트 허용
         max_age=3600 * 24 * 7  # 7일
     )
-    return {"message": "로그인 성공"}`}
+    return {"message": "예시 쿠키 설정"}`}
         />
       </section>
 
@@ -172,18 +170,18 @@ const cors = require('cors');
 const app = express();
 
 app.use(cors({
-  origin: 'https://your-frontend.com',
+  origin: 'https://app.example.org',
   credentials: true  // 중요!
 }));
 
 app.post('/login', (req, res) => {
-  res.cookie('session', 'token-value', {
+  res.cookie('session', 'demo-only', {
     httpOnly: true,
     secure: true,
     sameSite: 'none',
     maxAge: 7 * 24 * 60 * 60 * 1000  // 7일
   });
-  res.json({ message: '로그인 성공' });
+  res.json({ message: '예시 쿠키 설정' });
 });`}
         />
       </section>
@@ -219,7 +217,7 @@ app.post('/login', (req, res) => {
       </section>
     </article>
 
-    <TroubleshootingTemplate topic="auth-cookie" />
+    <TroubleshootingTemplate questions={faqStructuredData.mainEntity} topic="auth-cookie" />
 
     <section class="mt-12 pt-8 border-t border-border">
       <h3 class="text-lg font-bold text-white mb-4">관련 문서</h3>

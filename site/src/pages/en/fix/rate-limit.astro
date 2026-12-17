@@ -31,8 +31,9 @@ const faqStructuredData = {
 
 <DocsLayout
   lang="en"
-  title="Fixing 429 Rate Limit Errors"
-  description="How to fix HTTP 429 Too Many Requests"
+  title="HTTP 429 Too Many Requests · when to retry"
+  description="Read Retry-After as seconds or an HTTP date, limit retries for GET requests and verify that the client waits before calling again."
+  modified="2026-12-17"
   currentPath="/fix/rate-limit"
   structuredData={[faqStructuredData]}
 >
@@ -49,14 +50,16 @@ const faqStructuredData = {
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-error/10 text-error text-xs font-bold mb-4">
         API throughput limit issue
       </div>
-      <h1 class="text-3xl md:text-4xl font-black text-white mb-4">
-        Fixing 429 Rate Limit Errors
-      </h1>
+      <h1 class="text-3xl md:text-4xl font-black text-white mb-4">HTTP 429 Too Many Requests · when to retry</h1>
       <p class="text-text-secondary text-lg leading-relaxed">
         <code class="bg-surface px-1 rounded">HTTP 429 Too Many Requests</code>
         means request frequency exceeded server or WAF policy.
       </p>
     </header>
+    <div class="mb-6 space-y-3 break-words">
+      <p>For a response at 10:00:00 with Retry-After set to 30, wait until at least 10:00:30 for the next GET. An HTTP date gives the earliest retry time directly. For cross-origin calls the API must expose Retry-After via Access-Control-Expose-Headers. This example returns the 429 response to the caller if the wait exceeds one minute.</p>
+      <a class="inline-block text-primary underline" href="/en/map/http-api/">Read HTTP headers and status codes</a>
+    </div>
 
     <section class="mb-8">
       <Callout client:load locale="en" variant="tip" title="TL;DR">
@@ -102,10 +105,16 @@ const faqStructuredData = {
       return res;
     }
 
-    const retryAfter = Number(res.headers.get('Retry-After'));
-    const waitMs = Number.isFinite(retryAfter) && retryAfter > 0
-      ? retryAfter * 1000
-      : delay + Math.floor(Math.random() * 200);
+    if (i + 1 >= attempts) break;
+    const header = res.headers.get('Retry-After')?.trim();
+    let waitMs = delay + Math.floor(Math.random() * 200);
+    if (header) {
+      const minimum = /^\\d+$/.test(header)
+        ? Number(header) * 1000
+        : Date.parse(header) - Date.now();
+      if (!Number.isFinite(minimum) || minimum > 60_000) return res;
+      waitMs = Math.max(waitMs, minimum);
+    }
 
     await new Promise((resolve) => setTimeout(resolve, waitMs));
     delay *= 2;
@@ -125,7 +134,7 @@ const faqStructuredData = {
       </section>
     </article>
 
-    <TroubleshootingTemplate topic="rate-limit" lang="en" />
+    <TroubleshootingTemplate questions={faqStructuredData.mainEntity} topic="rate-limit" lang="en" />
 
     <section class="mt-12 pt-8 border-t border-border">
       <h3 class="text-lg font-bold text-white mb-4">Related Articles</h3>

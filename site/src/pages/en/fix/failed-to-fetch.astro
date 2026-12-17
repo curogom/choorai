@@ -33,7 +33,7 @@ const faqStructuredData = {
 <DocsLayout
   lang="en"
   title="Fixing Failed to Fetch Errors"
-  description="How to fix TypeError: Failed to fetch"
+  description="Learn what Failed to fetch means, check the URL, CORS and HTTPS, and distinguish a rejected fetch from an HTTP error."
   currentPath="/fix/failed-to-fetch"
   structuredData={[faqStructuredData]}
 >
@@ -54,8 +54,7 @@ const faqStructuredData = {
         Fixing Failed to Fetch Errors
       </h1>
       <p class="text-text-secondary text-lg leading-relaxed">
-        <code class="bg-surface px-1 rounded">TypeError: Failed to fetch</code> has multiple root causes.
-        You need to isolate URL, CORS, HTTPS, and DNS step by step.
+        <code>TypeError: Failed to fetch</code> means the browser could not give your script a response. The server may have received the request even when CORS blocks the response.
       </p>
     </header>
 
@@ -70,6 +69,7 @@ const faqStructuredData = {
     </section>
 
     <GuidePractice lang="en" topic="fetch" />
+    <p class="my-6 text-text-secondary">An HTTP error alone does not reject fetch. If you can read response.status, check <a class="text-primary underline" href="/en/fix/http-401-403/">401 or 403</a> or <a class="text-primary underline" href="/en/fix/gateway-timeout/">502 or 504</a>. For a CORS warning in the console, start with <a class="text-primary underline" href="/en/fix/cors/">CORS settings</a>.</p>
 
     <section class="mb-8 space-y-6">
       <ErrorCard locale="en"
@@ -100,10 +100,11 @@ if (!apiUrl) {
   throw new Error('VITE_API_URL is missing');
 }
 
-const response = await fetch(apiUrl + '/health', {
-  method: 'GET',
-  credentials: 'include',
-});`}
+const response = await fetch(apiUrl + '/health');
+if (!response.ok) {
+  throw new Error('HTTP ' + response.status);
+}
+console.log(await response.text());`}
         />
       </section>
 
@@ -128,7 +129,7 @@ https://app.example.com -> https://api.example.com`}
       </section>
     </article>
 
-    <TroubleshootingTemplate topic="failed-to-fetch" lang="en" />
+    <TroubleshootingTemplate questions={faqStructuredData.mainEntity} topic="failed-to-fetch" lang="en" />
 
     <section class="mt-12 pt-8 border-t border-border">
       <h3 class="text-lg font-bold text-white mb-4">Related Articles</h3>

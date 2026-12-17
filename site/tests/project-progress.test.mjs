@@ -296,7 +296,9 @@ test('60-minute completion summary derives counts and next path from the selecte
   assert.equal(empty.isComplete, false);
   assert.equal(empty.currentStep, 0);
   assert.equal(empty.nextPath, '/path/60min');
-  assert.equal(completion.localizeChallengePath(empty.nextPath, 'en'), '/en/path/60min');
+  assert.equal(completion.localizeChallengePath(empty.nextPath, 'en'), '/en/path/60min/');
+  assert.equal(completion.localizeChallengePath(empty.nextPath, 'ko'), '/path/60min/');
+  assert.equal(completion.localizeChallengePath('/en/path/60min/', 'en'), '/en/path/60min/');
   storage.set('checklist-60min-step1', JSON.stringify(['a', 'a', 'b', 'c', 'extra']));
   storage.set('checklist-60min-frontend-vue', JSON.stringify(['v1', 'v2', 'v3', 'v4']));
   const partial = completion.readCompletionSnapshot(tracks);

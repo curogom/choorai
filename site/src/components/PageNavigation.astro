@@ -74,7 +74,7 @@ const lp = (path: string) => getLocalePath(lang, path);
         const link = nav.querySelector<HTMLAnchorElement>(`[data-direction="${direction}"]`);
         const page = pages[direction];
         if (link && page) {
-          link.href = `${lang === 'en' ? '/en' : ''}${page.path}`;
+          link.href = `${lang === 'en' ? '/en' : ''}${page.path}/`;
           link.querySelector('[data-page-title]')!.textContent = page.title;
         }
       }

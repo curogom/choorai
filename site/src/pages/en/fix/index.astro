@@ -13,7 +13,7 @@ const issues = [
     title: 'CORS Error',
     description: '"has been blocked by CORS policy" error when calling backend API',
     category: 'Deploy',
-    symptoms: ['CORS', 'blocked', 'cross-origin', 'preflight'],
+    symptoms: ['CORS', 'blocked', 'cross-origin', 'preflight', 'CORS error'],
     href: '/en/fix/cors',
     frequency: 'high',
   },
@@ -21,7 +21,7 @@ const issues = [
     id: 'spa-404',
     title: 'SPA 404 Error',
     description: '404 Not Found appears when refreshing the page',
-    category: 'Deploy',
+    category: 'Routing',
     symptoms: ['404', 'refresh', 'route', 'SPA', 'history'],
     href: '/en/fix/spa-404',
     frequency: 'high',
@@ -33,6 +33,24 @@ const issues = [
     category: 'Environment',
     symptoms: ['env', 'undefined', 'environment', 'VITE_', 'process.env'],
     href: '/en/fix/env',
+    frequency: 'medium',
+  },
+  {
+    id: 'http-401-403',
+    title: '401 vs 403',
+    description: 'Distinguish 401 Unauthorized from 403 Forbidden',
+    category: 'Auth',
+    symptoms: ['401', '403', 'HTTP', '401 403', '401 vs 403'],
+    href: '/en/fix/http-401-403',
+    frequency: 'medium',
+  },
+  {
+    id: 'npm-install',
+    title: 'npm install errors',
+    description: 'Resolve dependency conflicts and npm ci lockfile errors',
+    category: 'Build',
+    symptoms: ['npm install', 'ERESOLVE', 'npm ci', 'peerDependencies', 'EUSAGE', 'package-lock.json', 'unable to resolve dependency tree'],
+    href: '/en/fix/npm-install',
     frequency: 'medium',
   },
   {
@@ -76,7 +94,7 @@ const issues = [
     title: 'Failed to fetch',
     description: 'TypeError: Failed to fetch in browser',
     category: 'Network',
-    symptoms: ['fetch', 'network', 'CORS', 'mixed content', 'API URL'],
+    symptoms: ['fetch', 'network', 'CORS', 'mixed content', 'API URL', 'failed to fatch'],
     href: '/en/fix/failed-to-fetch',
     frequency: 'medium',
   },
@@ -109,8 +127,8 @@ const issues = [
   },
   {
     id: 'gateway-timeout',
-    title: '502/504 Gateway Timeout',
-    description: 'Proxy-to-backend latency causes 502/504 timeout errors',
+    title: '502 Bad Gateway / 504 Gateway Timeout',
+    description: 'Distinguish invalid upstream responses from timeouts',
     category: 'Network',
     symptoms: ['502', '504', 'timeout', 'gateway', 'upstream'],
     href: '/en/fix/gateway-timeout',
@@ -150,8 +168,8 @@ const categories = ['All', 'Deploy', 'Auth', 'Environment', 'Build', 'Routing', 
 
 <DocsLayout
   lang="en"
-  title="Fix - Troubleshooting"
-  description="Search for error messages or symptoms to find solutions"
+  title="Web troubleshooting guides and error message search"
+  description="Search by symptom or error message to diagnose Failed to fetch, CORS, HTTP status codes and npm install failures."
   currentPath="/fix"
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8">

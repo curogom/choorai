@@ -102,8 +102,8 @@ app.add_middleware(
   CORSMiddleware,
   allow_origins=["https://app.example.com"],
   allow_credentials=True,
-  allow_methods=["*"],
-  allow_headers=["*"],
+  allow_methods=["GET", "POST"],
+  allow_headers=["Content-Type", "Authorization"],
 )`}
         />
       </section>
@@ -120,7 +120,8 @@ const app = express();
 app.use(cors({
   origin: 'https://app.example.com',
   credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  methods: ['GET', 'POST'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
 }));`}
         />
       </section>
@@ -135,7 +136,7 @@ app.use(cors({
       </section>
     </article>
 
-    <TroubleshootingTemplate topic="preflight-405" />
+    <TroubleshootingTemplate questions={faqStructuredData.mainEntity} topic="preflight-405" />
 
     <section class="mt-12 pt-8 border-t border-border">
       <h3 class="text-lg font-bold text-white mb-4">관련 문서</h3>

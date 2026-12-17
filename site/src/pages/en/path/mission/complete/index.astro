@@ -4,6 +4,6 @@ import MissionSummary from '../../../../../components/MissionSummary';
 import { missions } from '../../../../../data/missions.en';
 const items = missions.map(({ id, day, title }) => ({ id, day, title }));
 ---
-<DocsLayout title="14-day mission progress and reflection" currentPath="/path/mission/complete" lang="en">
+<DocsLayout title="14-day mission progress and reflection" description="Review your 14-day mission progress in this browser, find unfinished tasks and return to the final reflection." currentPath="/path/mission/complete" lang="en">
   <MissionSummary client:load locale="en" items={items} />
 </DocsLayout>

@@ -140,6 +140,7 @@ const faqStructuredData = {
   to = "/index.html"
   status = 200`}
         />
+        <a class="text-primary underline" href="/en/deploy/netlify/">Deploy a React app on Netlify and test a refresh</a>
       </section>
 
       <section class="mb-8">
@@ -177,7 +178,7 @@ const faqStructuredData = {
       </section>
     </article>
 
-    <TroubleshootingTemplate topic="spa-404" lang="en" />
+    <TroubleshootingTemplate questions={faqStructuredData.mainEntity} topic="spa-404" lang="en" />
 
     <section class="mt-12 pt-8 border-t border-border">
       <h3 class="text-lg font-bold text-white mb-4">Related Articles</h3>

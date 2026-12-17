@@ -385,7 +385,7 @@ test('the optional Python lab follows all five checklists and yields to resume o
     const links = tree => nodes(tree, n => n.type === 'a').map(n => n.props.href);
     assert.deepEqual(links(renderSummary()), []);
     const cleanup = effects[0]();
-    assert.deepEqual(links(renderSummary()), [prefix + '/path/60min']);
+    assert.deepEqual(links(renderSummary()), [prefix + '/path/60min/']);
     for (const key of tracks.getChallengeStepKeys(tracks.getChallengeTracks())) {
       const count = progress.CHALLENGE_STEPS[key].totalItems;
       store.set('checklist-' + key, JSON.stringify(Array.from({ length: count }, (_, i) => String(i))));
@@ -400,7 +400,7 @@ test('the optional Python lab follows all five checklists and yields to resume o
     store.delete('checklist-60min-deploy');
     window.dispatchEvent(new Event('60min-progress-change'));
     const partial = renderSummary();
-    assert.deepEqual(links(partial), [prefix + '/start/60min/deploy']);
+    assert.deepEqual(links(partial), [prefix + '/start/60min/deploy/']);
     assert.doesNotMatch(contentText(partial), /Python 3\.12/);
     store.set('checklist-60min-deploy', '{broken');
     window.dispatchEvent(new Event('storage'));

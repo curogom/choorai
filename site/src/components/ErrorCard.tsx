@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type Severity = 'critical' | 'warning' | 'info';
 
@@ -42,15 +42,25 @@ export default function ErrorCard({
   aiPrompt,
 }: ErrorCardProps) {
   const [copied, setCopied] = useState<'solution' | 'ai' | null>(null);
+  const [manualText, setManualText] = useState<string | null>(null);
+  const latestCopy = useRef(0);
   const config = severityConfig[severity];
 
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(null), 2000);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+
   const handleCopy = async (text: string, type: 'solution' | 'ai') => {
+    const request = ++latestCopy.current;
+    setCopied(null);
+    setManualText(null);
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(type);
-      setTimeout(() => setCopied(null), 2000);
-    } catch (err) {
-      console.error('Failed to copy:', err);
+      if (request === latestCopy.current) setCopied(type);
+    } catch {
+      if (request === latestCopy.current) setManualText(text);
     }
   };
 
@@ -164,6 +174,23 @@ export default function ErrorCard({
           </button>
         )}
       </div>
+      {manualText !== null && (
+        <label className="block px-6 pb-5 text-sm text-white">
+          <span role="status">
+            {locale === 'en'
+              ? 'Automatic copy failed. Select the text below and choose Copy.'
+              : '자동 복사에 실패했습니다. 아래 내용을 선택한 뒤 복사해 주세요.'}
+          </span>
+          <textarea
+            readOnly
+            autoFocus
+            onFocus={event => event.currentTarget.select()}
+            value={manualText}
+            rows={4}
+            className="mt-2 block w-full rounded-lg border border-border bg-background p-3 text-base focus:ring-2 focus:ring-primary"
+          />
+        </label>
+      )}
     </div>
   );
 }

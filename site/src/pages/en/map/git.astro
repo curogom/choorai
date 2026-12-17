@@ -7,8 +7,9 @@ import PageNavigation from '../../../components/PageNavigation.astro';
 
 <DocsLayout
   lang="en"
-  title="Cycle 0: Git - Version Control Basics"
-  description="A beginner-friendly guide to Git terms: repository, branch, commit, and pull request"
+  title="Git basics for beginners · git add vs git commit"
+  description="Practice staging and committing a single README locally. Check what Git will save before sharing it on GitHub."
+  modified="2026-12-17"
   currentPath="/map/git"
 >
   <div class="max-w-4xl mx-auto px-6 py-8">
@@ -24,9 +25,7 @@ import PageNavigation from '../../../components/PageNavigation.astro';
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold mb-4">
         Cycle 0
       </div>
-      <h1 class="text-3xl md:text-4xl font-black text-white mb-4">
-        Git Basics for Beginners
-      </h1>
+      <h1 class="text-3xl md:text-4xl font-black text-white mb-4">Git basics for beginners · git add vs git commit</h1>
       <p class="text-text-secondary text-lg leading-relaxed">
         This page explains Git terms that appear in the 60-minute challenge.
         You will quickly understand why <code class="bg-surface px-1 rounded">git add</code>,
@@ -34,6 +33,10 @@ import PageNavigation from '../../../components/PageNavigation.astro';
         <code class="bg-surface px-1 rounded">push</code> matter.
       </p>
     </header>
+    <div class="mb-6 space-y-3 break-words">
+      <p>Create README.md with one sample sentence in a new practice folder. git add selects changes for the next snapshot. git commit saves it locally. Check the staged line before committing, then look for Add sample README in the log. Review your author email and file contents before publishing.</p>
+      <a class="inline-block text-primary underline" href="/en/start/60min/deploy/">Continue to the publishing step</a>
+    </div>
 
     <section class="mb-10">
       <Callout client:load locale="en" variant="tip" title="Core concepts first">
@@ -61,7 +64,7 @@ import PageNavigation from '../../../components/PageNavigation.astro';
             <tbody class="text-text-secondary">
               <tr class="border-b border-border/50">
                 <td class="py-2 px-3 text-white font-medium">Repository</td>
-                <td class="py-2 px-3">A remote backup/collaboration space for your project</td>
+                <td class="py-2 px-3">A local or remote project history</td>
                 <td class="py-2 px-3">Create one on GitHub in Deploy step</td>
               </tr>
               <tr class="border-b border-border/50">
@@ -93,21 +96,12 @@ import PageNavigation from '../../../components/PageNavigation.astro';
         <h2 class="text-2xl font-bold text-white mb-4">Most-used commands</h2>
         <CodeBlock locale="en"
           client:load
-          code={`# 1) Start Git in current folder
-git init
-
-# 2) Stage changed files
-git add .
-
-# 3) Save snapshot
-git commit -m "Initial commit"
-
-# 4) Link remote repository
-git remote add origin https://github.com/USERNAME/my-admin.git
-
-# 5) Upload to GitHub
-git branch -M main
-git push -u origin main`}
+          code={`git init
+git status --short
+git add README.md
+git diff --cached
+git commit -m "Add sample README"
+git log -1 --oneline`}
           filename="Terminal"
         />
       </section>
