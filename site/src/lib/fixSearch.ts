@@ -13,3 +13,10 @@ export function errorMessages(source: string | undefined, slug: string): string[
 export function normalizeSearch(text: string): string {
   return text.trim().replace(/\s+/g, ' ').toLowerCase();
 }
+
+// Preserve literal index fields for partial matches while accepting common log prefixes.
+export function normalizeQuery(text: string): string {
+  return normalizeSearch(text)
+    .replace(/^http (?=[45]\d{2}\b)/, '')
+    .replace(/^npm err! (?=code\b)/, 'npm error ');
+}

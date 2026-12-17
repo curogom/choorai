@@ -1,4 +1,4 @@
-import { normalizeSearch } from './fixSearch';
+import { normalizeQuery, normalizeSearch } from './fixSearch';
 
 const input = document.querySelector<HTMLInputElement>('#search-input');
 const buttons = document.querySelectorAll<HTMLButtonElement>('.category-btn');
@@ -11,7 +11,7 @@ const cards = Array.from(document.querySelectorAll<HTMLElement>('.issue-card'), 
 // Only the published terms are indexed. The query stays in the current input.
 let category = '';
 function filterIssues() {
-  const query = normalizeSearch(input?.value ?? '');
+  const query = normalizeQuery(input?.value ?? '');
   let count = 0;
   for (const { card, fields } of cards) {
     const match = (!category || category === card.dataset.category) &&
