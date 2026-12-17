@@ -19,6 +19,7 @@ import TroubleshootingTemplate from '../../components/TroubleshootingTemplate.as
 
     <section class="space-y-6">
       <ErrorCard
+        client:load
         locale="ko"
         errorMessage="npm error code ERESOLVE"
         cause="npm이 의존성 조합을 찾지 못했습니다. 먼저 충돌하는 두 버전을 찾으세요."
@@ -28,6 +29,7 @@ import TroubleshootingTemplate from '../../components/TroubleshootingTemplate.as
         ]}
       />
       <ErrorCard
+        client:load
         locale="ko"
         errorMessage="npm error code EUSAGE"
         cause="여러 사용 오류에 쓰이는 코드입니다. npm ci 로그에 in sync 또는 잠금 파일 누락이 표시될 때만 아래를 따르세요."

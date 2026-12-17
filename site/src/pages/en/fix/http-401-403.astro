@@ -19,6 +19,7 @@ import TroubleshootingTemplate from '../../../components/TroubleshootingTemplate
 
     <section class="space-y-6">
       <ErrorCard
+        client:load
         locale="en"
         errorMessage="401 Unauthorized"
         cause="The server did not receive valid credentials for this request."
@@ -29,6 +30,7 @@ import TroubleshootingTemplate from '../../../components/TroubleshootingTemplate
         ]}
       />
       <ErrorCard
+        client:load
         locale="en"
         errorMessage="403 Forbidden"
         cause="The server understood the request but refused access. Signing in again usually leaves the policy unchanged."

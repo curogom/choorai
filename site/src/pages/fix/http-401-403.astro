@@ -19,6 +19,7 @@ import TroubleshootingTemplate from '../../components/TroubleshootingTemplate.as
 
     <section class="space-y-6">
       <ErrorCard
+        client:load
         locale="ko"
         errorMessage="401 Unauthorized"
         cause="서버가 이 요청에서 유효한 인증 정보를 확인하지 못했습니다."
@@ -29,6 +30,7 @@ import TroubleshootingTemplate from '../../components/TroubleshootingTemplate.as
         ]}
       />
       <ErrorCard
+        client:load
         locale="ko"
         errorMessage="403 Forbidden"
         cause="서버가 요청을 이해했지만 접근을 거부했습니다. 다시 로그인해도 정책은 바뀌지 않습니다."

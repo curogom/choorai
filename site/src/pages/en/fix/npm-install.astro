@@ -19,6 +19,7 @@ import TroubleshootingTemplate from '../../../components/TroubleshootingTemplate
 
     <section class="space-y-6">
       <ErrorCard
+        client:load
         locale="en"
         errorMessage="npm error code ERESOLVE"
         cause="npm could not resolve the dependency tree. Locate the two conflicting versions first."
@@ -28,6 +29,7 @@ import TroubleshootingTemplate from '../../../components/TroubleshootingTemplate
         ]}
       />
       <ErrorCard
+        client:load
         locale="en"
         errorMessage="npm error code EUSAGE"
         cause="This code covers several usage errors. Follow these steps only if npm ci mentions in sync or a missing lockfile."
