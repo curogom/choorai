@@ -16,7 +16,7 @@ export const lessons = {
   '/fix/spa-404/': ['details#guide-practice'],
   '/fix/preflight-405/': ['details#guide-practice'],
   '/fix/cors/': ['details#guide-practice'],
-  '/fix/failed-to-fetch/': ['details#guide-practice'],
+  '/fix/failed-to-fetch/': ['details#guide-practice', 'direct API lab link'],
   '/map/ops/logging/': ['CodeBlock', '#first-output', '#second-output', '#original-line', '#replacement-line'],
   '/map/runtime/health-readiness/': ['CodeBlock', '#first-output', '#second-output', '#original-line', '#replacement-line'],
   '/map/ops/cost-guardrail/': ['CodeBlock', '#first-output', '#second-output', '#original-line', '#replacement-line'],
@@ -71,6 +71,11 @@ export function inspect(path, html) {
     if (main) {
       if (['h1', 'h2', 'h3'].includes(tag)) heading = tag;
       if (tag === 'h1') headings.push('');
+      if (tag === 'a' && attr(node, 'href') === (locale(path) === 'en' ? '/en/lab/#api' : '/lab/#api')) {
+        let parent = node.parentNode;
+        while (parent && parent.tagName !== 'details') parent = parent.parentNode;
+        if (!parent && attr(node, 'data-guide-next') === undefined) features.add('direct API lab link');
+      }
       if (tag === 'pre') features.add('pre');
       if (tag === 'input' && attr(node, 'type') === 'checkbox' && id?.startsWith('mission-check-')) {
         checkpoints.add(id);

@@ -28,6 +28,18 @@ test('both translations must keep a real memo input, the review and the React co
   assert.match(validate([], new Set(), required).errors.join(), /missing lesson/);
 });
 
+test('the fetch lab is reachable before opening the quiz and separate from the course click', () => {
+  for (const prefix of ['', '/en']) {
+    const path = prefix + '/fix/failed-to-fetch/';
+    const link = `<a href="${prefix}/lab/#api">Lab</a>`;
+    const direct = html => page(path, html).features.has('direct API lab link');
+    assert.ok(direct(link));
+    assert.ok(!direct(`<details><div>${link}</div></details>`));
+    assert.ok(!direct(link.replace('#api', '#cors')));
+    assert.ok(!direct(link.replace('<a ', '<a data-guide-next ')));
+  }
+});
+
 test('a redirect cannot stand in for the other locale and duplicate landmarks fail', () => {
   const pages = [page('/', '<main></main>', 'en'), inspect('/en/', '<meta http-equiv="refresh" content="0;url=/">')];
   const { errors, active } = validate(pages, new Set(), {});
