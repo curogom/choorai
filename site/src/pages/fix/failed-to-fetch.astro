@@ -59,12 +59,12 @@ const faqStructuredData = {
 
     <section class="mb-4 sm:mb-8">
       <Callout client:load variant="tip" title="TL;DR (핵심 요약)">
-        <p class="mt-2">Network에서 요청 주소와 포트를 확인하세요. <a class="font-semibold text-primary underline underline-offset-2" href="#fetch-check">오류 메시지별 확인 방법</a></p>
+        <p class="mt-2">Network에서 요청 주소와 포트를 확인하세요. <a class="font-semibold text-primary underline underline-offset-2" data-course-jump href="#fetch-check">오류 메시지별 확인 방법</a></p>
       </Callout>
     </section>
 
     <GuidePractice lang="ko" topic="fetch" />
-    <section id="fetch-check" data-language-anchor aria-labelledby="fetch-heading" class="my-8 scroll-mt-24 [overflow-wrap:anywhere]">
+    <section id="fetch-check" tabindex="-1" data-language-anchor aria-labelledby="fetch-heading" class="my-8 scroll-mt-24 [overflow-wrap:anywhere]">
       <h2 id="fetch-heading" class="text-xl font-bold">내 앱에서 오류 원인 찾기</h2>
       <p class="mt-2 text-sm leading-relaxed text-slate-300">개발자 도구에서 Network의 실패한 요청과 Console 메시지를 함께 보세요. 아래에서 일치하는 증상을 찾으세요.</p>
       <dl class="my-4 divide-y divide-border rounded-xl border border-border bg-surface px-4 text-sm leading-relaxed text-slate-300">
@@ -90,7 +90,7 @@ const faqStructuredData = {
         </div>
       </dl>
       <p class="text-sm leading-relaxed">수정 후 같은 조회를 다시 실행해 새 응답과 화면의 데이터가 일치하는지 확인하세요.</p>
-      <a class="inline-flex min-h-11 items-center text-sm font-bold text-primary hover:underline" href="/start/60min/connect/#retry">60분 과정에서 다시 연결하기 →</a>
+      <a data-course-resume class="inline-flex min-h-11 items-center text-sm font-bold text-primary hover:underline" href="/start/60min/connect/#retry">60분 과정에서 다시 확인하기 →</a>
     </section>
 
     <section class="mb-8 space-y-6">

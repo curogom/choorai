@@ -16,10 +16,27 @@ const prefix = en ? '/en' : '';
   .quick-return:target ~ :global(div [data-mission-return]) { display: none; }
 </style>
 <script>
+  const courseHash = () => ['#quick-connect', '#quick-deploy'].includes(location.hash) ? location.hash : '';
+
+  // An in-page jump would replace the fragment that identifies the original lesson.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-course-jump]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (!courseHash() || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const section = document.getElementById(link.hash.slice(1));
+      if (!section) return;
+      event.preventDefault();
+      section.focus({ preventScroll: true });
+      section.scrollIntoView();
+    });
+  });
+
   // Keep the course return on links between troubleshooting pages.
   const updateReturn = () => {
     if (!document.getElementById('quick-connect')) return;
-    const hash = ['#quick-connect', '#quick-deploy'].includes(location.hash) ? location.hash : '';
+    const hash = courseHash();
+    const resume = document.querySelector<HTMLAnchorElement>('a[data-course-resume]');
+    const back = document.querySelector<HTMLAnchorElement>(hash || '#quick-connect');
+    if (resume && back) resume.setAttribute('href', back.pathname + back.hash);
     document.querySelectorAll<HTMLAnchorElement>('#docs-main a[href]').forEach(link => {
       if (link.origin === location.origin && /^\/(en\/)?fix(\/|$)/.test(link.pathname)) {
         if ((hash && !link.hash) || link.hash.startsWith('#quick-')) {

@@ -40,6 +40,15 @@ test('the fetch lab is reachable before opening the quiz and separate from the c
   }
 });
 
+test('only explicitly paired sections survive a language switch', () => {
+  const section = '<section id="fetch-check" data-language-anchor></section>';
+  const original = page('/', section);
+  assert.deepEqual(validate([original, page('/en/', section)], new Set(), {}).errors, []);
+  for (const invalid of ['', section.replace('data-language-anchor', ''), section.replace('fetch-check', 'other')]) {
+    assert.match(validate([original, page('/en/', invalid)], new Set(), {}).errors.join(), /missing translated section \/en\/#fetch-check/);
+  }
+});
+
 test('a redirect cannot stand in for the other locale and duplicate landmarks fail', () => {
   const pages = [page('/', '<main></main>', 'en'), inspect('/en/', '<meta http-equiv="refresh" content="0;url=/">')];
   const { errors, active } = validate(pages, new Set(), {});

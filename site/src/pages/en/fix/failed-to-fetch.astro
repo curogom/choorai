@@ -60,12 +60,12 @@ const faqStructuredData = {
 
     <section class="mb-4 sm:mb-8">
       <Callout client:load locale="en" variant="tip" title="TL;DR">
-        <p class="mt-2">Check the request URL and port in Network. <a class="font-semibold text-primary underline underline-offset-2" href="#fetch-check">Find your error message</a>.</p>
+        <p class="mt-2">Check the request URL and port in Network. <a class="font-semibold text-primary underline underline-offset-2" data-course-jump href="#fetch-check">Find your error message</a>.</p>
       </Callout>
     </section>
 
     <GuidePractice lang="en" topic="fetch" />
-    <section id="fetch-check" data-language-anchor aria-labelledby="fetch-heading" class="my-8 scroll-mt-24 [overflow-wrap:anywhere]">
+    <section id="fetch-check" tabindex="-1" data-language-anchor aria-labelledby="fetch-heading" class="my-8 scroll-mt-24 [overflow-wrap:anywhere]">
       <h2 id="fetch-heading" class="text-xl font-bold">Check the error in your own app</h2>
       <p class="mt-2 text-sm leading-relaxed text-slate-300">In DevTools, compare the failed request in Network with the Console message. Find the matching symptom below.</p>
       <dl class="my-4 divide-y divide-border rounded-xl border border-border bg-surface px-4 text-sm leading-relaxed text-slate-300">
@@ -91,7 +91,7 @@ const faqStructuredData = {
         </div>
       </dl>
       <p class="text-sm leading-relaxed">After the fix, repeat the same read request and compare the fresh response with the data on screen.</p>
-      <a class="inline-flex min-h-11 items-center text-sm font-bold text-primary hover:underline" href="/en/start/60min/connect/#retry">Retry the connection in the 60-minute lesson →</a>
+      <a data-course-resume class="inline-flex min-h-11 items-center text-sm font-bold text-primary hover:underline" href="/en/start/60min/connect/#retry">Recheck my 60-minute app →</a>
     </section>
 
     <section class="mb-8 space-y-6">

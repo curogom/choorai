@@ -51,7 +51,7 @@ export const lessons = {
 
 export function inspect(path, html) {
   const ids = new Set(), features = new Set(), links = [], words = [], headings = [];
-  const checkpoints = new Set(), examples = new Set();
+  const checkpoints = new Set(), examples = new Set(), languageAnchors = new Set();
   let lang, redirect, mains = 0, sqlLang, untranslatedHeading = false;
   function visit(node, main = false, prose = true, heading = null, language = '', example = null) {
     const tag = node.tagName;
@@ -63,6 +63,7 @@ export function inspect(path, html) {
     }
     const id = attr(node, 'id');
     if (id) ids.add(id);
+    if (id && attr(node, 'data-language-anchor') !== undefined) languageAnchors.add(id);
     if (tag === 'main') {
       main = true;
       mains++;
@@ -116,7 +117,7 @@ export function inspect(path, html) {
     Steps: features.has('Stepper') || /단계|\bstep\s*\d/i.test(text),
     Verification: /완료 조건|검증|성공!|확인 방법|\b(verify|verification|success criteria|definition of done|completion criteria)\b/i.test(text),
   };
-  return { path, lang, redirect, mains, ids, headings, links, features, sqlLang, untranslatedHeading, signals };
+  return { path, lang, redirect, mains, ids, languageAnchors, headings, links, features, sqlLang, untranslatedHeading, signals };
 }
 
 export function validate(pages, assets = new Set(), required = lessons) {
@@ -165,7 +166,13 @@ export function validate(pages, assets = new Set(), required = lessons) {
     if (mains !== 1) fail('expected one main');
     if (!headings.some(title => title.trim())) fail('missing main heading');
     const pair = locale(path) === 'ko' ? '/en' + path : base(path);
-    if (!routes.has(pair) || routes.get(pair).redirect !== undefined) fail('missing translation ' + pair);
+    const translated = routes.get(pair);
+    if (!translated || translated.redirect !== undefined) fail('missing translation ' + pair);
+    else {
+      for (const id of page.languageAnchors) {
+        if (!translated.languageAnchors.has(id)) fail('missing translated section ' + pair + '#' + id);
+      }
+    }
     for (const feature of required[base(path)] || []) {
       if (!features.has(feature)) fail('missing ' + feature);
     }
