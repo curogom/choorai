@@ -23,7 +23,7 @@ const faqStructuredData = {
       name: 'Where should I start debugging?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Check browser Network tab first, then verify whether request reaches backend logs to isolate browser-level vs server-level failures.',
+        text: 'Compare the request URL in Network with the Console error. If you have server logs, check whether the request arrived.',
       },
     },
   ],
@@ -37,8 +37,8 @@ const faqStructuredData = {
   currentPath="/fix/failed-to-fetch"
   structuredData={[faqStructuredData]}
 >
-  <div class="max-w-4xl mx-auto px-6 py-8">
-    <nav class="flex items-center gap-2 text-sm text-text-secondary mb-6" aria-label="Breadcrumb">
+  <div class="max-w-4xl mx-auto px-4 py-5 sm:px-6 sm:py-8">
+    <nav class="flex items-center gap-2 text-sm text-text-secondary mb-4 sm:mb-6" aria-label="Breadcrumb">
       <a href="/en" class="hover:text-white transition-colors">Home</a>
       <span>/</span>
       <a href="/en/fix" class="hover:text-white transition-colors">Troubleshooting</a>
@@ -46,30 +46,53 @@ const faqStructuredData = {
       <span class="text-primary font-medium">Failed to fetch</span>
     </nav>
 
-    <header class="mb-8 pb-6 border-b border-border">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-error/10 text-error text-xs font-bold mb-4">
+    <header class="mb-4 pb-4 sm:mb-8 sm:pb-6 border-b border-border">
+      <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-error/10 text-error text-xs font-bold mb-4">
         Network/connectivity issue
       </div>
-      <h1 class="text-3xl md:text-4xl font-black text-white mb-4">
+      <h1 class="text-balance break-keep text-2xl sm:text-3xl md:text-4xl font-black text-white mb-2 sm:mb-4">
         Fixing Failed to Fetch Errors
       </h1>
-      <p class="text-text-secondary text-lg leading-relaxed">
-        <code>TypeError: Failed to fetch</code> means the browser could not give your script a response. The server may have received the request even when CORS blocks the response.
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+        <code>TypeError: Failed to fetch</code> means the browser could not give your script a response. CORS can block it even if the request reached the server.
       </p>
     </header>
 
-    <section class="mb-8">
+    <section class="mb-4 sm:mb-8">
       <Callout client:load locale="en" variant="tip" title="TL;DR">
-        <p class="mt-2">
-          1) Verify API URL and env vars
-          2) Confirm request appears in Network tab
-          3) Check CORS / mixed content / certificate issues
-        </p>
+        <p class="mt-2">Check the request URL and port in Network. <a class="font-semibold text-primary underline underline-offset-2" href="#fetch-check">Find your error message</a>.</p>
       </Callout>
     </section>
 
     <GuidePractice lang="en" topic="fetch" />
-    <p class="my-6 text-text-secondary">An HTTP error alone does not reject fetch. If you can read response.status, check <a class="text-primary underline" href="/en/fix/http-401-403/">401 or 403</a> or <a class="text-primary underline" href="/en/fix/gateway-timeout/">502 or 504</a>. For a CORS warning in the console, start with <a class="text-primary underline" href="/en/fix/cors/">CORS settings</a>.</p>
+    <section id="fetch-check" data-language-anchor aria-labelledby="fetch-heading" class="my-8 scroll-mt-24 [overflow-wrap:anywhere]">
+      <h2 id="fetch-heading" class="text-xl font-bold">Check the error in your own app</h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-300">In DevTools, compare the failed request in Network with the Console message. Find the matching symptom below.</p>
+      <dl class="my-4 divide-y divide-border rounded-xl border border-border bg-surface px-4 text-sm leading-relaxed text-slate-300">
+        <div class="py-3">
+          <dt class="font-mono font-bold text-white">ERR_CONNECTION_REFUSED</dt>
+          <dd>Compare the host and port in Request URL with the address in your server terminal. The API in the 60-minute lesson runs at <code>127.0.0.1:8000</code>.</dd>
+        </div>
+        <div class="py-3">
+          <dt class="font-mono font-bold text-white">ERR_NAME_NOT_RESOLVED</dt>
+          <dd>Check the spelling of the host and its <a class="text-primary underline" href="/en/fix/dns-nxdomain/">DNS records</a>.</dd>
+        </div>
+        <div class="py-3">
+          <dt class="font-bold text-white">CORS · OPTIONS</dt>
+          <dd>If <a class="text-primary underline" href="/en/fix/preflight-405/">OPTIONS returns 405</a>, check preflight handling first. If the browser blocks the response, <a class="text-primary underline" href="/en/fix/cors/">compare the request origin with the allowed origin</a>.</dd>
+        </div>
+        <div class="py-3">
+          <dt class="font-bold text-white">Mixed Content · Certificate errors</dt>
+          <dd>Check whether an HTTPS page is <a class="text-primary underline" href="/en/fix/mixed-content/">calling an HTTP API</a>. If the error starts with <code>ERR_CERT_</code>, <a class="text-primary underline" href="/en/fix/ssl-cert/">check the certificate</a>.</dd>
+        </div>
+        <div class="py-3">
+          <dt class="font-bold text-white">Your code can read response.status</dt>
+          <dd>An HTTP error alone does not reject fetch. Check <a class="text-primary underline" href="/en/fix/http-401-403/">401 or 403</a> for access issues or <a class="text-primary underline" href="/en/fix/gateway-timeout/">502 or 504</a> for gateway errors.</dd>
+        </div>
+      </dl>
+      <p class="text-sm leading-relaxed">After the fix, repeat the same read request and compare the fresh response with the data on screen.</p>
+      <a class="inline-flex min-h-11 items-center text-sm font-bold text-primary hover:underline" href="/en/start/60min/connect/#retry">Retry the connection in the 60-minute lesson →</a>
+    </section>
 
     <section class="mb-8 space-y-6">
       <ErrorCard locale="en"
@@ -80,7 +103,7 @@ const faqStructuredData = {
         solution={[
           "Check if request is sent in browser Network tab",
           "Validate API base URL and environment variable values",
-          "Verify request reaches backend logs",
+          "Check server logs for the request if available",
           "Inspect CORS and HTTPS mixed content rules"
         ]}
         aiPrompt="I get TypeError: Failed to fetch in React + FastAPI. Give me a practical triage checklist to find the root cause quickly."
@@ -91,24 +114,29 @@ const faqStructuredData = {
       <h2 class="text-2xl font-bold text-white mb-4">Quick checks</h2>
 
       <section class="mb-8">
+        <p class="text-text-secondary mb-3">In the 60-minute Vite project, try this inside an async function. The local example uses port 8000. A deployed app needs its own public API URL.</p>
         <CodeBlock locale="en"
           client:load
           filename="fetch.ts"
-          code={`const apiUrl = import.meta.env.VITE_API_URL;
+          code={`const apiUrl = import.meta.env.VITE_API_URL
+  || (import.meta.env.DEV ? 'http://127.0.0.1:8000' : '');
 
 if (!apiUrl) {
   throw new Error('VITE_API_URL is missing');
 }
 
-const response = await fetch(apiUrl + '/health');
+const response = await fetch(apiUrl + '/api/v1/projects');
 if (!response.ok) {
   throw new Error('HTTP ' + response.status);
 }
-console.log(await response.text());`}
+const { items, total } = await response.json();
+console.log(total, items.length);`}
         />
       </section>
 
       <section class="mb-8">
+        <h3 class="text-xl font-bold text-white mb-3">Check for mixed content</h3>
+        <p class="text-text-secondary mb-3">A browser can block calls from an HTTPS page to a public HTTP API. Use HTTPS for the API too.</p>
         <CodeBlock locale="en"
           client:load
           filename="wrong vs correct"
@@ -123,7 +151,7 @@ https://app.example.com -> https://api.example.com`}
       <section class="mb-8">
         <Callout client:load locale="en" variant="info" title="Practical tip">
           <p class="mt-2">
-            This error message alone is too generic. Always inspect both browser Network panel and backend logs together.
+            Check the list before retrying a POST. The server may have saved the item even if the browser could not read the response.
           </p>
         </Callout>
       </section>

@@ -21,8 +21,8 @@ const target = deploy ? 'deploy/#verify-deploy' : 'connect/#retry';
   <div class="my-5 flex flex-wrap items-center gap-3 rounded-xl border border-primary/40 bg-primary/5 p-4 text-sm">
     <p class="min-w-0 flex-1 basis-64 leading-relaxed text-slate-200">
       {en
-        ? 'Start the simulated API server and match the port to see Demo.'
-        : '모의 API 서버를 켜고 요청 포트를 맞춰 보세요. Demo가 보이면 연결에 성공한 거예요.'}
+        ? 'Connect to the simulated API, then stop and restart it to bring Demo back.'
+        : '모의 API에 연결한 뒤 서버를 껐다 켜 보세요. Demo가 다시 나타나면 복구 성공이에요.'}
     </p>
     <a href={labHref}
       class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-center font-bold text-background hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary max-sm:w-full">

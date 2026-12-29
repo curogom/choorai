@@ -19,7 +19,7 @@ for (const locale of ['', 'en/']) {
   test((locale || 'ko/') + 'readable HTTP responses and browser rejections have separate paths', () => {
     const fetch = read('failed-to-fetch');
     assert.match(fetch, /!response\.ok/);
-    for (const slug of ['http-401-403', 'gateway-timeout', 'cors']) link(fetch, slug);
+    for (const slug of ['http-401-403', 'gateway-timeout', 'cors', 'preflight-405', 'mixed-content', 'ssl-cert', 'dns-nxdomain']) link(fetch, slug);
     for (const slug of ['http-401-403', 'preflight-405']) link(read('cors'), slug);
     assert.doesNotMatch(read('cors'), /errorCode="403"/);
     assert.deepEqual(errorMessages(read('gateway-timeout'), 'gateway-timeout'), ['502 Bad Gateway', '504 Gateway Timeout']);

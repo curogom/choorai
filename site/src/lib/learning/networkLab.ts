@@ -15,8 +15,32 @@ export function routing(policy: Policy): Observation[] {
   ];
 }
 
+const apiServerPort = 8000;
+export type ApiSession = {
+  running: boolean;
+  port: Port;
+  step: 'connect' | 'stop' | 'restart' | 'done';
+};
+export const initialApi: ApiSession = { running: false, port: 8001, step: 'connect' };
+
+type ApiChange = { running: boolean } | { port: Port } | 'reset';
+
+// A port mismatch can also break the connection. Only a server stop and
+// restart on the working port demonstrates the recovery in this exercise.
+export function changeApi(state: ApiSession, change: ApiChange): ApiSession {
+  if (change === 'reset') return initialApi;
+  const { running, port } = { ...state, ...change };
+  if (running === state.running && port === state.port) return state;
+  if (port !== apiServerPort) return { running, port, step: 'connect' };
+  if (!running) {
+    const stopped = state.running && state.port === apiServerPort;
+    return { running, port, step: stopped ? 'restart' : 'connect' };
+  }
+  return { running, port, step: state.step === 'restart' ? 'done' : 'stop' };
+}
+
 export function api(running: boolean, port: Port): Observation[] {
-  const reachesServer = running && port === 8000;
+  const reachesServer = running && port === apiServerPort;
   return [
     { request: '127.0.0.1:' + port, response: reachesServer ? 'TCP OK' : 'ERR_CONNECTION_REFUSED', expected: 'TCP OK' },
     { request: 'GET /api/v1/projects', response: reachesServer ? '200 JSON' : '—', expected: '200 JSON' },

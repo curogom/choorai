@@ -4,10 +4,10 @@ const { lang } = Astro.props;
 const en = lang === 'en';
 const prefix = en ? '/en' : '';
 ---
-<a id="quick-connect" class="quick-return" href={prefix + '/start/60min/connect/#retry'}>
+<a id="quick-connect" data-language-anchor class="quick-return" href={prefix + '/start/60min/connect/#retry'}>
   ← {en ? 'Retry the 60-minute connection' : '60분 연결 단계에서 다시 시도'}
 </a>
-<a id="quick-deploy" class="quick-return" href={prefix + '/start/60min/deploy/#verify-deploy'}>
+<a id="quick-deploy" data-language-anchor class="quick-return" href={prefix + '/start/60min/deploy/#verify-deploy'}>
   ← {en ? 'Retry the 60-minute deployment checks' : '60분 배포 단계에서 다시 확인'}
 </a>
 <style>
@@ -16,11 +16,11 @@ const prefix = en ? '/en' : '';
   .quick-return:target ~ :global(div [data-mission-return]) { display: none; }
 </style>
 <script>
-  // Keep only known course fragments across language and troubleshooting links.
+  // Keep the course return on links between troubleshooting pages.
   const updateReturn = () => {
     if (!document.getElementById('quick-connect')) return;
     const hash = ['#quick-connect', '#quick-deploy'].includes(location.hash) ? location.hash : '';
-    document.querySelectorAll<HTMLAnchorElement>('a[data-language], #docs-main a[href]').forEach(link => {
+    document.querySelectorAll<HTMLAnchorElement>('#docs-main a[href]').forEach(link => {
       if (link.origin === location.origin && /^\/(en\/)?fix(\/|$)/.test(link.pathname)) {
         if ((hash && !link.hash) || link.hash.startsWith('#quick-')) {
           link.setAttribute('href', link.pathname + link.search + hash);

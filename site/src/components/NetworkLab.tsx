@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from 'react';
-import { api, cors, labIds, passes, routing, type Lab, type Observation, type Origin, type Policy, type Port } from '../lib/learning/networkLab';
+import { useReducer, useState, type ReactNode } from 'react';
+import { api, changeApi, initialApi, type ApiSession, cors, labIds, passes, routing, type Lab, type Observation, type Origin, type Policy, type Port } from '../lib/learning/networkLab';
 
 type Locale = 'ko' | 'en';
 
@@ -19,6 +19,22 @@ function Options<T extends string | number | boolean>({ title, name, options, va
       ))}
     </div>
   </fieldset>;
+}
+
+function ApiSteps({ lang, step }: { lang: Locale; step: ApiSession['step'] }) {
+  const en = lang === 'en';
+  const labels = en ? ['Connect', 'Stop', 'Recover'] : ['연결', '중단', '복구'];
+  const current = { connect: 0, stop: 1, restart: 2, done: 3 }[step];
+  return <ol aria-label={en ? 'Simulation steps' : '모의 실험 단계'} className="grid grid-cols-3 gap-2 text-xs font-bold">
+    {labels.map((label, i) => (
+      <li key={label} aria-current={i === current ? 'step' : undefined}
+        className={'flex items-center gap-1.5 border-t-2 pt-2 ' + (i < current ? 'border-emerald-400 text-emerald-300'
+          : i === current ? 'border-primary text-primary' : 'border-border text-slate-400')}>
+        {i < current ? <><span aria-hidden="true">✓</span><span className="sr-only">{en ? 'Done' : '완료'} </span></> : <span>{i + 1}</span>}
+        {label}
+      </li>
+    ))}
+  </ol>;
 }
 
 function Results({ rows, lang }: { rows: Observation[]; lang: Locale }) {
@@ -52,8 +68,7 @@ export default function NetworkLab({ lang }: { lang: Locale }) {
   const en = lang === 'en';
   const prefix = en ? '/en' : '';
   const [policy, setPolicy] = useState<Policy>('files');
-  const [running, setRunning] = useState(false);
-  const [port, setPort] = useState<Port>(8001);
+  const [{ running, port, step }, dispatchApi] = useReducer(changeApi, initialApi);
   const [origin, setOrigin] = useState<Origin>('http://localhost:5174');
   const [optionsEnabled, setOptions] = useState(false);
 
@@ -76,19 +91,26 @@ export default function NetworkLab({ lang }: { lang: Locale }) {
     },
     api: {
       name: en ? 'Reconnect the API' : 'API 연결 복구하기',
-      task: en ? 'The API listens on port 8000 when running. Make Demo appear, then stop and restart the server to reproduce the failure.'
-        : 'API는 켜지면 8000번에서 기다려요. Demo를 표시한 뒤 서버를 껐다 켜서 오류와 복구를 재현하세요.',
+      task: en ? 'The simulated API listens on port 8000. Get Demo to load, then stop and restart the server.'
+        : '모의 API의 포트는 8000번이에요. Demo를 띄운 뒤 서버를 껐다 켜 보세요.',
       controls: <>
-        <Options<boolean> title={en ? 'API server' : 'API 서버'} name="running" value={running} onChange={setRunning}
+        <Options<boolean> title={en ? 'API server' : 'API 서버'} name="running" value={running}
+          onChange={value => dispatchApi({ running: value })}
           options={[[false, en ? 'Stopped' : '정지'], [true, en ? 'Running' : '실행']]} />
-        <Options<Port> title={en ? 'Port requested by the app' : '화면에서 요청할 포트'} name="port" value={port} onChange={setPort}
+        <Options<Port> title={en ? 'Port requested by the app' : '화면에서 요청할 포트'} name="port" value={port}
+          onChange={value => dispatchApi({ port: value })}
           options={[[8000, '8000'], [8001, '8001']]} />
       </>,
       rows: api(running, port),
-      hint: !running ? (en ? 'No server is listening. Start the API first.' : '요청을 받을 서버가 없어요. 먼저 API를 켜세요.')
-        : (en ? 'The API is up. Compare the requested port with 8000.' : '서버는 실행 중이에요. 요청 포트가 8000과 같은지 보세요.'),
-      solved: en ? 'The list arrived as JSON. Stop the server to see which step fails first.' : '목록을 JSON으로 받았어요. 서버를 끄면 어느 단계부터 실패하는지 살펴보세요.',
-      reset: () => { setRunning(false); setPort(8001); }, guide: '/fix/failed-to-fetch/',
+      hint: step === 'restart'
+        ? (en ? 'Failed to fetch is back. Start the server again without changing the port.' : 'Failed to fetch가 다시 떴어요. 포트는 그대로 두고 서버를 실행하세요.')
+        : running
+          ? (en ? 'The server is on port 8000. The app is trying 8001. Match the ports.' : '서버는 8000번, 요청은 8001번이에요. 포트를 맞춰 보세요.')
+          : (en ? 'The server is stopped. Select Running to start it.' : '서버가 꺼져 있어요. 실행을 선택하세요.'),
+      solved: step === 'done'
+        ? (en ? 'Demo is back. The simulated API returned 200 and the app read the JSON.' : 'Demo가 돌아왔어요. 모의 API가 200을 반환하고 화면이 JSON을 읽었어요.')
+        : (en ? 'Demo loaded. Select Stopped and see what fails first.' : 'Demo가 보입니다. 정지를 선택하고 어디서 먼저 실패하는지 보세요.'),
+      reset: () => dispatchApi('reset'), guide: '/fix/failed-to-fetch/',
     },
     cors: {
       name: en ? 'Unblock a JSON POST' : 'POST가 멈춘 곳 찾기',
@@ -108,7 +130,8 @@ export default function NetworkLab({ lang }: { lang: Locale }) {
       guide: optionsEnabled ? '/fix/cors/' : '/fix/preflight-405/',
     },
   };
-  const matched = labIds.filter(id => passes(labs[id].rows)).length;
+  const isComplete = (id: Lab) => id === 'api' ? step === 'done' : passes(labs[id].rows);
+  const completed = labIds.filter(isComplete).length;
   return <div className="mx-auto max-w-4xl space-y-7 px-4 py-8 [overflow-wrap:anywhere] sm:px-8">
     <header>
       <p className="font-mono text-sm font-bold tracking-widest text-primary">CHOORAI LAB</p>
@@ -119,38 +142,66 @@ export default function NetworkLab({ lang }: { lang: Locale }) {
     <nav aria-label={en ? 'Experiments' : '실험 선택'} className="grid gap-2 sm:grid-cols-3">
       {labIds.map((id, i) => <a key={id} href={'#' + id} className="rounded-xl border border-border bg-surface p-3 hover:border-primary">
         <span className="mr-2 font-mono text-primary">0{i + 1}</span>{labs[id].name}
-        {passes(labs[id].rows) && <span className="ml-2 text-emerald-300">✓</span>}
+        {isComplete(id) && <span className="ml-2 text-emerald-300">✓</span>}
       </a>)}
     </nav>
     {labIds.map((id, i) => {
       const lab = labs[id];
       const ok = passes(lab.rows);
       const next = labIds[i + 1];
-      return <section key={id} id={id} aria-labelledby={id+'-title'} className="scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-surface target:border-primary/70">
+      const isApi = id === 'api';
+      const recovered = isApi && step === 'done';
+      const status = !ok ? (en ? 'Hint' : '힌트')
+        : recovered ? (en ? 'Recovered' : '복구 성공')
+        : isApi ? (en ? 'Connected' : '연결 성공') : (en ? 'Matched' : '목표 일치');
+      const feedback = (
+        <p role="status" aria-atomic="true" className={'rounded-lg border-l-4 p-3 text-sm leading-relaxed ' + (ok ? 'border-emerald-400 bg-emerald-400/10 text-emerald-100' : 'border-amber-300 bg-amber-300/5 text-amber-100')}>
+          <strong>{status}</strong> · {ok ? lab.solved : lab.hint}
+        </p>
+      );
+      return <section key={id} id={id} data-language-anchor="" aria-labelledby={id+'-title'} className="scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-surface target:border-primary/70">
         <div className="space-y-2 px-4 pt-5 sm:px-6">
           <h2 id={id+'-title'} className="text-xl font-bold"><span className="mr-3 font-mono text-primary">0{i + 1}</span>{lab.name}</h2>
-          <p className="text-sm leading-relaxed text-slate-300">{lab.task}</p>
+          <p className="break-keep text-sm leading-relaxed text-slate-300">{lab.task}</p>
+          {isApi && <noscript>
+            <p className="text-amber-200">{en ? 'Enable JavaScript to run this simulation.' : '실험을 실행하려면 자바스크립트를 켜세요.'}</p>
+            <a className="inline-block py-3 text-primary underline" href={prefix + '/fix/failed-to-fetch/#fetch-check'}>
+              {en ? 'Read the troubleshooting steps' : '오류 진단 방법 읽기'}
+            </a>
+          </noscript>}
         </div>
         <div className="grid gap-5 p-4 sm:p-6 xl:grid-cols-[2fr_3fr]">
-          <div className="min-w-0 space-y-4">{lab.controls}</div>
+          <div className="min-w-0 space-y-4">
+            {isApi && <ApiSteps lang={lang} step={step} />}
+            {lab.controls}
+            {isApi && feedback}
+            {recovered && (
+              <div className="flex flex-col items-start text-sm font-bold text-primary">
+                <a href={prefix + '/fix/failed-to-fetch/#fetch-check'} className="flex min-h-11 items-center hover:underline">
+                  {en ? 'Check the error in my own app' : '내 앱에서 오류 원인 찾기'} →
+                </a>
+                <a href={prefix + '/start/60min/connect/#retry'} className="flex min-h-11 items-center hover:underline">
+                  {en ? 'Test my 60-minute app' : '60분 과정에서 다시 연결하기'} →
+                </a>
+              </div>
+            )}
+          </div>
           <div className="min-w-0 rounded-xl border border-border bg-background p-1 sm:px-3">
             <Results lang={lang} rows={lab.rows} />
           </div>
         </div>
         <div className="px-4 pb-3 sm:px-6">
-          <p role="status" aria-atomic="true" className={'rounded-lg border-l-4 p-3 text-sm leading-relaxed ' + (ok ? 'border-emerald-400 bg-emerald-400/10 text-emerald-100' : 'border-amber-300 bg-amber-300/5 text-amber-100')}>
-            <strong>{ok ? (en ? 'Matched' : '목표 일치') : (en ? 'Hint' : '힌트')}</strong> · {ok ? lab.solved : lab.hint}
-          </p>
+          {!isApi && feedback}
           <div className="mt-2 flex flex-wrap items-center gap-x-5 text-sm">
             <button type="button" onClick={lab.reset} className="py-3 text-slate-300 underline">{en ? 'Reset experiment' : '이 실험 초기화'}</button>
-            <a className="py-3 text-primary hover:underline" href={prefix + lab.guide}>{en ? 'Read the guide' : '원인과 해결 방법'}</a>
-            {ok && next && <a className="py-3 font-bold text-primary hover:underline" href={'#'+next}>{en ? 'Next experiment' : '다음 실험'} →</a>}
+            {!recovered && <a className="py-3 text-primary hover:underline" href={prefix + lab.guide}>{en ? 'Read the guide' : '원인과 해결 방법'}</a>}
+            {isComplete(id) && next && <a className="py-3 font-bold text-primary hover:underline" href={'#'+next}>{en ? 'Next experiment' : '다음 실험'} →</a>}
           </div>
         </div>
       </section>;
     })}
     <footer className="space-y-3 rounded-xl border border-border p-5">
-      <p className="font-bold" role="status">{en ? 'Experiments matching the target' : '목표와 일치하는 실험'} · {matched} / {labIds.length}</p>
+      <p className="font-bold" role="status">{en ? 'Experiments completed' : '완료한 실험'} · {completed} / {labIds.length}</p>
       <p className="text-sm text-slate-300">{en ? 'Have the frontend and API from the 60-minute course? Test the real connection. Otherwise start with setup.' : '60분 과정의 화면과 서버가 준비됐다면 실제 연결을 확인하세요. 처음이면 준비 단계에서 시작하세요.'}</p>
       <div className="flex flex-wrap gap-x-5 font-bold text-primary">
         <a href={prefix + '/start/60min/connect/#retry'} className="py-3 hover:underline">{en ? 'Test a real connection' : '실제 연결 확인'} →</a>
