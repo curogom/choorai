@@ -19,6 +19,19 @@ test('both lesson servers provide the shared project list and restrict writes to
   }
 });
 
+test('neither starter shows the previous list as a fresh API result while loading or on failure', () => {
+  const react = example('App.tsx');
+  const vue = example('App.vue');
+  assert.match(react, /<ul hidden=\{!!status\}>/);
+  assert.match(vue, /<ul :hidden="!!status">/);
+  assert.match(react, /current === submitted \? '' : current/);
+  assert.match(vue, /name.value === submitted/);
+  for (const app of [react, vue]) {
+    assert.match(app, /role="status"/);
+    assert.match(app, /catch \{\s*(?:setStatus\(|status\.value = )'[^']+'/);
+  }
+});
+
 test('the local project client accepts changes and the production client never falls back to localhost', async () => {
   const compile = source => ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },

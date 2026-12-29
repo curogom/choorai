@@ -5,12 +5,12 @@ export default function App() {
   const [items, setItems] = useState<Awaited<ReturnType<typeof load>>>([])
   const [name, setName] = useState('')
   const [status, setStatus] = useState('Loading…')
-  async function refresh(change?: () => Promise<void>) {
+  async function refresh(change?: () => Promise<void>, submitted?: string) {
     setStatus('Loading…')
     try {
       await change?.()
       setItems(await load())
-      if (change) setName('')
+      if (submitted !== undefined) setName(current => current === submitted ? '' : current)
       setStatus('')
     } catch {
       setStatus('Check API URL and server. Retry.')
@@ -23,13 +23,13 @@ export default function App() {
     <button disabled={status === 'Loading…'} onClick={() => refresh()}>Reload</button>
     {editable && <form onSubmit={e => {
       e.preventDefault()
-      if (name.trim() && !status) void refresh(() => add(name.trim()))
+      if (name.trim() && !status) void refresh(() => add(name.trim()), name)
     }}>
       <input aria-label="Name" maxLength={60} value={name}
         onChange={e => setName(e.target.value)} />
       <button disabled={!name.trim() || !!status}>Add</button>
     </form>}
-    <ul>{items.map(item => <li key={item.id}>
+    <ul hidden={!!status}>{items.map(item => <li key={item.id}>
       {item.name} · {item.description}
       {editable && <button disabled={!!status}
         onClick={() => refresh(() => remove(item.id))}>Delete</button>}
