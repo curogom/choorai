@@ -19,6 +19,7 @@ const prefix = en ? '/en' : '';
     <li>{en ? 'In Network, compare Origin on the GET request with Access-Control-Allow-Origin on the response. For Test2, check that POST succeeded. An earlier preflight may be cached, so OPTIONS may be absent.' : 'Network에서 GET 요청의 Origin과 응답의 Access-Control-Allow-Origin을 비교하세요. Test2를 추가한 POST의 성공 여부도 확인합니다. 사전 요청 결과가 캐시되면 OPTIONS는 보이지 않을 수 있어요.'}</li>
     <li>{en ? 'Stop the API and click Reload. The list should disappear and an error should appear. Restart the API as in Step 3 and click Reload again. In Network, check that a new GET /api/v1/projects returns 200. The error should clear and Demo should reappear.' : 'API를 끄고 Reload를 누르세요. 목록이 사라지고 오류가 표시됩니다. 3단계 명령으로 API를 다시 켜고 Reload를 누르세요. Network에서 새 GET /api/v1/projects 요청이 200을 반환하고, 화면에서 오류가 사라지며 Demo가 다시 보이는지 확인하세요.'}</li>
   </ol>
+  <p>{en ? 'If you see HTTP and a number, inspect that response in Network. For Expected JSON or Unexpected project list, check that the response is JSON with items and total. Each item needs a numeric id, a name and a description. Fix the issue, then click Reload before adding anything again.' : 'HTTP와 숫자가 뜨면 Network에서 그 응답을 확인하세요. Expected JSON이나 Unexpected project list가 뜨면 JSON에 items와 total이 있는지, 각 항목에 숫자 id와 문자열 name, description이 있는지 확인하세요. 문제를 고친 뒤에는 다시 추가하기 전에 Reload로 목록부터 확인하세요.'}</p>
   <a href={prefix + '/fix/cors/#quick-connect'}>{en ? 'Fix CORS' : 'CORS 해결'}</a> ·
   <a href={prefix + '/fix/failed-to-fetch/#quick-connect'}>Failed to fetch</a> ·
   <a href={prefix + '/map/runtime/'}>{en ? 'Runtime settings' : '실행 환경'}</a>

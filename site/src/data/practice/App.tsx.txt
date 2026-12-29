@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { load, add, remove, editable } from './projects'
+import { load, add, remove, editable, recoveryHint } from './projects'
 
 export default function App() {
   const [items, setItems] = useState<Awaited<ReturnType<typeof load>>>([])
@@ -12,8 +12,8 @@ export default function App() {
       setItems(await load())
       if (submitted !== undefined) setName(current => current === submitted ? '' : current)
       setStatus('')
-    } catch {
-      setStatus('Check API URL and server. Retry.')
+    } catch (error) {
+      setStatus(recoveryHint(error))
     }
   }
   useEffect(() => { void refresh() }, [])

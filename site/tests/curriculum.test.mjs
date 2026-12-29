@@ -28,14 +28,26 @@ test('neither starter shows the previous list as a fresh API result while loadin
   assert.match(vue, /name.value === submitted/);
   for (const app of [react, vue]) {
     assert.match(app, /role="status"/);
-    assert.match(app, /catch \{\s*(?:setStatus\(|status\.value = )'[^']+'/);
+    assert.match(app, /recoveryHint\(error\)/);
   }
 });
 
+const compile = source => ts.transpileModule(source, {
+  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+}).outputText;
+
+const remote = compile(example('remote.ts')
+  .replace("import { QueryClient } from '@tanstack/query-core'", 'class QueryClient { fetchQuery(o) { return o.queryFn() } }')
+  .replaceAll('import.meta.env', 'env'));
+
+function client(env, reply = null) {
+  const fixture = 'const env = ' + JSON.stringify(env) + '; const reply = ' + JSON.stringify(reply) + ';';
+  const stub = 'const fetch = async url => reply ? new Response(reply.body, {status: reply.status})'
+    + ' : Response.json({items:[{id:1, name:"Demo", description:url}],total:1});';
+  return import('data:text/javascript,' + encodeURIComponent(fixture + stub + remote));
+}
+
 test('the local project client accepts changes and the production client never falls back to localhost', async () => {
-  const compile = source => ts.transpileModule(source, {
-    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
-  }).outputText;
   const local = await import('data:text/javascript,' + encodeURIComponent(compile(example('local.ts'))));
   await local.add('Synthetic');
   const rows = await local.load();
@@ -43,19 +55,45 @@ test('the local project client accepts changes and the production client never f
   await local.remove(rows[1].id);
   assert.equal((await local.load()).length, 1);
 
-  const remote = compile(example('remote.ts')
-    .replace("import { QueryClient } from '@tanstack/query-core'", 'class QueryClient { fetchQuery(o) { return o.queryFn() } }')
-    .replaceAll('import.meta.env', 'env'));
-  const client = async env => import('data:text/javascript,' + encodeURIComponent(
-    'const env = ' + JSON.stringify(env) + '; const fetch = async url => ({ok:true,json:()=>({items:[url],total:1})});' + remote
-  ));
+  assert.match(local.recoveryHint(new Error('private')), /Reload/);
   const screen = await client({ DEV: false });
   assert.equal(screen.editable, false);
-  await assert.rejects(screen.load(), /API URL missing/);
+  await assert.rejects(screen.load(), /Check API URL.*VITE_API_URL/);
   const published = await client({ DEV: false, VITE_API_URL: 'https://example.org' });
-  assert.deepEqual(await published.load(), ['https://example.org/api/v1/projects']);
+  assert.equal((await published.load())[0].description, 'https://example.org/api/v1/projects');
   const dev = await client({ DEV: true });
-  assert.deepEqual(await dev.load(), ['http://127.0.0.1:8000/api/v1/projects']);
+  assert.equal((await dev.load())[0].description, 'http://127.0.0.1:8000/api/v1/projects');
+});
+
+test('the practice client rejects invalid rows before either framework renders them', async () => {
+  const env = { DEV: true };
+  const row = { id: 1, name: 'Demo', description: 'First project' };
+  for (const item of [null, {}, { ...row, id: '1' }, { ...row, name: [] }, { ...row, description: {} }]) {
+    const body = JSON.stringify({ items: [row, item], total: 2 });
+    const app = await client(env, { status: 200, body });
+    await assert.rejects(app.load(), /Unexpected project list/);
+  }
+  for (const invalid of [null, {}, { items: {}, total: 0 }, { items: [row], total: 0 }]) {
+    const app = await client(env, { status: 200, body: JSON.stringify(invalid) });
+    await assert.rejects(app.load(), /Unexpected project list/);
+  }
+  const empty = await client(env, { status: 200, body: '{"items":[],"total":0}' });
+  assert.deepEqual(await empty.load(), []);
+});
+
+test('practice hints distinguish HTTP, invalid JSON and network failures without echoing payloads', async () => {
+  for (const [status, pattern] of [[401, /HTTP 401/], [503, /HTTP 503/], [200, /Expected JSON/]]) {
+    const app = await client({ DEV: true }, { status, body: '<html>private example</html>' });
+    await assert.rejects(app.load(), error => {
+      const hint = app.recoveryHint(error);
+      assert.match(hint, pattern);
+      assert.doesNotMatch(hint, /private/);
+      return true;
+    });
+    const unknown = app.recoveryHint(new TypeError('private address'));
+    assert.match(unknown, /Check API URL/);
+    assert.doesNotMatch(unknown, /private/);
+  }
 });
 
 for (const [locale, prefix] of [['ko', ''], ['en', '/en']]) {

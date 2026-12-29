@@ -6,10 +6,25 @@ const base = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://127.
 export const editable = import.meta.env.DEV
 const path = '/api/v1/projects'
 
+class ProjectError extends Error {}
+
+export function recoveryHint(error: unknown) {
+  if (error instanceof ProjectError) return error.message
+  if (error instanceof SyntaxError) return 'Expected JSON. Check the response in Network.'
+  return 'Check API URL and server. See Network and Console.'
+}
+
+function isProject(item: unknown): item is Project {
+  return typeof item === 'object' && item !== null &&
+    'id' in item && Number.isSafeInteger(item.id) &&
+    'name' in item && typeof item.name === 'string' &&
+    'description' in item && typeof item.description === 'string'
+}
+
 async function request(suffix: string, options?: RequestInit) {
-  if (!base) throw new Error('API URL missing')
+  if (!base) throw new ProjectError('Check API URL. Set VITE_API_URL before building.')
   const res = await fetch(base + path + suffix, options)
-  if (!res.ok) throw new Error(String(res.status))
+  if (!res.ok) throw new ProjectError('HTTP ' + res.status + '. Check the request in Network.')
   return res.json()
 }
 
@@ -19,8 +34,9 @@ export async function load(): Promise<Project[]> {
     retry: false,
     queryFn: async () => {
       const data = await request('')
-      if (!Array.isArray(data.items) || data.total !== data.items.length) {
-        throw new Error('Unexpected project list')
+      if (!Array.isArray(data?.items) || data.total !== data.items.length ||
+          !data.items.every(isProject)) {
+        throw new ProjectError('Unexpected project list. Check items and total.')
       }
       return data.items
     },

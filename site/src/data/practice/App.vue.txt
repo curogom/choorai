@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { load, add, remove, editable } from './projects'
+import { load, add, remove, editable, recoveryHint } from './projects'
 
 const items = ref<Awaited<ReturnType<typeof load>>>([])
 const name = ref('')
@@ -12,8 +12,8 @@ async function refresh(change?: () => Promise<void>, submitted?: string) {
     items.value = await load()
     if (name.value === submitted) name.value = ''
     status.value = ''
-  } catch {
-    status.value = 'Check API URL and server. Retry.'
+  } catch (error) {
+    status.value = recoveryHint(error)
   }
 }
 function submit() {
