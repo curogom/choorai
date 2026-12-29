@@ -28,6 +28,8 @@ test('neither starter shows the previous list as a fresh API result while loadin
   assert.match(vue, /name.value === submitted/);
   for (const app of [react, vue]) {
     assert.match(app, /role="status"/);
+    assert.match(app, /<label (?:htmlFor|for)="project-name"[^>]*>Name<\/label>/);
+    assert.match(app, /<input id="project-name"/);
     assert.match(app, /recoveryHint\(error\)/);
   }
 });
