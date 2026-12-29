@@ -231,14 +231,12 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
     },
     'failed-to-fetch': {
       prerequisites: [
-        '실패한 요청 URL, 메서드, 헤더를 Network 탭에서 확인할 수 있어야 합니다.',
-        '백엔드 서버 로그를 조회할 수 있어야 합니다.',
-        'CORS/SSL/DNS 중 어느 계층 문제인지 최소한 분류할 수 있어야 합니다.',
+        '모의 실습은 자바스크립트가 켜진 브라우저만 있으면 됩니다.',
+        '내 앱의 오류를 확인하려면 개발자 도구에서 Network와 Console을 여세요.',
       ],
       validation: [
-        '브라우저 Network 탭에서 요청이 실제로 전송되고 응답 코드가 기록됩니다.',
-        '서버 로그에 동일 요청이 도달하며 예상 상태 코드가 반환됩니다.',
-        '클라이언트에서 예외 없이 정상 데이터가 렌더링됩니다.',
+        '실험실에서 8000번 포트로 연결한 뒤 모의 서버를 껐다 켜면 Demo가 다시 나타납니다.',
+        '내 앱에서는 새 조회 요청의 응답 코드와 데이터를 확인하세요. 오류가 사라지고 응답과 같은 데이터가 화면에 표시되면 연결이 복구된 것입니다.',
       ],
       troubleshooting: [
         '상대경로/절대경로 base URL 설정이 배포 환경과 일치하는지 확인하세요.',
@@ -597,14 +595,12 @@ const CONTENT: Record<'ko' | 'en', Record<Topic, TopicData>> = {
     },
     'failed-to-fetch': {
       prerequisites: [
-        'You can inspect failed request URL/method/headers in DevTools.',
-        'You can read backend logs for the same request.',
-        'You can classify whether issue is DNS/SSL/CORS/network.',
+        'The simulation needs only a browser with JavaScript enabled.',
+        'To debug your own app, open Network and Console in DevTools.',
       ],
       validation: [
-        'Request appears in Network tab with expected status code.',
-        'Backend receives the request and returns expected response.',
-        'Frontend renders data without fetch exceptions.',
+        'In the lab, connect on port 8000. Demo should disappear when you stop the simulated server and reappear when you restart it.',
+        'In your app, check the status and data of a fresh read request. The error should clear and the screen should match the response.',
       ],
       troubleshooting: [
         'Verify base URL config for each environment.',

@@ -14,6 +14,7 @@ const currentPath = getPathWithoutLocale(Astro.url.pathname);
   {Object.entries(languages).map(([code, label]) => (
     <a
       data-language href={getLocalePath(code as Lang, currentPath)}
+      lang={code} hreflang={code} aria-label={`${code.toUpperCase()} · ${label}`}
       class={`px-1.5 py-0.5 rounded text-xs font-medium transition-colors ${
         lang === code
           ? 'bg-primary/20 text-primary'
@@ -25,3 +26,18 @@ const currentPath = getPathWithoutLocale(Astro.url.pathname);
     </a>
   ))}
 </div>
+
+<script>
+  // Only translated sections opt in. Never pass arbitrary fragments or queries on.
+  const anchors = new Set(Array.from(document.querySelectorAll('[data-language-anchor][id]'), el => '#' + el.id));
+  if (anchors.size) {
+    const syncSection = () => {
+      const hash = anchors.has(location.hash) ? location.hash : '';
+      document.querySelectorAll<HTMLAnchorElement>('a[data-language]').forEach(link => {
+        link.setAttribute('href', link.pathname + hash);
+      });
+    };
+    syncSection();
+    window.addEventListener('hashchange', syncSection);
+  }
+</script>

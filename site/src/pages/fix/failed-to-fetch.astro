@@ -23,7 +23,7 @@ const faqStructuredData = {
       name: '어디서부터 디버깅해야 하나요?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '브라우저 Network 탭에서 요청이 실제로 나갔는지 확인하고, 서버 로그에서 요청 도달 여부를 함께 확인하세요.',
+        text: 'Network 탭의 요청 주소와 Console 오류를 함께 보세요. 서버 로그를 볼 수 있다면 요청 도달 여부도 확인하세요.',
       },
     },
   ],
@@ -36,8 +36,8 @@ const faqStructuredData = {
   currentPath="/fix/failed-to-fetch"
   structuredData={[faqStructuredData]}
 >
-  <div class="max-w-4xl mx-auto px-6 py-8">
-    <nav class="flex items-center gap-2 text-sm text-text-secondary mb-6" aria-label="현재 위치">
+  <div class="max-w-4xl mx-auto px-4 py-5 sm:px-6 sm:py-8">
+    <nav class="flex items-center gap-2 text-sm text-text-secondary mb-4 sm:mb-6" aria-label="현재 위치">
       <a href="/" class="hover:text-white transition-colors">홈</a>
       <span>/</span>
       <a href="/fix" class="hover:text-white transition-colors">트러블슈팅</a>
@@ -45,30 +45,53 @@ const faqStructuredData = {
       <span class="text-primary font-medium">Failed to fetch</span>
     </nav>
 
-    <header class="mb-8 pb-6 border-b border-border">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-error/10 text-error text-xs font-bold mb-4">
+    <header class="mb-4 pb-4 sm:mb-8 sm:pb-6 border-b border-border">
+      <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-error/10 text-error text-xs font-bold mb-4">
         네트워크/연결 이슈
       </div>
-      <h1 class="text-3xl md:text-4xl font-black text-white mb-4">
+      <h1 class="text-balance break-keep text-2xl sm:text-3xl md:text-4xl font-black text-white mb-2 sm:mb-4">
         Failed to fetch 에러 해결하기
       </h1>
-      <p class="text-text-secondary text-lg leading-relaxed">
-        <code>TypeError: Failed to fetch</code>는 브라우저가 스크립트에 응답을 전달하지 못했다는 뜻입니다. 서버에 요청이 도착해도 CORS로 응답이 차단될 수 있습니다.
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+        <code>TypeError: Failed to fetch</code>는 브라우저가 코드에 응답을 전달하지 못했다는 뜻이에요. 서버에 요청이 도착해도 CORS가 응답을 막을 수 있어요.
       </p>
     </header>
 
-    <section class="mb-8">
+    <section class="mb-4 sm:mb-8">
       <Callout client:load variant="tip" title="TL;DR (핵심 요약)">
-        <p class="mt-2">
-          1) API URL 오타/환경변수 확인
-          2) Network 탭에서 요청 전송 여부 확인
-          3) CORS/HTTPS mixed content/인증서 오류를 순차 점검
-        </p>
+        <p class="mt-2">Network에서 요청 주소와 포트를 확인하세요. <a class="font-semibold text-primary underline underline-offset-2" data-course-jump href="#fetch-check">오류 메시지별 확인 방법</a></p>
       </Callout>
     </section>
 
     <GuidePractice lang="ko" topic="fetch" />
-    <p class="my-6 text-text-secondary">fetch는 HTTP 오류만으로 실패하지 않습니다. response.status를 읽을 수 있다면 <a class="text-primary underline" href="/fix/http-401-403/">401·403 인증과 권한</a> 또는 <a class="text-primary underline" href="/fix/gateway-timeout/">502·504 게이트웨이 오류</a>를 확인하세요. 콘솔에 CORS 차단이 보이면 <a class="text-primary underline" href="/fix/cors/">CORS 설정</a>부터 확인하세요.</p>
+    <section id="fetch-check" tabindex="-1" data-language-anchor aria-labelledby="fetch-heading" class="my-8 scroll-mt-24 [overflow-wrap:anywhere]">
+      <h2 id="fetch-heading" class="text-xl font-bold">내 앱에서 오류 원인 찾기</h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-300">개발자 도구에서 Network의 실패한 요청과 Console 메시지를 함께 보세요. 아래에서 일치하는 증상을 찾으세요.</p>
+      <dl class="my-4 divide-y divide-border rounded-xl border border-border bg-surface px-4 text-sm leading-relaxed text-slate-300">
+        <div class="py-3">
+          <dt class="font-mono font-bold text-white">ERR_CONNECTION_REFUSED</dt>
+          <dd>Request URL의 호스트와 포트를 서버 실행 창에 나온 주소와 비교하세요. 60분 예제의 API는 <code>127.0.0.1:8000</code>에서 실행됩니다.</dd>
+        </div>
+        <div class="py-3">
+          <dt class="font-mono font-bold text-white">ERR_NAME_NOT_RESOLVED</dt>
+          <dd>도메인 오타와 <a class="text-primary underline" href="/fix/dns-nxdomain/">DNS 레코드</a>를 확인하세요.</dd>
+        </div>
+        <div class="py-3">
+          <dt class="font-bold text-white">CORS · OPTIONS</dt>
+          <dd><a class="text-primary underline" href="/fix/preflight-405/">OPTIONS가 405로 실패</a>하면 사전 요청 처리부터 확인하세요. 응답이 와도 차단되면 <a class="text-primary underline" href="/fix/cors/">요청 출처와 허용 출처</a>를 비교하세요.</dd>
+        </div>
+        <div class="py-3">
+          <dt class="font-bold text-white">Mixed Content · 인증서 오류</dt>
+          <dd>HTTPS 페이지에서 <a class="text-primary underline" href="/fix/mixed-content/">HTTP API를 호출하는지</a> 확인하세요. <code>ERR_CERT_</code>로 시작하면 <a class="text-primary underline" href="/fix/ssl-cert/">인증서</a>를 확인하세요.</dd>
+        </div>
+        <div class="py-3">
+          <dt class="font-bold text-white">코드에서 response.status를 읽을 수 있어요</dt>
+          <dd>HTTP 오류만으로 fetch가 거부되지는 않습니다. <a class="text-primary underline" href="/fix/http-401-403/">401·403 인증과 권한</a> 또는 <a class="text-primary underline" href="/fix/gateway-timeout/">502·504 게이트웨이 오류</a>를 확인하세요.</dd>
+        </div>
+      </dl>
+      <p class="text-sm leading-relaxed">수정 후 같은 조회를 다시 실행해 새 응답과 화면의 데이터가 일치하는지 확인하세요.</p>
+      <a data-course-resume class="inline-flex min-h-11 items-center text-sm font-bold text-primary hover:underline" href="/start/60min/connect/#retry">60분 과정에서 다시 확인하기 →</a>
+    </section>
 
     <section class="mb-8 space-y-6">
       <ErrorCard
@@ -79,7 +102,7 @@ const faqStructuredData = {
         solution={[
           "브라우저 Network 탭에서 실제 요청이 나가는지 확인",
           "API base URL 및 환경변수 값 재확인",
-          "서버 로그에서 요청이 도달하는지 확인",
+          "서버 로그를 볼 수 있다면 요청 도달 여부 확인",
           "CORS와 HTTPS mixed content를 우선 점검"
         ]}
         aiPrompt="브라우저에서 TypeError: Failed to fetch가 떠. React + FastAPI 구조고, 어떤 순서로 원인을 좁혀야 하는지 체크리스트로 알려줘."
@@ -90,27 +113,30 @@ const faqStructuredData = {
       <h2 class="text-2xl font-bold text-white mb-4">진단 체크리스트</h2>
 
       <section class="mb-8">
+        <p class="text-text-secondary mb-3">60분 과정의 Vite 앱에서 아래 코드를 비동기 함수 안에 넣어 테스트하세요. 로컬 예제는 8000번 포트를 사용하고, 배포한 앱은 별도 공개 API 주소가 필요합니다.</p>
         <CodeBlock
           client:load
           filename="fetch example"
-          code={`const apiUrl = import.meta.env.VITE_API_URL;
+          code={`const apiUrl = import.meta.env.VITE_API_URL
+  || (import.meta.env.DEV ? 'http://127.0.0.1:8000' : '');
 
 if (!apiUrl) {
   throw new Error('VITE_API_URL is missing');
 }
 
-const response = await fetch(apiUrl + '/health');
+const response = await fetch(apiUrl + '/api/v1/projects');
 if (!response.ok) {
   throw new Error('HTTP ' + response.status);
 }
-console.log(await response.text());`}
+const { items, total } = await response.json();
+console.log(total, items.length);`}
         />
       </section>
 
       <section class="mb-8">
         <h3 class="text-xl font-bold text-white mb-3">Mixed Content 여부 확인</h3>
         <p class="text-text-secondary mb-3">
-          프론트가 HTTPS인데 API를 HTTP로 호출하면 브라우저가 요청 자체를 차단합니다.
+          HTTPS 페이지에서 공개 API를 HTTP로 요청하면 브라우저가 차단할 수 있어요. API도 HTTPS로 연결하세요.
         </p>
         <CodeBlock
           client:load
@@ -126,8 +152,7 @@ https://app.example.com -> https://api.example.com`}
       <section class="mb-8">
         <Callout client:load variant="info" title="실무 팁">
           <p class="mt-2">
-            이 에러는 콘솔 메시지만으로 원인 판단이 어렵습니다.
-            브라우저 Network + 서버 로그를 항상 함께 보세요.
+            중복 등록을 막으려면 POST를 다시 보내기 전에 목록을 조회해 보세요. 브라우저에서 응답을 읽지 못해도 서버에 데이터가 저장됐을 수 있어요.
           </p>
         </Callout>
       </section>

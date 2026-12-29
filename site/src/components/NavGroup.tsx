@@ -35,21 +35,22 @@ export default function NavGroup({
 
   // localStorage에서 상태 복원
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    try {
       const saved = localStorage.getItem(`nav-group-${storageKey}`);
-      if (saved !== null) {
-        setIsOpen(saved === 'true');
-      } else if (hasActiveItem) {
-        setIsOpen(true);
-      }
+      if (saved !== null) setIsOpen(saved === 'true');
+      else if (hasActiveItem) setIsOpen(true);
+    } catch {
+      // The sidebar still works when the browser blocks storage.
     }
   }, [storageKey, hasActiveItem]);
 
   const handleToggle = () => {
     const newState = !isOpen;
     setIsOpen(newState);
-    if (typeof window !== 'undefined') {
+    try {
       localStorage.setItem(`nav-group-${storageKey}`, String(newState));
+    } catch {
+      // Keep this page's open/closed state even if it cannot be saved.
     }
   };
 

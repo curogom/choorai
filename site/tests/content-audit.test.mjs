@@ -28,6 +28,27 @@ test('both translations must keep a real memo input, the review and the React co
   assert.match(validate([], new Set(), required).errors.join(), /missing lesson/);
 });
 
+test('the fetch lab is reachable before opening the quiz and separate from the course click', () => {
+  for (const prefix of ['', '/en']) {
+    const path = prefix + '/fix/failed-to-fetch/';
+    const link = `<a href="${prefix}/lab/#api">Lab</a>`;
+    const direct = html => page(path, html).features.has('direct API lab link');
+    assert.ok(direct(link));
+    assert.ok(!direct(`<details><div>${link}</div></details>`));
+    assert.ok(!direct(link.replace('#api', '#cors')));
+    assert.ok(!direct(link.replace('<a ', '<a data-guide-next ')));
+  }
+});
+
+test('only explicitly paired sections survive a language switch', () => {
+  const section = '<section id="fetch-check" data-language-anchor></section>';
+  const original = page('/', section);
+  assert.deepEqual(validate([original, page('/en/', section)], new Set(), {}).errors, []);
+  for (const invalid of ['', section.replace('data-language-anchor', ''), section.replace('fetch-check', 'other')]) {
+    assert.match(validate([original, page('/en/', invalid)], new Set(), {}).errors.join(), /missing translated section \/en\/#fetch-check/);
+  }
+});
+
 test('a redirect cannot stand in for the other locale and duplicate landmarks fail', () => {
   const pages = [page('/', '<main></main>', 'en'), inspect('/en/', '<meta http-equiv="refresh" content="0;url=/">')];
   const { errors, active } = validate(pages, new Set(), {});

@@ -10,6 +10,7 @@ const cache = new Map();
 let states = [], effects = [], cursor = 0;
 const react = {
   useId: () => 'test-setup',
+  useRef: current => ({ current }),
   useState(initial) { const i = cursor++; if (!(i in states)) states[i] = initial; return [states[i], (v) => { states[i] = typeof v === 'function' ? v(states[i]) : v; }]; },
   useEffect(fn) { effects.push(fn); },
 };
@@ -54,6 +55,55 @@ test('reading empty Vue/Hono progress never selects tracks or writes storage', (
  tracks.selectChallengeTracks({ frontend: 'vue', backend: 'hono' });
  assert.deepEqual(tracks.getChallengeTracks(), { frontend: 'vue', backend: 'hono' }); assert.equal(writes, 1);
 });
+test('blocked storage keeps the sidebar interactive and leaves saved checklist values intact', () => {
+ reset();
+ const navGroup = load('src/components/NavGroup.tsx').default;
+ const props = { title: 'Learn', items: [], idPrefix: 'mobile', storageKey: 'learn' };
+ const storage = globalThis.localStorage;
+ store.set('checklist-60min-connect', '["connect"]');
+ try {
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, get() { throw new Error('Storage blocked'); } });
+  assert.equal(progress.calculateOverallProgress(), 0);
+  assert.equal(progress.calculateCurrentStep(), 1);
+  const tree = navGroup(props);
+  for (const effect of effects) effect();
+  const button = nodes(tree, n => n.type === 'button')[0];
+  assert.equal(button.props['aria-expanded'], true);
+  button.props.onClick();
+  cursor = 0;
+  assert.equal(nodes(navGroup(props), n => n.type === 'button')[0].props['aria-expanded'], false);
+ } finally {
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, writable: true, value: storage });
+ }
+ assert.equal(store.get('checklist-60min-connect'), '["connect"]');
+ assert.equal(progress.calculateOverallProgress(), 5);
+ assert.equal(writes, 0);
+});
+
+test('a track change in another tab refreshes progress without erasing the first track', () => {
+ reset();
+ const { useChallengeProgress } = load('src/hooks/useProgress.ts');
+ store.set('checklist-60min-frontend-react', '["vite"]');
+ useChallengeProgress();
+ const cleanup = effects[0]();
+ const percent = () => { cursor = 0; return useChallengeProgress().progress; };
+ window.dispatchEvent(new Event('storage'));
+ assert.equal(percent(), 5);
+ store.set(tracks.TRACK_STORAGE_KEY, JSON.stringify({ frontend: 'vue', backend: 'hono' }));
+ window.dispatchEvent({ type: 'storage', key: tracks.TRACK_STORAGE_KEY });
+ assert.equal(percent(), 0);
+ store.delete(tracks.TRACK_STORAGE_KEY);
+ window.dispatchEvent({ type: 'storage', key: tracks.TRACK_STORAGE_KEY });
+ assert.equal(percent(), 5);
+ assert.equal(store.get('checklist-60min-frontend-react'), '["vite"]');
+ store.clear();
+ window.dispatchEvent({ type: 'storage', key: null });
+ assert.equal(percent(), 0);
+ cleanup();
+ assert.equal(listeners.get('storage').size, 0);
+ assert.equal(writes, 0);
+});
+
 test('current step is first unfinished checklist, not a percentage bucket; completion requires selected track', () => {
  reset(); for (const key of tracks.getChallengeStepKeys(tracks.getChallengeTracks())) store.set(`checklist-${key}`, JSON.stringify(Array.from({ length: progress.CHALLENGE_STEPS[key].totalItems }, (_, i) => `item-${i}`)));
  assert.equal(progress.calculateCurrentStep(), 6); assert.equal(progress.calculateOverallProgress(), 100);

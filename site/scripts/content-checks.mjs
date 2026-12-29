@@ -16,7 +16,7 @@ export const lessons = {
   '/fix/spa-404/': ['details#guide-practice'],
   '/fix/preflight-405/': ['details#guide-practice'],
   '/fix/cors/': ['details#guide-practice'],
-  '/fix/failed-to-fetch/': ['details#guide-practice'],
+  '/fix/failed-to-fetch/': ['details#guide-practice', 'direct API lab link', 'section#fetch-check'],
   '/map/ops/logging/': ['CodeBlock', '#first-output', '#second-output', '#original-line', '#replacement-line'],
   '/map/runtime/health-readiness/': ['CodeBlock', '#first-output', '#second-output', '#original-line', '#replacement-line'],
   '/map/ops/cost-guardrail/': ['CodeBlock', '#first-output', '#second-output', '#original-line', '#replacement-line'],
@@ -43,15 +43,15 @@ export const lessons = {
   '/start/60min/frontend/vue/': tracks,
   '/start/60min/backend/fastapi/': tracks,
   '/start/60min/backend/hono/': tracks,
-  '/start/60min/connect/': tracks,
-  '/start/60min/deploy/': tracks,
+  '/start/60min/connect/': [...tracks, 'h2#retry'],
+  '/start/60min/deploy/': [...tracks, 'section#verify-deploy'],
   '/start/60min/complete/': ['ChallengeCompletionSummary', ...tracks],
   '/path/ai-builder/': ['#ai-harness', '#ai-rag', '#ai-skill', '#ai-local-llm'],
 };
 
 export function inspect(path, html) {
   const ids = new Set(), features = new Set(), links = [], words = [], headings = [];
-  const checkpoints = new Set(), examples = new Set();
+  const checkpoints = new Set(), examples = new Set(), languageAnchors = new Set();
   let lang, redirect, mains = 0, sqlLang, untranslatedHeading = false;
   function visit(node, main = false, prose = true, heading = null, language = '', example = null) {
     const tag = node.tagName;
@@ -63,6 +63,7 @@ export function inspect(path, html) {
     }
     const id = attr(node, 'id');
     if (id) ids.add(id);
+    if (id && attr(node, 'data-language-anchor') !== undefined) languageAnchors.add(id);
     if (tag === 'main') {
       main = true;
       mains++;
@@ -71,6 +72,11 @@ export function inspect(path, html) {
     if (main) {
       if (['h1', 'h2', 'h3'].includes(tag)) heading = tag;
       if (tag === 'h1') headings.push('');
+      if (tag === 'a' && attr(node, 'href') === (locale(path) === 'en' ? '/en/lab/#api' : '/lab/#api')) {
+        let parent = node.parentNode;
+        while (parent && parent.tagName !== 'details') parent = parent.parentNode;
+        if (!parent && attr(node, 'data-guide-next') === undefined) features.add('direct API lab link');
+      }
       if (tag === 'pre') features.add('pre');
       if (tag === 'input' && attr(node, 'type') === 'checkbox' && id?.startsWith('mission-check-')) {
         checkpoints.add(id);
@@ -111,7 +117,7 @@ export function inspect(path, html) {
     Steps: features.has('Stepper') || /단계|\bstep\s*\d/i.test(text),
     Verification: /완료 조건|검증|성공!|확인 방법|\b(verify|verification|success criteria|definition of done|completion criteria)\b/i.test(text),
   };
-  return { path, lang, redirect, mains, ids, headings, links, features, sqlLang, untranslatedHeading, signals };
+  return { path, lang, redirect, mains, ids, languageAnchors, headings, links, features, sqlLang, untranslatedHeading, signals };
 }
 
 export function validate(pages, assets = new Set(), required = lessons) {
@@ -160,7 +166,13 @@ export function validate(pages, assets = new Set(), required = lessons) {
     if (mains !== 1) fail('expected one main');
     if (!headings.some(title => title.trim())) fail('missing main heading');
     const pair = locale(path) === 'ko' ? '/en' + path : base(path);
-    if (!routes.has(pair) || routes.get(pair).redirect !== undefined) fail('missing translation ' + pair);
+    const translated = routes.get(pair);
+    if (!translated || translated.redirect !== undefined) fail('missing translation ' + pair);
+    else {
+      for (const id of page.languageAnchors) {
+        if (!translated.languageAnchors.has(id)) fail('missing translated section ' + pair + '#' + id);
+      }
+    }
     for (const feature of required[base(path)] || []) {
       if (!features.has(feature)) fail('missing ' + feature);
     }

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { TRACK_STORAGE_KEY } from '../data/challengePath';
 import { calculateOverallProgress, calculateCurrentStep } from '../lib/progressStore';
 
 export function useChallengeProgress() {
@@ -6,23 +7,16 @@ export function useChallengeProgress() {
   const [currentStep, setCurrentStep] = useState(1);
 
   useEffect(() => {
-    // 초기 로드
-    setProgress(calculateOverallProgress());
-    setCurrentStep(calculateCurrentStep());
-
-    // 같은 탭에서의 변경 감지 (커스텀 이벤트)
     const handleChange = () => {
       setProgress(calculateOverallProgress());
       setCurrentStep(calculateCurrentStep());
     };
+    handleChange();
     window.addEventListener('60min-progress-change', handleChange);
 
-    // 다른 탭에서의 변경 감지 (storage 이벤트)
-    const handleStorage = (e: StorageEvent) => {
-      if (e.key?.startsWith('checklist-60min')) {
-        setProgress(calculateOverallProgress());
-        setCurrentStep(calculateCurrentStep());
-      }
+    const handleStorage = (event: StorageEvent) => {
+      const key = event.key;
+      if (key === null || key === TRACK_STORAGE_KEY || key?.startsWith('checklist-60min')) handleChange();
     };
     window.addEventListener('storage', handleStorage);
 

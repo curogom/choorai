@@ -1,40 +1,50 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { load, add, remove, editable } from './projects'
+import { load, add, remove, editable, recoveryHint } from './projects'
 
 const items = ref<Awaited<ReturnType<typeof load>>>([])
 const name = ref('')
 const status = ref('Loading…')
-async function refresh(change?: () => Promise<void>) {
+async function refresh(change?: () => Promise<void>, submitted?: string) {
   status.value = 'Loading…'
   try {
     await change?.()
     items.value = await load()
-    if (change) name.value = ''
+    if (name.value === submitted) name.value = ''
     status.value = ''
-  } catch {
-    status.value = 'Check API URL and server. Retry.'
+  } catch (error) {
+    status.value = recoveryHint(error)
   }
 }
 function submit() {
-  if (name.value.trim() && !status.value) void refresh(() => add(name.value.trim()))
+  const draft = name.value
+  if (draft.trim() && !status.value) void refresh(() => add(draft.trim()), draft)
 }
 onMounted(() => refresh())
 </script>
 
 <template>
-  <main>
-    <h1>Projects</h1>
-    <p role="status">{{ status }}</p>
-    <button :disabled="status === 'Loading…'" @click="refresh()">Reload</button>
-    <form v-if="editable" @submit.prevent="submit">
-      <input aria-label="Name" maxlength="60" v-model="name" />
-      <button :disabled="!name.trim() || !!status">Add</button>
+  <main class="mx-auto max-w-md space-y-4 p-4 text-left">
+    <header class="flex flex-wrap items-center justify-between gap-2">
+      <h1 class="text-2xl font-bold">Projects</h1>
+      <button class="min-h-11 border-slate-400 px-3 disabled:opacity-50"
+        :disabled="status === 'Loading…'" @click="refresh()">Reload</button>
+    </header>
+    <p role="status" class="text-sm">{{ status }}</p>
+    <form class="grid grid-cols-[1fr_auto] gap-2" v-if="editable" @submit.prevent="submit">
+      <label for="project-name" class="col-span-2 text-sm font-semibold">Name</label>
+      <input id="project-name" class="min-w-0 rounded-lg border border-slate-500 px-3"
+        maxlength="60" v-model="name" />
+      <button class="min-h-11 bg-blue-700 text-white disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-600"
+        :disabled="!name.trim() || !!status">Add</button>
     </form>
-    <ul>
-      <li v-for="item in items" :key="item.id">
-        {{ item.name }} · {{ item.description }}
-        <button v-if="editable" :disabled="!!status"
+    <ul :hidden="!!status">
+      <li v-for="item in items" :key="item.id" class="flex items-center justify-between gap-2 border-t py-3">
+        <div class="min-w-0 [overflow-wrap:anywhere]">
+          <strong class="block">{{ item.name }}</strong>
+          <span class="text-sm">{{ item.description }}</span>
+        </div>
+        <button v-if="editable" class="min-h-11 shrink-0 text-sm underline" :disabled="!!status"
           @click="refresh(() => remove(item.id))">Delete</button>
       </li>
     </ul>

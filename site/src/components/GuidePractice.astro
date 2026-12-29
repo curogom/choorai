@@ -8,6 +8,7 @@ const prefix = en ? '/en' : '';
 const item = guidePractice[topic];
 const deploy = topic === 'spa';
 const lab = deploy ? 'routing' : topic === 'fetch' ? 'api' : 'cors';
+const labHref = prefix + '/lab/#' + lab;
 const followUp = {
   spa: en ? 'Published your 60-minute app? Refresh the public page and check the heading.' : '60분 과정에서 화면을 공개했다면 공개 주소를 새로고침하고 제목을 확인하세요.',
   fetch: en ? 'Connected the 60-minute app to its local API? Stop the API and test recovery.' : '60분 과정에서 로컬 API를 연결했다면 서버를 멈췄다가 다시 연결해 보세요.',
@@ -16,6 +17,20 @@ const followUp = {
 };
 const target = deploy ? 'deploy/#verify-deploy' : 'connect/#retry';
 ---
+{topic === 'fetch' && (
+  <div class="my-5 flex flex-wrap items-center gap-3 rounded-xl border border-primary/40 bg-primary/5 p-4 text-sm">
+    <p class="min-w-0 flex-1 basis-64 leading-relaxed text-slate-200">
+      {en
+        ? 'Connect to the simulated API, then stop and restart it to bring Demo back.'
+        : '모의 API에 연결한 뒤 서버를 껐다 켜 보세요. Demo가 다시 나타나면 복구 성공이에요.'}
+    </p>
+    <a href={labHref}
+      class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-center font-bold text-background hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary max-sm:w-full">
+      {en ? 'Try the fix without setup' : '설치 없이 연결 복구해 보기'}
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+)}
 <details id="guide-practice" data-topic={topic} data-lang={lang}
   class="my-6 rounded-xl border border-primary/40 bg-surface text-sm [overflow-wrap:anywhere]">
   <summary class="cursor-pointer rounded-xl p-4 font-bold text-white marker:text-primary">
@@ -34,9 +49,11 @@ const target = deploy ? 'deploy/#verify-deploy' : 'connect/#retry';
         </p>
       </details>
     ))}
-    <a href={prefix + '/lab/#' + lab} class="inline-flex py-3 font-bold text-primary hover:underline">
-      {en ? 'Change the settings in Choorai Lab' : '설치 없이 실험실에서 설정 바꿔 보기'} →
-    </a>
+    {topic !== 'fetch' && (
+      <a href={labHref} class="inline-flex py-3 font-bold text-primary hover:underline">
+        {en ? 'Change the settings in Choorai Lab' : '설치 없이 실험실에서 설정 바꿔 보기'} →
+      </a>
+    )}
     <p class="mt-1 border-t border-border pt-3 text-text-secondary">
       {followUp[topic]}
     </p>

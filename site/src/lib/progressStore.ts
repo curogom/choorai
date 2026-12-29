@@ -31,14 +31,11 @@ export function calculateOverallProgress(): number {
     const config = CHALLENGE_STEPS[key];
     totalItems += config.totalItems;
 
-    const saved = localStorage.getItem(`checklist-${key}`);
-    if (saved) {
-      try {
-        const items = JSON.parse(saved) as string[];
-        if (Array.isArray(items)) completedItems += Math.min(new Set(items.filter((item) => typeof item === 'string')).size, config.totalItems);
-      } catch {
-        // JSON 파싱 실패 시 무시
-      }
+    try {
+      const items = JSON.parse(localStorage.getItem(`checklist-${key}`) || '[]');
+      if (Array.isArray(items)) completedItems += Math.min(new Set(items.filter((item) => typeof item === 'string')).size, config.totalItems);
+    } catch {
+      // Don't count unreadable checklists or overwrite the saved values.
     }
   });
 
