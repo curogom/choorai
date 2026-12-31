@@ -39,8 +39,8 @@ export function changeApi(state: ApiSession, change: ApiChange): ApiSession {
   return { running, port, step: state.step === 'restart' ? 'done' : 'stop' };
 }
 
-export function api(running: boolean, port: Port): Observation[] {
-  const reachesServer = running && port === apiServerPort;
+export function api(running: boolean, port: number, listeningPort = apiServerPort): Observation[] {
+  const reachesServer = running && port === listeningPort;
   return [
     { request: '127.0.0.1:' + port, response: reachesServer ? 'TCP OK' : 'ERR_CONNECTION_REFUSED', expected: 'TCP OK' },
     { request: 'GET /api/v1/projects', response: reachesServer ? '200 JSON' : '—', expected: '200 JSON' },
@@ -52,11 +52,11 @@ const pageOrigin: Origin = 'http://localhost:5173';
 
 // JSON POST with no credentials, a fixed request origin and no cached preflight.
 // The server allows Content-Type and sends the same origin header on the POST.
-export function cors(origin: Origin, optionsEnabled: boolean): Observation[] {
-  const matches = origin === pageOrigin;
+export function cors(origin: Origin, optionsEnabled: boolean, page: Origin = pageOrigin): Observation[] {
+  const matches = origin === page;
   return [
     { request: 'OPTIONS /api/v1/projects', response: optionsEnabled ? '204' : '405', expected: '204' },
-    { request: 'Access-Control-Allow-Origin', response: optionsEnabled ? origin : '—', expected: pageOrigin },
+    { request: 'Access-Control-Allow-Origin', response: optionsEnabled ? origin : '—', expected: page },
     { request: 'POST /api/v1/projects', response: optionsEnabled && matches ? '201 JSON' : '—', expected: '201 JSON' },
   ];
 }
@@ -68,14 +68,21 @@ export function passes(rows: Observation[]) {
 export type Incident = 'list' | 'save';
 export type Repair = 'restart' | 'port' | 'origin';
 
+export const scenarios = {
+  original: { port: apiServerPort, wrongPort: 8001, page: pageOrigin, wrongOrigin: 'http://localhost:5174' },
+  review: { port: 8081, wrongPort: 8080, page: 'http://localhost:5174', wrongOrigin: pageOrigin },
+} as const;
+type Scenario = keyof typeof scenarios;
+
 // Each retry starts with the original fault. The API is already running,
 // so restarting it without a configuration change leaves both faults intact.
-export function simulateRepair(incident: Incident, repair?: Repair) {
-  const port = incident === 'list' && repair !== 'port' ? 8001 : apiServerPort;
-  const read = api(true, port);
+export function simulateRepair(incident: Incident, repair?: Repair, scenario: Scenario = 'original') {
+  const config = scenarios[scenario];
+  const port = incident === 'list' && repair !== 'port' ? config.wrongPort : config.port;
+  const read = api(true, port, config.port);
   const [connection, get, screen] = read;
   const trace = {
-    server: '127.0.0.1:' + apiServerPort,
+    server: '127.0.0.1:' + config.port,
     target: connection.request,
     connection: connection.response,
     get: get.response,
@@ -84,7 +91,7 @@ export function simulateRepair(incident: Incident, repair?: Repair) {
   if (incident === 'list') return { ...trace, incident, ok: passes(read) };
 
   // GET already permits the page. Only the write route's CORS policy differs.
-  const write = cors(repair === 'origin' ? pageOrigin : 'http://localhost:5174', true);
+  const write = cors(repair === 'origin' ? config.page : config.wrongOrigin, true, config.page);
   const [options, origin, post] = write;
   return {
     ...trace, incident, ok: passes(read) && passes(write),
@@ -100,11 +107,11 @@ export const initialDiagnosis: Diagnosis = {
 };
 
 // A new prediction clears that case's result. Only an explicit retry runs it.
-export function changeDiagnosis(state: Diagnosis, { incident, action }: {
-  incident: Incident; action: Repair | 'retry';
+export function changeDiagnosis(state: Diagnosis, { incident, action, scenario }: {
+  incident: Incident; action: Repair | 'retry'; scenario?: Scenario;
 }): Diagnosis {
   const choice = action === 'retry' ? state[incident].choice : action;
   if (!choice) return state;
-  const result = action === 'retry' ? simulateRepair(incident, choice) : null;
+  const result = action === 'retry' ? simulateRepair(incident, choice, scenario) : null;
   return { ...state, [incident]: { choice, result } };
 }
