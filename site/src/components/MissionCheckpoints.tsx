@@ -11,7 +11,7 @@ const groups = {
     ['build', '로컬 빌드가 끝나고 출력 폴더가 생겼어요.', 'Run the local build and check the output folder.'],
     ['config', '배포 서비스에 저장소를 연결하고 빌드 명령과 출력 폴더를 맞췄어요.', 'Connect the repository and set the build command and output folder.'],
     ['env', '공개 API 주소를 환경 변수로 설정했어요. 프론트엔드에 비밀 키가 없는지 확인했어요.', 'Set the public API address in the environment. Keep secret keys out of frontend code.'],
-    ['verify', '배포 후 새 탭에서 공개 주소를 열어 화면과 API 응답을 확인하고 README에 주소를 적었어요.', 'Deploy and open the public URL in a new tab. Verify the screen and API response, then record the URL in the README.'],
+    ['verify', '공개 화면을 새로고침하고 다른 기기에서 GET 200과 목록을 대조했어요. README에 주소와 두 결과를 적었어요.', 'Refresh the public page and match the list to a GET 200 on another device. Record the URL and both checks in the README.'],
   ],
 } as const;
 

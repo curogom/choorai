@@ -136,6 +136,9 @@ export default function RequestDiagnosis({ lang, variation, reviewChoice }: {
               saveButton.current?.focus({ preventScroll: true });
               saveButton.current?.scrollIntoView({ block: 'start' });
             }}>{attempts.save.result ? (en ? 'Compare the save result' : '저장 결과와 비교하기') : (en ? 'Try saving' : '저장도 확인하기')} →</button>}
+            {(variation || incident === 'save') && <a href={prefix + '/path/mission/#project-verification'} className="inline-flex min-h-11 items-center font-bold hover:underline">
+              {en ? 'Check my project on Days 6–7' : '6~7일차 내 프로젝트에서 확인하기'} →
+            </a>}
             <a href={prefix + (incident === 'list' ? '/map/http-api/' : '/map/cors-basics/')} className="inline-flex min-h-11 items-center underline">
               {incident === 'list' ? (en ? 'HTTP and API basics' : 'HTTP/API 기초') : (en ? 'CORS basics' : 'CORS 기초')}
             </a>

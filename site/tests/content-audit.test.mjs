@@ -105,3 +105,16 @@ test('paired map guides keep two rendered examples, even when both translations 
   assert.equal(check(sample + island('CodeBlock', '<pre><code> </code></pre>')).length, 2);
   assert.equal(check(sample + '<code>POST /todos</code>').length, 2);
 });
+
+test('paired labs and missions keep the review and project verification destinations in rendered content', () => {
+  const days = Array.from({ length: 14 }, (_, day) => '<input id="mission-check-' + day + '" type="checkbox">').join('');
+  for (const [path, body, id] of [
+    ['/lab/', island('NetworkLab', '<section id="routing"></section><section id="api"></section><section id="cors"></section>'), 'review'],
+    ['/path/mission/', island('MissionCheckpoints', days), 'project-verification'],
+  ]) {
+    const check = extra => validate([page(path, body + extra), page('/en' + path, body + extra)], new Set(), { [path]: lessons[path] }).errors;
+    assert.deepEqual(check('<section id="' + id + '" data-language-anchor></section>'), []);
+    assert.equal(check('').length, 2);
+    assert.equal(check('<a href="#' + id + '" id="' + id + '">link</a>').length, 2);
+  }
+});
