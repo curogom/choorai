@@ -48,17 +48,63 @@ export function api(running: boolean, port: Port): Observation[] {
   ];
 }
 
+const pageOrigin: Origin = 'http://localhost:5173';
+
 // JSON POST with no credentials, a fixed request origin and no cached preflight.
 // The server allows Content-Type and sends the same origin header on the POST.
 export function cors(origin: Origin, optionsEnabled: boolean): Observation[] {
-  const matches = origin === 'http://localhost:5173';
+  const matches = origin === pageOrigin;
   return [
     { request: 'OPTIONS /api/v1/projects', response: optionsEnabled ? '204' : '405', expected: '204' },
-    { request: 'Access-Control-Allow-Origin', response: optionsEnabled ? origin : '—', expected: 'http://localhost:5173' },
+    { request: 'Access-Control-Allow-Origin', response: optionsEnabled ? origin : '—', expected: pageOrigin },
     { request: 'POST /api/v1/projects', response: optionsEnabled && matches ? '201 JSON' : '—', expected: '201 JSON' },
   ];
 }
 
 export function passes(rows: Observation[]) {
   return rows.length > 0 && rows.every(row => row.response === row.expected);
+}
+
+export type Incident = 'list' | 'save';
+export type Repair = 'restart' | 'port' | 'origin';
+
+// Each retry starts with the original fault. The API is already running,
+// so restarting it without a configuration change leaves both faults intact.
+export function simulateRepair(incident: Incident, repair?: Repair) {
+  const port = incident === 'list' && repair !== 'port' ? 8001 : apiServerPort;
+  const read = api(true, port);
+  const [connection, get, screen] = read;
+  const trace = {
+    server: '127.0.0.1:' + apiServerPort,
+    target: connection.request,
+    connection: connection.response,
+    get: get.response,
+    screen: screen.response,
+  };
+  if (incident === 'list') return { ...trace, incident, ok: passes(read) };
+
+  // GET already permits the page. Only the write route's CORS policy differs.
+  const write = cors(repair === 'origin' ? pageOrigin : 'http://localhost:5174', true);
+  const [options, origin, post] = write;
+  return {
+    ...trace, incident, ok: passes(read) && passes(write),
+    page: origin.expected, allowed: origin.response, options: options.response, post: post.response,
+  };
+}
+
+type Attempt = { choice: Repair | null; result: ReturnType<typeof simulateRepair> | null };
+type Diagnosis = Record<Incident, Attempt>;
+export const initialDiagnosis: Diagnosis = {
+  list: { choice: null, result: null },
+  save: { choice: null, result: null },
+};
+
+// A new prediction clears that case's result. Only an explicit retry runs it.
+export function changeDiagnosis(state: Diagnosis, { incident, action }: {
+  incident: Incident; action: Repair | 'retry';
+}): Diagnosis {
+  const choice = action === 'retry' ? state[incident].choice : action;
+  if (!choice) return state;
+  const result = action === 'retry' ? simulateRepair(incident, choice) : null;
+  return { ...state, [incident]: { choice, result } };
 }
