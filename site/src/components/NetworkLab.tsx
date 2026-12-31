@@ -1,25 +1,9 @@
 import { useReducer, useState, type ReactNode } from 'react';
 import { api, changeApi, initialApi, type ApiSession, cors, labIds, passes, routing, type Lab, type Observation, type Origin, type Policy, type Port } from '../lib/learning/networkLab';
+import Options from './NetworkOptions';
+import RequestDiagnosis from './RequestDiagnosis';
 
 type Locale = 'ko' | 'en';
-
-function Options<T extends string | number | boolean>({ title, name, options, value, onChange }: {
-  title: string; name: string; options: [T, string][]; value: T; onChange: (v: T) => void;
-}) {
-  return <fieldset className="min-w-0">
-    <legend className="mb-2 text-sm font-bold text-slate-200">{title}</legend>
-    <div className="flex flex-wrap gap-2">
-      {options.map(([key, label]) => (
-        <label key={String(key)} className={'flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm focus-within:ring-2 focus-within:ring-primary ' +
-          (value === key ? 'border-primary bg-primary/10 text-white' : 'border-border text-slate-300 hover:border-primary')}>
-          <input type="radio" className="shrink-0 accent-primary" name={name} value={String(key)}
-            checked={key === value} onChange={() => onChange(key)} />
-          {label}
-        </label>
-      ))}
-    </div>
-  </fieldset>;
-}
 
 function ApiSteps({ lang, step }: { lang: Locale; step: ApiSession['step'] }) {
   const en = lang === 'en';
@@ -186,7 +170,11 @@ export default function NetworkLab({ lang }: { lang: Locale }) {
               </div>
             )}
           </div>
-          <div className="min-w-0 rounded-xl border border-border bg-background p-1 sm:px-3">
+          {recovered && <RequestDiagnosis lang={lang} />}
+          <div className={'min-w-0 rounded-xl border border-border bg-background p-1 sm:px-3' + (recovered ? ' xl:col-start-2 xl:row-start-1' : '')}>
+            {recovered && <p className="px-3 pt-2 text-xs font-bold text-slate-400 xl:hidden">
+              {en ? 'API recovery result' : '기본 실험 · API 복구 결과'}
+            </p>}
             <Results lang={lang} rows={lab.rows} />
           </div>
         </div>
