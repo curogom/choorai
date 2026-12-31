@@ -10,13 +10,16 @@ const prefix = en ? '/en' : '';
 <a id="quick-deploy" data-language-anchor class="quick-return" href={prefix + '/start/60min/deploy/#verify-deploy'}>
   ← {en ? 'Retry the 60-minute deployment checks' : '60분 배포 단계에서 다시 확인'}
 </a>
+<a id="quick-mission" data-language-anchor class="quick-return" href={prefix + '/path/mission/#project-verification'}>
+  ← {en ? 'Return to the project checks for Days 6–7' : '6~7일차 프로젝트 확인으로 돌아가기'}
+</a>
 <style>
   .quick-return { display: none; scroll-margin-top: 6rem; }
   .quick-return:target { @apply block mx-auto max-w-4xl p-6 font-bold text-primary; }
   .quick-return:target ~ :global(div [data-mission-return]) { display: none; }
 </style>
 <script>
-  const courseHash = () => ['#quick-connect', '#quick-deploy'].includes(location.hash) ? location.hash : '';
+  const courseHash = () => ['#quick-connect', '#quick-deploy', '#quick-mission'].includes(location.hash) ? location.hash : '';
 
   // An in-page jump would replace the fragment that identifies the original lesson.
   document.querySelectorAll<HTMLAnchorElement>('a[data-course-jump]').forEach(link => {
@@ -31,12 +34,16 @@ const prefix = en ? '/en' : '';
   });
 
   // Keep the course return on links between troubleshooting pages.
+  const resume = document.querySelector<HTMLAnchorElement>('a[data-course-resume]');
+  const defaultLabel = resume?.textContent;
   const updateReturn = () => {
     if (!document.getElementById('quick-connect')) return;
     const hash = courseHash();
-    const resume = document.querySelector<HTMLAnchorElement>('a[data-course-resume]');
     const back = document.querySelector<HTMLAnchorElement>(hash || '#quick-connect');
-    if (resume && back) resume.setAttribute('href', back.pathname + back.hash);
+    if (resume && back) {
+      resume.setAttribute('href', back.pathname + back.hash);
+      resume.textContent = (hash === '#quick-mission' ? back.textContent?.trim() : defaultLabel) ?? '';
+    }
     document.querySelectorAll<HTMLAnchorElement>('#docs-main a[href]').forEach(link => {
       if (link.origin === location.origin && /^\/(en\/)?fix(\/|$)/.test(link.pathname)) {
         if ((hash && !link.hash) || link.hash.startsWith('#quick-')) {

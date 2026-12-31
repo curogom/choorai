@@ -139,3 +139,32 @@ test('server setup produces the files consumed by both Cloud Run recipes', () =>
   assert.match(hono, /COPY index[.]mjs/);
   for (const image of [py, hono]) assert.doesNotMatch(image, /LOCAL_PRACTICE|COPY [.] [.]$/m);
 });
+
+test('after a successful save and a failed read, another GET can confirm the row without a second POST', async () => {
+  const stub = `
+    const env = { DEV: true };
+    const rows = [{ id: 1, name: 'Demo', description: 'First project' }];
+    let interruptRead = false;
+    export const methods = [];
+    async function fetch(url, options) {
+      const method = options?.method ?? 'GET';
+      methods.push(method);
+      if (method === 'POST') {
+        const created = { id: rows.length + 1, ...JSON.parse(options.body) };
+        rows.push(created);
+        interruptRead = true;
+        return Response.json(created, { status: 201 });
+      }
+      if (interruptRead) { interruptRead = false; throw new TypeError('offline'); }
+      return Response.json({ items: rows, total: rows.length });
+    }
+  `;
+  const app = await import('data:text/javascript,' + encodeURIComponent(stub + remote));
+  const before = await app.load();
+  await app.add('Day6-Test');
+  await assert.rejects(app.load(), /offline/);
+  const recovered = await app.load();
+  assert.equal(recovered.length, before.length + 1);
+  assert.deepEqual(recovered.filter(row => row.name === 'Day6-Test'), [{ id: 2, name: 'Day6-Test', description: 'Practice' }]);
+  assert.deepEqual(app.methods, ['GET', 'POST', 'GET', 'GET']);
+});
