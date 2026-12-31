@@ -2,6 +2,8 @@ import { useReducer, useState, type ReactNode } from 'react';
 import { api, changeApi, initialApi, type ApiSession, cors, labIds, passes, routing, type Lab, type Observation, type Origin, type Policy, type Port } from '../lib/learning/networkLab';
 import Options from './NetworkOptions';
 import RequestDiagnosis from './RequestDiagnosis';
+import { useLabReview } from '../hooks/useLabReview';
+import { ReviewChoice, ReviewPanel } from './LabReview';
 
 type Locale = 'ko' | 'en';
 
@@ -51,6 +53,7 @@ function Results({ rows, lang }: { rows: Observation[]; lang: Locale }) {
 export default function NetworkLab({ lang }: { lang: Locale }) {
   const en = lang === 'en';
   const prefix = en ? '/en' : '';
+  const review = useLabReview();
   const [policy, setPolicy] = useState<Policy>('files');
   const [{ running, port, step }, dispatchApi] = useReducer(changeApi, initialApi);
   const [origin, setOrigin] = useState<Origin>('http://localhost:5174');
@@ -120,7 +123,10 @@ export default function NetworkLab({ lang }: { lang: Locale }) {
     <header>
       <p className="font-mono text-sm font-bold tracking-widest text-primary">CHOORAI LAB</p>
       <h1 className="mb-3 mt-2 text-3xl font-black text-white">{en ? 'Follow a web request' : '웹 요청은 어디서 멈췄을까?'}</h1>
-      <p className="text-slate-300">{en ? 'Change a setting to compare the result with the target. These examples simulate requests locally. A dash means the value is unavailable. Reload to reset.' : '설정을 바꿔 현재 결과와 목표를 맞춰 보세요. 실제 요청을 보내지 않는 모의 실험입니다. 대시(—)는 확인할 값이 없다는 뜻이에요. 새로고침하면 초기화됩니다.'}</p>
+      <p className="text-slate-300">{en ? 'Change a setting to compare the result with the target. These examples simulate requests locally. A dash means the value is unavailable. Reload to reset attempts. A problem you save for later stays in this browser.' : '설정을 바꿔 현재 결과와 목표를 맞춰 보세요. 실제 요청을 보내지 않는 모의 실험입니다. 대시(—)는 확인할 값이 없다는 뜻이에요. 새로고침하면 시도가 초기화되고, 직접 저장한 복습 문제만 남아요.'}</p>
+      {review.saved && <a href="#review" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold underline" onClick={() => review.practiceNow(null)}>
+        {en ? 'Try your saved problem' : '저장한 문제 다시 풀기'} →
+      </a>}
       <noscript>{en ? 'Enable JavaScript to change settings. The guides below still work.' : '설정을 바꾸려면 자바스크립트를 켜세요. 아래 문서 링크는 그대로 이용할 수 있습니다.'}</noscript>
     </header>
     <nav aria-label={en ? 'Experiments' : '실험 선택'} className="grid gap-2 sm:grid-cols-3">
@@ -147,6 +153,9 @@ export default function NetworkLab({ lang }: { lang: Locale }) {
         <div className="space-y-2 px-4 pt-5 sm:px-6">
           <h2 id={id+'-title'} className="text-xl font-bold"><span className="mr-3 font-mono text-primary">0{i + 1}</span>{lab.name}</h2>
           <p className="break-keep text-sm leading-relaxed text-slate-300">{lab.task}</p>
+          {isApi && review.saved && <a href="#review" onClick={() => review.practiceNow(null)} className="inline-flex min-h-11 items-center text-sm font-bold underline">
+            {en ? 'Try your saved problem' : '저장한 문제 다시 풀기'} →
+          </a>}
           {isApi && <noscript>
             <p className="text-amber-200">{en ? 'Enable JavaScript to run this simulation.' : '실험을 실행하려면 자바스크립트를 켜세요.'}</p>
             <a className="inline-block py-3 text-primary underline" href={prefix + '/fix/failed-to-fetch/#fetch-check'}>
@@ -170,7 +179,8 @@ export default function NetworkLab({ lang }: { lang: Locale }) {
               </div>
             )}
           </div>
-          {recovered && <RequestDiagnosis lang={lang} />}
+          {recovered && <RequestDiagnosis lang={lang}
+            reviewChoice={incident => <ReviewChoice lang={lang} review={review} incident={incident} />} />}
           <div className={'min-w-0 rounded-xl border border-border bg-background p-1 sm:px-3' + (recovered ? ' xl:col-start-2 xl:row-start-1' : '')}>
             {recovered && <p className="px-3 pt-2 text-xs font-bold text-slate-400 xl:hidden">
               {en ? 'API recovery result' : '기본 실험 · API 복구 결과'}
@@ -188,6 +198,7 @@ export default function NetworkLab({ lang }: { lang: Locale }) {
         </div>
       </section>;
     })}
+    <ReviewPanel lang={lang} review={review} />
     <footer className="space-y-3 rounded-xl border border-border p-5">
       <p className="font-bold" role="status">{en ? 'Experiments completed' : '완료한 실험'} · {completed} / {labIds.length}</p>
       <p className="text-sm text-slate-300">{en ? 'Have the frontend and API from the 60-minute course? Test the real connection. Otherwise start with setup.' : '60분 과정의 화면과 서버가 준비됐다면 실제 연결을 확인하세요. 처음이면 준비 단계에서 시작하세요.'}</p>
